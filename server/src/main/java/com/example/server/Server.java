@@ -5,7 +5,9 @@ import com.example.server.model.DataModel;
 import com.example.server.network.SocketServer;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 import java.io.IOException;
 
@@ -18,7 +20,8 @@ public class Server {
         @Override
         public void start(Stage stage) throws IOException {
             FXMLLoader fxmlLoader = new FXMLLoader(Server.class.getResource("checkingAccounts.fxml"));
-            Scene scene = new Scene(fxmlLoader.load(), 600, 500);
+            Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
+            Scene scene = new Scene(fxmlLoader.load(), bounds.getWidth() * 0.8, bounds.getHeight() * 0.8);
             stage.setTitle("Server - Console di LOG");
             stage.setScene(scene);
             DataModel dataModel = new DataModel();

@@ -5,7 +5,9 @@ import java.net.InetAddress;
 import java.net.Socket;
 
 public class SocketClient {
-    private Socket clientSocket;
+    private Socket requestSocket;
+    private Socket pollingSocket;
+
     private final int port;
 
     public SocketClient(int port) {
@@ -13,8 +15,15 @@ public class SocketClient {
     }
 
     public void startSocket() {
-        try {
-            clientSocket = new Socket(InetAddress.getLocalHost().getHostName(), port);
+        try { //Da mettere a posto
+            requestSocket = new Socket(InetAddress.getLocalHost().getHostName(), port);
+            RequestSender requestSender = new RequestSender(requestSocket);
+            Thread requestThread = new Thread(requestSender);
+            requestThread.start();
+            pollingSocket = new Socket(InetAddress.getLocalHost().getHostName(), port);
+            PollingSender pollingSender = new PollingSender(pollingSocket);
+            Thread pollingThread = new Thread(pollingSender);
+            pollingThread.start();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

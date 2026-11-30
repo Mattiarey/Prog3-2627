@@ -33,6 +33,7 @@
     <VBox spacing="6.0"
           GridPane.columnIndex="1"
           GridPane.rowIndex="0"
+          GridPane.rowSpan="2"
           maxWidth="Infinity"
           maxHeight="Infinity">
         <Label text="Terminale Server" styleClass="section-title" />
