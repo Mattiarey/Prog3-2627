@@ -34,7 +34,9 @@ public class LoginController implements DataModelAwareController {
         Matcher matcher = EMAIL_REGEX.matcher(emailField.textProperty().getValue());
         if(matcher.matches()) {
             viewChanger.setView("inbox.fxml", "Client - Posta in arrivo", 600, 500);
-            //SocketClient socketClient = new SocketClient(9000);
+            dataModel.setCurrentUser(emailField.textProperty().getValue());
+            SocketClient socketClient = new SocketClient(9000);
+            new Thread(socketClient::startSocket, "welcomeSocket").start();
         }
         else {
             feedbackLabel.setText("Invalid email!");

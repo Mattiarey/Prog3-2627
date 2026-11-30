@@ -8,7 +8,6 @@ import java.util.Scanner;
 
 public class ClientHandler implements Runnable {
     private final Socket socket;
-    private final String[]communication_codes = new String[]{"100", "200", "300", "400"};
 
     public ClientHandler(Socket socket) {
         this.socket = socket;
@@ -24,8 +23,11 @@ public class ClientHandler implements Runnable {
             PrintWriter out = new PrintWriter(outStream, true);
 
             while(in.nextLine() != null) {
-                String messageLine = in.nextLine();
-                checkCode(messageLine);
+                String mailLine = in.nextLine();
+                if(checkEmails(mailLine)) {
+                    String codeLine = in.nextLine();
+                    executeTask(codeLine);
+                }
             }
         }
         catch(Exception e) {
@@ -35,11 +37,29 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    private boolean checkCode(String message) {
-        for(int i = 0; i < communication_codes.length; i++) {
-            if(communication_codes[i].equals(message))
-                return true;
+    private boolean checkEmails(String mail) {
+        return true;
+    }
+
+    private String executeTask(String codeLine) {
+        String response = "";
+        switch(codeLine) {
+            case "100":
+                response = "";
+                break;
+            case "200":
+                response = "";
+                break;
+
+            case "300":
+                response = "";
+                break;
+            case "400":
+                response = "";
+                break;
+                default:
+
         }
-        return false;
+        return response;
     }
 }

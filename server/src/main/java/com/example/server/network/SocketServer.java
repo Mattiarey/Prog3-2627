@@ -7,7 +7,6 @@ import java.util.concurrent.Executors;
 
 public class SocketServer {
     private ServerSocket serverSocket;
-    private ExecutorService exec;
     private final int port;
     private final int numThread;
 
@@ -17,7 +16,7 @@ public class SocketServer {
     }
 
     public void startSocket() {
-        exec = Executors.newFixedThreadPool(numThread);
+        ExecutorService exec = Executors.newFixedThreadPool(numThread);
         try {
             serverSocket = new ServerSocket(port);
             while(true) {

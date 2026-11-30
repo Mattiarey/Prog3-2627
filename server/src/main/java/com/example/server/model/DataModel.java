@@ -44,15 +44,12 @@ public class DataModel {
 
     public void initializeData() {
         loadMailBox();
-        displayMailBox(storedMailBox.getFirst());
+        displayMailBox();
         addLog("Inizializzazione server - Carico le inbox degli account");
+        addLog("In attesa di client");
     }
 
-    private void addLog(String message) {
-        terminalList.add(message);
-    }
-
-    private void displayMailBox(MailBox box) {
+    private void displayMailBox() {
         selectedInboxMails.addAll(storedMailBox);
     }
 
@@ -84,5 +81,9 @@ public class DataModel {
         catch(Exception e) {
             e.printStackTrace();
         }
+    }
+
+    private void addLog(String message) {
+        terminalList.add(message);
     }
 }
