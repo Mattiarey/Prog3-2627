@@ -1,12 +1,12 @@
 package com.example.server.model;
 
 public class Email {
-    private String messageId;
-    private String from;
-    private String to;
-    private String subject;
-    private String body;
-    private boolean isRead;
+    private final String messageId;
+    private final String from;
+    private final String to;
+    private final String subject;
+    private final String body;
+    private final boolean isRead;
 
     public Email(String messageId, String from, String to, String subject, String body, boolean isRead) {
         this.messageId = messageId;
@@ -15,6 +15,30 @@ public class Email {
         this.subject = subject;
         this.body = body;
         this.isRead = isRead;
+    }
+
+    public String getFrom() {
+        return from;
+    }
+
+    public String getTo() {
+        return to;
+    }
+
+    public String getSubject() {
+        return subject;
+    }
+
+    public String getBody() {
+        return body;
+    }
+
+    public boolean getIsRead() {
+        return isRead;
+    }
+
+    public String getId() {
+        return messageId;
     }
 
     @Override

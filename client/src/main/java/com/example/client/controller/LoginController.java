@@ -31,15 +31,31 @@ public class LoginController implements DataModelAwareController {
 
     @FXML
     private void onLoginButtonClick() throws IOException {
-        Matcher matcher = EMAIL_REGEX.matcher(emailField.textProperty().getValue());
-        if(matcher.matches()) {
-            viewChanger.setView("inbox.fxml", "Client - Posta in arrivo", 600, 500);
-            dataModel.setCurrentUser(emailField.textProperty().getValue());
-            SocketClient socketClient = new SocketClient(9000);
-            new Thread(socketClient::startSocket, "welcomeSocket").start();
+        if(emailField.getText() == null || emailField.getText().trim().isEmpty()) {
+            feedbackLabel.setText("Insert an email!");
+            return;
         }
-        else {
+
+        String email = emailField.getText().trim();
+        Matcher matcher = EMAIL_REGEX.matcher(email);
+        if(!matcher.matches()) {
             feedbackLabel.setText("Invalid email!");
+            return;
         }
+
+        SocketClient loginSocket = new SocketClient(dataModel);
+        loginSocket.loginRequest(email);
+        try {
+            Thread.sleep(200);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        if(dataModel.getCurrentUser() == null) {
+            feedbackLabel.setText("The email does not exist!");
+            return;
+        }
+
+        feedbackLabel.setText("");
+        viewChanger.setView("inbox.fxml", "Client - Posta in arrivo", 600, 500);
     }
 }

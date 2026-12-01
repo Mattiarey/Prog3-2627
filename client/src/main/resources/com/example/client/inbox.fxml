@@ -16,5 +16,8 @@
     </padding>
     <ListView fx:id="mailListView" />
     <TextArea fx:id="mailView"/>
+
+    <Button onAction="#onSendButtonClick" text="Invia"/>
+    <Button onAction="#onDeleteButtonClick" text="Cancella"/>
     <Button onAction="#onExitButtonClick" text="Esci"/>
 </VBox>

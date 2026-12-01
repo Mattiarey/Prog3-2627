@@ -1,5 +1,7 @@
 package com.example.server.network;
 
+import com.example.server.model.DataModel;
+
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.concurrent.ExecutorService;
@@ -9,10 +11,12 @@ public class SocketServer {
     private ServerSocket serverSocket;
     private final int port;
     private final int numThread;
+    private final DataModel dataModel;
 
-    public SocketServer(int numThread, int port) {
+    public SocketServer(int numThread, int port, DataModel dataModel) {
         this.numThread = numThread;
         this.port = port;
+        this.dataModel = dataModel;
     }
 
     public void startSocket() {
@@ -21,7 +25,7 @@ public class SocketServer {
             serverSocket = new ServerSocket(port);
             while(true) {
                 Socket s = serverSocket.accept();
-                Runnable r = new ClientHandler(s);
+                Runnable r = new ClientHandler(s, dataModel);
                 exec.execute(r);
             }
         }

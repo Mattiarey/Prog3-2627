@@ -1,32 +1,34 @@
 package com.example.client.network;
 
-import java.io.IOException;
-import java.net.InetAddress;
-import java.net.Socket;
+import com.example.client.model.DataModel;
+
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 public class SocketClient {
-    private Socket requestSocket;
-    private Socket pollingSocket;
+    private ScheduledExecutorService pollingExecutor;
+    private final DataModel dataModel;
+    private final int port = 9000;
 
-    private final int port;
-
-    public SocketClient(int port) {
-        this.port = port;
+    public SocketClient(DataModel dataModel) {
+        this.dataModel = dataModel;
+        pollingExecutor = Executors.newScheduledThreadPool(3);
     }
 
-    public void startSocket() {
-        try { //Da mettere a posto
-            requestSocket = new Socket(InetAddress.getLocalHost().getHostName(), port);
-            RequestSender requestSender = new RequestSender(requestSocket);
-            Thread requestThread = new Thread(requestSender);
-            requestThread.start();
-            pollingSocket = new Socket(InetAddress.getLocalHost().getHostName(), port);
-            PollingSender pollingSender = new PollingSender(pollingSocket);
-            Thread pollingThread = new Thread(pollingSender);
-            pollingThread.start();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+    public void pollingRequest() {
+        pollingExecutor.scheduleAtFixedRate(new MailPolling(dataModel, port), 0, 3, TimeUnit.SECONDS);
     }
 
+    public void sendRequest() {
+        pollingExecutor.schedule(new MailSender(dataModel, port), 0, TimeUnit.SECONDS);
+    }
+
+    public void deleteRequest() {
+        pollingExecutor.schedule(new MailDelete(dataModel, port), 0, TimeUnit.SECONDS);
+    }
+
+    public void loginRequest(String email) {
+        pollingExecutor.schedule(new MailLogin(dataModel, port, email), 0, TimeUnit.SECONDS);
+    }
 }

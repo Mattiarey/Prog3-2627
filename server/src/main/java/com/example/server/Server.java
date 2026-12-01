@@ -29,7 +29,7 @@ public class Server {
             LogController controller = fxmlLoader.getController();
             controller.setup(dataModel);
             stage.show();
-            SocketServer welcomeSocket = new SocketServer((dataModel.getMailBoxSize() * 2), 9000);
+            SocketServer welcomeSocket = new SocketServer((dataModel.getMailBoxSize() * 2), 9000, dataModel);
             new Thread(welcomeSocket::startSocket, "welcomeSocket").start();
         }
     }

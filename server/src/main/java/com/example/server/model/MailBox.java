@@ -18,6 +18,10 @@ public class MailBox {
         emails.add(new Email(messageId, from, to, subject, body, isRead));
     }
 
+    public String getMailBoxEmail() {
+        return mailBoxEmail;
+    }
+
     public List<Email>getMails() {
         return new ArrayList<>(emails);
     }

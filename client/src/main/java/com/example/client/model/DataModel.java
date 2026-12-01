@@ -1,14 +1,14 @@
 package com.example.client.model;
 
+import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-
-import java.util.ArrayList;
+import java.util.List;
 
 public class DataModel {
     private final ObservableList<Email>emailList;
-    private SimpleStringProperty currentMailProperty;
+    private final SimpleStringProperty currentMailProperty;
     private String currentUser;
 
     public DataModel() {
@@ -25,8 +25,8 @@ public class DataModel {
         return currentMailProperty;
     }
 
-    public void updateMails(ArrayList<Email>emailList) {
-        getInboxListProperty().addAll(emailList);
+    public void updateMails(List<Email>newMails) {
+        Platform.runLater(() -> emailList.setAll(newMails));
     }
 
     public void setCurrentUser(String currentUser) {
@@ -37,5 +37,9 @@ public class DataModel {
         return currentUser;
     }
 
-
+    public void resetUser() {
+        this.currentUser = null;
+        this.emailList.clear();
+        this.currentMailProperty.set("");
+    }
 }
