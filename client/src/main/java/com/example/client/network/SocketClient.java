@@ -2,9 +2,7 @@ package com.example.client.network;
 
 import com.example.client.model.DataModel;
 
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
+import java.util.concurrent.*;
 
 public class SocketClient {
     private ScheduledExecutorService pollingExecutor;
@@ -21,14 +19,14 @@ public class SocketClient {
     }
 
     public void sendRequest() {
-        pollingExecutor.schedule(new MailSender(dataModel, port), 0, TimeUnit.SECONDS);
+        pollingExecutor.submit(new MailSender(dataModel, port));
     }
 
     public void deleteRequest() {
-        pollingExecutor.schedule(new MailDelete(dataModel, port), 0, TimeUnit.SECONDS);
+        pollingExecutor.submit(new MailDelete(dataModel, port));
     }
 
-    public void loginRequest(String email) {
-        pollingExecutor.schedule(new MailLogin(dataModel, port, email), 0, TimeUnit.SECONDS);
+    public Future<Boolean>loginRequest(String email) throws ExecutionException, InterruptedException {
+        return pollingExecutor.submit(new MailLogin(email, port));
     }
 }

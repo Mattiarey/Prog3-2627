@@ -9,6 +9,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
 import java.io.IOException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
 import java.util.regex.Pattern;
 import java.util.regex.Matcher;
 
@@ -44,17 +46,20 @@ public class LoginController implements DataModelAwareController {
         }
 
         SocketClient loginSocket = new SocketClient(dataModel);
-        loginSocket.loginRequest(email);
+        boolean isAccountPresent;
         try {
-            Thread.sleep(200);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
+            isAccountPresent = loginSocket.loginRequest(email).get();
         }
-        if(dataModel.getCurrentUser() == null) {
-            feedbackLabel.setText("The email does not exist!");
+        catch(ExecutionException | InterruptedException e) {
+            feedbackLabel.setText("Error during login request!");
+            return;
+        }
+        if(!isAccountPresent) {
+            feedbackLabel.setText("The email is not present on the server!");
             return;
         }
 
+        dataModel.setCurrentUser(email);
         feedbackLabel.setText("");
         viewChanger.setView("inbox.fxml", "Client - Posta in arrivo", 600, 500);
     }
