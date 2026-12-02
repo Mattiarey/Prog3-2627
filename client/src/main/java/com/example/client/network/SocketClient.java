@@ -19,7 +19,7 @@ public class SocketClient {
     }
 
     public void sendRequest() {
-        pollingExecutor.submit(new MailSender(dataModel, port));
+        pollingExecutor.submit(new MailForward(dataModel, port));
     }
 
     public void deleteRequest() {

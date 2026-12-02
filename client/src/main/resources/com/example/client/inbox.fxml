@@ -4,20 +4,57 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox
-        alignment="CENTER"
-        spacing="20.0"
-        xmlns:fx="http://javafx.com/fxml/1"
-        xmlns="http://javafx.com/javafx/17.0.12"
-        fx:controller="com.example.client.controller.InboxController"
+<BorderPane prefHeight="620.0" prefWidth="980.0"
+            stylesheets="@../../../css/inbox.css"
+            xmlns:fx="http://javafx.com/fxml/1"
+            xmlns="http://javafx.com/javafx/17.0.12"
+            fx:controller="com.example.client.controller.InboxController"
 >
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
-    <ListView fx:id="mailListView" />
-    <TextArea fx:id="mailView"/>
+    <top>
+        <ToolBar prefHeight="46.0" styleClass="mail-toolbar">
+            <items>
+                <Button onAction="#onSendButtonClick" text="Invia"
+                        styleClass="action-btn, primary-btn" />
+                <Button onAction="#onForwardButtonClick" text="Inoltra"
+                        styleClass="action-btn" />
+                <Button onAction="#onDeleteButtonClick" text="Cancella"
+                        styleClass="action-btn, danger-btn" />
+                <Separator orientation="VERTICAL" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#onExitButtonClick" text="Esci"
+                        styleClass="action-btn" />
+            </items>
+        </ToolBar>
+    </top>
 
-    <Button onAction="#onSendButtonClick" text="Invia"/>
-    <Button onAction="#onDeleteButtonClick" text="Cancella"/>
-    <Button onAction="#onExitButtonClick" text="Esci"/>
-</VBox>
+    <center>
+        <SplitPane dividerPositions="0.38" styleClass="mail-split-pane">
+            <VBox spacing="6.0" styleClass="pane-box">
+                <padding>
+                    <Insets top="8.0" right="6.0" bottom="8.0" left="8.0" />
+                </padding>
+                <Label text="Posta in arrivo" styleClass="section-title" />
+                <ListView fx:id="mailListView" styleClass="mail-list" VBox.vgrow="ALWAYS" />
+            </VBox>
+
+            <VBox spacing="6.0" styleClass="pane-box">
+                <padding>
+                    <Insets top="8.0" right="8.0" bottom="8.0" left="6.0" />
+                </padding>
+                <Label text="Messaggio" styleClass="section-title" />
+                <TextArea fx:id="mailView" editable="false" wrapText="true"
+                          styleClass="mail-preview" VBox.vgrow="ALWAYS" />
+            </VBox>
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" styleClass="status-bar">
+            <padding>
+                <Insets top="4.0" right="12.0" bottom="4.0" left="12.0" />
+            </padding>
+            <Label fx:id="statusLabel" text="Posta in arrivo" styleClass="status-label" />
+        </HBox>
+    </bottom>
+
+</BorderPane>

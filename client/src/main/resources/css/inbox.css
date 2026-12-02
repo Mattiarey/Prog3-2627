@@ -1,0 +1,128 @@
+.root {
+    -fx-font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f6f7f9;
+}
+
+.mail-toolbar {
+    -fx-background-color: #eef1f5;
+    -fx-border-color: transparent transparent #d4d9e2 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 6 12 6 12;
+}
+
+.mail-toolbar .separator:vertical .line {
+    -fx-border-color: #cfd5df;
+    -fx-border-width: 0 1 0 0;
+}
+
+.action-btn {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #1f2937;
+    -fx-border-color: #cbd2dc;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 6 14 6 14;
+    -fx-cursor: hand;
+}
+
+.action-btn:hover {
+    -fx-background-color: #f3f6fa;
+    -fx-border-color: #9aa5b4;
+}
+
+.action-btn:pressed {
+    -fx-background-color: #e4e9f0;
+}
+
+.primary-btn {
+    -fx-background-color: #0a60ff;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-border-color: #0952d9;
+}
+
+.primary-btn:hover {
+    -fx-background-color: #0952d9;
+}
+
+.primary-btn:pressed {
+    -fx-background-color: #0743b2;
+}
+
+.danger-btn:hover {
+    -fx-background-color: #fef2f2;
+    -fx-text-fill: #b91c1c;
+    -fx-border-color: #fca5a5;
+}
+
+.mail-split-pane {
+    -fx-background-color: #f6f7f9;
+}
+
+.mail-split-pane > .split-pane-divider {
+    -fx-background-color: #dde2ea;
+    -fx-padding: 0 1 0 1;
+}
+
+.pane-box {
+    -fx-background-color: #f6f7f9;
+}
+
+.section-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4b5563;
+}
+
+.mail-list {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d6dce5;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.mail-list .list-cell {
+    -fx-padding: 10 12 10 12;
+    -fx-text-fill: #1f2937;
+    -fx-border-color: transparent transparent #edf0f5 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.mail-list .list-cell:filled:hover {
+    -fx-background-color: #f0f5ff;
+}
+
+.mail-list .list-cell:filled:selected,
+.mail-list .list-cell:filled:selected:hover {
+    -fx-background-color: #1d6feb;
+    -fx-text-fill: #ffffff;
+}
+
+.mail-preview {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d6dce5;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.mail-preview .content {
+    -fx-background-color: #ffffff;
+    -fx-padding: 12;
+}
+
+.mail-preview .text {
+    -fx-fill: #1f2937;
+    -fx-line-spacing: 3;
+}
+
+.status-bar {
+    -fx-background-color: #eceef2;
+    -fx-border-color: #d0d4dc transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.status-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #555555;
+}

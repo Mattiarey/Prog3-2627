@@ -1,18 +1,20 @@
 [
   {
     "AccountName": "Mario Rossi",
-    "AccountMail": "email1@unito.it",
+    "AccountMail": "a@unito.it",
     "Inbox": [
       {
         "MessageId": "msg_101",
-        "From": "email2@unito.it",
+        "From": "b@unito.it",
+        "To": "a@unito.it",
         "Subject": "Programma seminario del mese prossimo",
         "Body": "Ciao Mario, ti allego la locandina provvisoria per l'incontro con gli ospiti esterni.",
         "IsRead": true
       },
       {
         "MessageId": "msg_102",
-        "From": "email3@unito.it",
+        "From": "c@unito.it",
+        "To": "a@unito.it",
         "Subject": "Appunti lezione di algoritmi",
         "Body": "Ciao Mario, hai per caso gli appunti dell'ultima esercitazione? Non sono riuscito a venire.",
         "IsRead": false
@@ -21,18 +23,20 @@
   },
   {
     "AccountName": "Graziella Verdi",
-    "AccountMail": "email2@unito.it",
+    "AccountMail": "b@unito.it",
     "Inbox": [
       {
         "MessageId": "msg_201",
-        "From": "email1@unito.it",
+        "From": "a@unito.it",
+        "To": "b@unito.it",
         "Subject": "Convocazione consiglio di dipartimento",
         "Body": "Gentile Graziella, la invitiamo alla riunione di giovedì alle ore 15:00 in aula magna.",
         "IsRead": true
       },
       {
         "MessageId": "msg_202",
-        "From": "email3@unito.it",
+        "From": "c@unito.it",
+        "To": "b@unito.it",
         "Subject": "Conferma learning agreement",
         "Body": "Ciao Graziella, il mio learning agreement è stato approvato e firmato dal coordinatore.",
         "IsRead": false
@@ -41,18 +45,20 @@
   },
   {
     "AccountName": "Luca Bianchi",
-    "AccountMail": "email3@unito.it",
+    "AccountMail": "c@unito.it",
     "Inbox": [
       {
         "MessageId": "msg_301",
-        "From": "email1@unito.it",
+        "From": "a@unito.it",
+        "To": "c@unito.it",
         "Subject": "Bozza articolo su reti neurali",
         "Body": "Ciao Luca, ho caricato la revisione del capitolo 3. Fammi sapere cosa ne pensi.",
         "IsRead": true
       },
       {
         "MessageId": "msg_302",
-        "From": "email2@unito.it",
+        "From": "b@unito.it",
+        "To": "c@unito.it",
         "Subject": "Disponibilità volumi richiesti",
         "Body": "Ciao Luca, i libri richiesti in prestito interbibliotecario sono pronti per il ritiro.",
         "IsRead": false

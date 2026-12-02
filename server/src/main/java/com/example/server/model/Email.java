@@ -43,6 +43,7 @@ public class Email {
 
     @Override
     public String toString() {
-        return subject + " | " + from + " | " + body + " | " + to + "\n";
+        return "From: " + from + " Subject: " + subject + "\n";
     }
+
 }

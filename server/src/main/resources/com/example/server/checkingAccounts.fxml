@@ -7,7 +7,6 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.control.TextArea?>
 
 <GridPane xmlns="http://javafx.com/javafx/17.0.12"
           xmlns:fx="http://javafx.com/fxml/1"
@@ -52,6 +51,7 @@
           maxHeight="Infinity">
         <Label text="Inbox" styleClass="section-title" />
         <ListView fx:id="inboxView"
+                  styleClass="list-view"
                   VBox.vgrow="ALWAYS"
                   maxWidth="Infinity"
                   maxHeight="Infinity"
@@ -63,11 +63,9 @@
           GridPane.rowIndex="1"
           maxWidth="Infinity"
           maxHeight="Infinity">
-        <Label text="Elenco mail" styleClass="section-title" />
-        <TextArea fx:id="mailView"
-                  styleClass="mail-detail-view"
-                  editable="false"
-                  wrapText="true"
+        <Label text="Mail" styleClass="section-title" />
+        <ListView fx:id="mailView"
+                  styleClass="list-view"
                   VBox.vgrow="ALWAYS"
                   maxWidth="Infinity"
                   maxHeight="Infinity"

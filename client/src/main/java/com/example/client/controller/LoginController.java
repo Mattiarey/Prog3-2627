@@ -51,7 +51,7 @@ public class LoginController implements DataModelAwareController {
             isAccountPresent = loginSocket.loginRequest(email).get();
         }
         catch(ExecutionException | InterruptedException e) {
-            feedbackLabel.setText("Error during login request!");
+            feedbackLabel.setText("The server is not active!");
             return;
         }
         if(!isAccountPresent) {

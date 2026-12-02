@@ -46,20 +46,20 @@ public class ClientHandler implements Runnable {
 
     private String executeTask(String codeLine, Scanner in) {
         switch(codeLine) {
-            case "100": // Login
+            case "100": //Login
                 String mail = in.nextLine().trim();
                 if(dataModel.checkUserMail(mail)) {
-                    dataModel.addLog("Nuovo login rilevato: " + mail);
+                    dataModel.addLog(3, "Nuovo login rilevato: " + mail);
                     return "100";
                 } else
                     return "404";
 
-            case "200": // Polling
+            case "200": //Polling
                 String user = in.nextLine().trim();
                 List<Email>mails = dataModel.getUserMails(user);
                 if(mails == null)
                     return "404";
-                dataModel.addLog("Richiesta di polling ricevuta da: " + user);
+                dataModel.addLog(4, "Richiesta di polling ricevuta da: " + user);
                 return formatEmails(mails);
 
             case "300": //Invio email
@@ -72,7 +72,7 @@ public class ClientHandler implements Runnable {
                 boolean added = dataModel.addMailToMailBox(to, messageId, from, to, subject, body, isRead);
                 if(!added)
                     return "404";
-                dataModel.addLog("Nuova mail ricevuta per l'account: " + to + " - Oggetto: " + subject);
+                dataModel.addLog(1, "Nuova mail ricevuta per l'account: " + to + " - Oggetto: " + subject);
                 return "200";
 
             case "400": //Cancellazione email
@@ -81,7 +81,7 @@ public class ClientHandler implements Runnable {
                 boolean deleted = dataModel.deleteMailFromMailBox(deleteFrom, deleteMessageId);
                 if(!deleted)
                     return "404";
-                dataModel.addLog("Mail eliminata dall'account: " + deleteFrom + " - Oggetto: " + deleteMessageId);
+                dataModel.addLog(2, "Mail eliminata dall'account: " + deleteFrom + " - Oggetto: " + deleteMessageId);
                 return "300";
 
             default:
