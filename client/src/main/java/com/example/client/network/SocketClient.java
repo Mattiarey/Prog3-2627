@@ -1,7 +1,6 @@
 package com.example.client.network;
 
 import com.example.client.model.DataModel;
-
 import java.util.concurrent.*;
 
 public class SocketClient {
