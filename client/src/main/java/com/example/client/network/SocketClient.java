@@ -1,15 +1,19 @@
 package com.example.client.network;
 
 import com.example.client.model.DataModel;
+
 import java.util.concurrent.*;
 
 public class SocketClient {
-    private final ScheduledExecutorService pollingExecutor;
+    private ScheduledExecutorService pollingExecutor;
     private final DataModel dataModel;
     private final int port = 9000;
 
     public SocketClient(DataModel dataModel) {
         this.dataModel = dataModel;
+    }
+
+    public void setupExecutor() {
         pollingExecutor = Executors.newScheduledThreadPool(2);
     }
 
@@ -27,5 +31,15 @@ public class SocketClient {
 
     public boolean loginRequest(String email) throws ExecutionException, InterruptedException {
         return pollingExecutor.submit(new MailLogin(email, port)).get();
+    }
+
+    public void logoutRequest() {
+        pollingExecutor.submit(new MailLogout(dataModel, port));
+        shutdown();
+    }
+
+    public void shutdown() {
+        if(pollingExecutor != null && !pollingExecutor.isShutdown())
+            pollingExecutor.shutdown();
     }
 }

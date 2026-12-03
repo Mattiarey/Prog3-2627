@@ -15,9 +15,11 @@ public class Client {
 
     public static class StartClient extends Application {
         @Override
-        public void start(Stage stage) throws IOException {
+        public void start(Stage stage) {
             DataModel dataModel = new DataModel();
-            ViewChanger viewChanger = new ViewChanger(stage, dataModel);
+            SocketClient socketClient = new SocketClient(dataModel);
+            ViewChanger viewChanger = new ViewChanger(stage, dataModel, socketClient);
+            stage.setOnCloseRequest(event -> {socketClient.shutdown();});
             viewChanger.setView("login.fxml", "Client - Login", 600, 500);
         }
     }

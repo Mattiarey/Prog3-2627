@@ -24,6 +24,7 @@ public class Server {
             Scene scene = new Scene(fxmlLoader.load(), bounds.getWidth() * 0.8, bounds.getHeight() * 0.8);
             stage.setTitle("Server - Console di LOG");
             stage.setScene(scene);
+            stage.setOnCloseRequest(event -> {SocketServer.shutdown();});
             DataModel dataModel = new DataModel();
             dataModel.initializeData();
             LogController controller = fxmlLoader.getController();

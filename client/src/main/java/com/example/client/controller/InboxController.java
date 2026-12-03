@@ -5,8 +5,6 @@ import com.example.client.model.Email;
 import com.example.client.network.SocketClient;
 import com.example.client.view.ViewChanger;
 import javafx.beans.binding.Bindings;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
@@ -14,9 +12,8 @@ import javafx.scene.control.TextArea;
 import java.io.IOException;
 
 public class InboxController implements DataModelAwareController {
-    private DataModel dataModel;
+    private SocketClient socket;
     private ViewChanger viewChanger;
-    private SocketClient socketClient;
 
     @FXML
     private ListView<Email>mailListView;
@@ -28,9 +25,9 @@ public class InboxController implements DataModelAwareController {
     private Label serverStatusLabel;
 
     @Override
-    public void setup(DataModel dataModel, ViewChanger viewChanger) {
-        this.dataModel = dataModel;
+    public void setup(DataModel dataModel, SocketClient socket, ViewChanger viewChanger) {
         this.viewChanger = viewChanger;
+        this.socket = socket;
 
         mailListView.setItems(dataModel.getInboxListProperty());
         mailView.textProperty().bind(dataModel.getCurrentMailProperty());
@@ -48,8 +45,7 @@ public class InboxController implements DataModelAwareController {
                 )
         );
 
-        socketClient = new SocketClient(dataModel);
-        socketClient.pollingRequest();
+        socket.pollingRequest();
         dataModel.setServerStatusProperty("SERVER CONNECTED");
     }
 
@@ -60,7 +56,7 @@ public class InboxController implements DataModelAwareController {
 
     @FXML
     private void onSendButtonClick() {
-        socketClient.sendRequest();
+        socket.sendRequest();
         if(actionStatusLabel != null)
             actionStatusLabel.setText("Invio messaggio...");
     }
@@ -85,14 +81,14 @@ public class InboxController implements DataModelAwareController {
                 actionStatusLabel.setText("Seleziona una mail da cancellare");
             return;
         }
-        socketClient.deleteRequest();
+        socket.deleteRequest();
         if(actionStatusLabel != null)
             actionStatusLabel.setText("Cancellazione mail...");
     }
 
     @FXML
     private void onExitButtonClick() throws IOException {
-        dataModel.resetUser();
+        socket.logoutRequest();
         viewChanger.setView("login.fxml", "Client - Login", 600, 500);
     }
 }

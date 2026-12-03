@@ -5,8 +5,7 @@ import javafx.beans.property.ListProperty;
 import javafx.beans.property.SimpleListProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Text;
+import javafx.scene.control.Label;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
@@ -16,35 +15,44 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DataModel {
+    public enum ServerOperation {
+        INITIALIZATION("op-init"),
+        LOGIN("op-login"),
+        POLLING("op-poll"),
+        ADDING("op-add"),
+        DELETING("op-del"),
+        DISCONNECTING("op-disc");
+
+        private final String styleClass;
+
+        ServerOperation(String styleClass) {
+            this.styleClass = styleClass;
+        }
+
+        public String getStyleClass() {
+            return styleClass;
+        }
+    }
+
     private static ArrayList<MailBox>storedMailBox;
     private final ListProperty<MailBox>selectedInboxMails;
     private final ListProperty<String>currentMailProperty;
-    private final ObservableList<Text>terminalList;
-
-    public enum ServerOperation {
-        INITIALIZATION("#d97706"),
-        ADDING("#34d399"),
-        DELETING("#fb7185"),
-        LOGIN("#60a5fa"),
-        POLLING("#eab308"),
-        DISCONNECTING("#a78bfa");
-
-        private final String color;
-
-        ServerOperation(String color) {
-            this.color = color;
-        }
-
-        public static String getColor(int index) {
-            return values()[index].color;
-        }
-    }
+    private final ObservableList<Label>terminalList;
 
     public DataModel() {
         storedMailBox = new ArrayList<>();
         selectedInboxMails = new SimpleListProperty<>(FXCollections.observableArrayList());
         currentMailProperty = new SimpleListProperty<>(FXCollections.observableArrayList());
         terminalList = FXCollections.observableArrayList();
+    }
+
+    public void resetMailBox(String user) {
+        for(MailBox mb : storedMailBox) {
+            if(mb.getMailBoxEmail().equals(user)) {
+                mb.resetDownloadedMails();
+                break;
+            }
+        }
     }
 
     public ListProperty<MailBox>getSelectedInboxProperty() {
@@ -55,7 +63,7 @@ public class DataModel {
         return currentMailProperty;
     }
 
-    public ObservableList<Text>getTerminalListProperty() {
+    public ObservableList<Label>getTerminalListProperty() {
         return terminalList;
     }
 
@@ -65,9 +73,8 @@ public class DataModel {
 
     public List<Email>getUserMails(String userMail) {
         for(MailBox lookingBox : storedMailBox) {
-            if(lookingBox.getMailBoxEmail().equals(userMail)) {
-                return lookingBox.getMails();
-            }
+            if(lookingBox.getMailBoxEmail().equals(userMail))
+                return lookingBox.getMailsNotDownloaded();
         }
         return null;
     }
@@ -109,8 +116,8 @@ public class DataModel {
     public void initializeData() {
         loadMailBox();
         displayMailBox();
-        addLog(0, "Inizializzazione server - Carico le inbox degli account");
-        addLog(0, "Mailbox caricate - In attesa di client");
+        addLog(ServerOperation.INITIALIZATION, "Inizializzazione server - Carico le inbox degli account");
+        addLog(ServerOperation.INITIALIZATION, "Mailbox caricate - In attesa di client");
     }
 
     private void displayMailBox() {
@@ -147,10 +154,10 @@ public class DataModel {
         }
     }
 
-    public void addLog(int operationIndex, String message) {
+    public void addLog(ServerOperation operation, String message) {
         Platform.runLater(() -> {
-            Text row = new Text(message);
-            row.setFill(Color.web(ServerOperation.getColor(operationIndex)));
+            Label row = new Label(message);
+            row.getStyleClass().add(operation.getStyleClass());
             terminalList.add(row);
         });
     }

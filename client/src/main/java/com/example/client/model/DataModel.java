@@ -32,7 +32,7 @@ public class DataModel {
     }
 
     public void updateMails(List<Email>newMails) {
-        Platform.runLater(() -> emailList.setAll(newMails));
+        Platform.runLater(() -> emailList.addAll(newMails));
     }
 
     public void setCurrentUser(String currentUser) {
@@ -47,10 +47,13 @@ public class DataModel {
         return currentUser;
     }
 
-    public void resetUser() {
+    public void resetUserInterface() {
         this.currentUser = null;
         this.emailList.clear();
-        this.currentMailProperty.set("");
+    }
+
+    public void resetInterface() {
+        Platform.runLater(this::resetUserInterface);
     }
 
     public void setServerStatus(String newStatus) {

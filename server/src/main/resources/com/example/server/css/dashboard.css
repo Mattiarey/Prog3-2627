@@ -57,3 +57,31 @@
     -fx-background-color: transparent;
     -fx-font-weight: normal;
 }
+
+.terminal-view .label {
+    -fx-text-fill: #e2e8f0;
+}
+
+.terminal-view .label.op-init {
+    -fx-text-fill: #d97706;
+}
+
+.terminal-view .label.op-add {
+    -fx-text-fill: #34d399;
+}
+
+.terminal-view .label.op-del {
+    -fx-text-fill: #fb7185;
+}
+
+.terminal-view .label.op-login {
+    -fx-text-fill: #60a5fa;
+}
+
+.terminal-view .label.op-poll {
+    -fx-text-fill: #eab308;
+}
+
+.terminal-view .label.op-disc {
+    -fx-text-fill: #a78bfa;
+}

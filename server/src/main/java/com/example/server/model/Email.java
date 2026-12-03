@@ -7,6 +7,7 @@ public class Email {
     private final String subject;
     private final String body;
     private final boolean isRead;
+    private boolean isDownloaded;
 
     public Email(String messageId, String from, String to, String subject, String body, boolean isRead) {
         this.messageId = messageId;
@@ -15,6 +16,15 @@ public class Email {
         this.subject = subject;
         this.body = body;
         this.isRead = isRead;
+        this.isDownloaded = false;
+    }
+
+    public void setIsDownloaded(boolean isDownloaded) {
+        this.isDownloaded = isDownloaded;
+    }
+
+    public boolean getIsDownloaded() {
+        return isDownloaded;
     }
 
     public String getFrom() {

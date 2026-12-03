@@ -15,11 +15,13 @@ import java.util.regex.Matcher;
 
 public class LoginController implements DataModelAwareController {
     private DataModel dataModel;
+    private SocketClient socket;
     private ViewChanger viewChanger;
     private static final Pattern EMAIL_REGEX = Pattern.compile("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
 
-    public void setup(DataModel dataModel, ViewChanger viewChanger) {
+    public void setup(DataModel dataModel, SocketClient socket, ViewChanger viewChanger) {
         this.dataModel = dataModel;
+        this.socket = socket;
         this.viewChanger = viewChanger;
     }
 
@@ -44,10 +46,10 @@ public class LoginController implements DataModelAwareController {
             return;
         }
 
-        SocketClient loginSocket = new SocketClient(dataModel);
+        socket.setupExecutor();
         boolean isAccountPresent;
         try {
-            isAccountPresent = loginSocket.loginRequest(email);
+            isAccountPresent = socket.loginRequest(email);
         }
         catch(ExecutionException e) {
             feedbackLabel.setText("The server is not responding! Please try again later.");

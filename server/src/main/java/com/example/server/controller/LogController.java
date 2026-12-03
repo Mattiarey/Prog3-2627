@@ -8,24 +8,20 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.text.Text;
 
 public class LogController {
-    DataModel dataModel;
-
     @FXML
     private ListView<MailBox>inboxView;
     @FXML
     private ListView<String>mailView;
     @FXML
-    private ListView<Text>serverLogView;
+    private ListView<Label>serverLogView;
 
     public void setup(DataModel dataModel) {
-        this.dataModel = dataModel;
         inboxView.setItems(dataModel.getSelectedInboxProperty());
         mailView.setItems(dataModel.getCurrentMailProperty());
+        mailView.setPlaceholder(new Label("Seleziona una casella per visualizzare le mail"));
         serverLogView.setItems(dataModel.getTerminalListProperty());
-
         dataModel.getCurrentMailProperty().bind(
                 Bindings.createObjectBinding(
                         () -> {
@@ -41,6 +37,5 @@ public class LogController {
                         inboxView.getSelectionModel().selectedItemProperty()
                 )
         );
-        mailView.setPlaceholder(new Label("Seleziona una casella per visualizzare le mail"));
     }
 }
