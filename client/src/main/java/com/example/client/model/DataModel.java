@@ -9,11 +9,13 @@ import java.util.List;
 public class DataModel {
     private final ObservableList<Email>emailList;
     private final SimpleStringProperty currentMailProperty;
+    private final SimpleStringProperty serverStatusProperty;
     private String currentUser;
 
     public DataModel() {
         this.emailList = FXCollections.observableArrayList();
         this.currentMailProperty = new SimpleStringProperty();
+        this.serverStatusProperty = new SimpleStringProperty();
         this.currentUser = null;
     }
 
@@ -25,12 +27,20 @@ public class DataModel {
         return currentMailProperty;
     }
 
+    public SimpleStringProperty getServerStatusProperty() {
+        return serverStatusProperty;
+    }
+
     public void updateMails(List<Email>newMails) {
         Platform.runLater(() -> emailList.setAll(newMails));
     }
 
     public void setCurrentUser(String currentUser) {
         this.currentUser = currentUser;
+    }
+
+    public void setServerStatusProperty(String serverStatus) {
+        serverStatusProperty.setValue(serverStatus);
     }
 
     public String getCurrentUser() {
@@ -41,5 +51,9 @@ public class DataModel {
         this.currentUser = null;
         this.emailList.clear();
         this.currentMailProperty.set("");
+    }
+
+    public void setServerStatus(String newStatus) {
+        Platform.runLater(() -> setServerStatusProperty(newStatus));
     }
 }

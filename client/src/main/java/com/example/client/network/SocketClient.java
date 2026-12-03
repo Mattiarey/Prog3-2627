@@ -4,13 +4,13 @@ import com.example.client.model.DataModel;
 import java.util.concurrent.*;
 
 public class SocketClient {
-    private ScheduledExecutorService pollingExecutor;
+    private final ScheduledExecutorService pollingExecutor;
     private final DataModel dataModel;
     private final int port = 9000;
 
     public SocketClient(DataModel dataModel) {
         this.dataModel = dataModel;
-        pollingExecutor = Executors.newScheduledThreadPool(3);
+        pollingExecutor = Executors.newScheduledThreadPool(2);
     }
 
     public void pollingRequest() {
@@ -18,14 +18,14 @@ public class SocketClient {
     }
 
     public void sendRequest() {
-        pollingExecutor.submit(new MailForward(dataModel, port));
+        pollingExecutor.submit(new MailSend(dataModel, port));
     }
 
     public void deleteRequest() {
         pollingExecutor.submit(new MailDelete(dataModel, port));
     }
 
-    public Future<Boolean>loginRequest(String email) throws ExecutionException, InterruptedException {
-        return pollingExecutor.submit(new MailLogin(email, port));
+    public boolean loginRequest(String email) throws ExecutionException, InterruptedException {
+        return pollingExecutor.submit(new MailLogin(email, port)).get();
     }
 }

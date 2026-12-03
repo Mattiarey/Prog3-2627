@@ -20,7 +20,9 @@ public class InboxController implements DataModelAwareController {
     @FXML
     private TextArea mailView;
     @FXML
-    private Label statusLabel;
+    private Label actionStatusLabel;
+    @FXML
+    private Label serverStatusLabel;
 
     @Override
     public void setup(DataModel dataModel, ViewChanger viewChanger) {
@@ -28,40 +30,42 @@ public class InboxController implements DataModelAwareController {
         this.viewChanger = viewChanger;
         mailListView.setItems(dataModel.getInboxListProperty());
         mailView.textProperty().bind(dataModel.getCurrentMailProperty());
+        serverStatusLabel.textProperty().bind(dataModel.getServerStatusProperty());
         socketClient = new SocketClient(dataModel);
         socketClient.pollingRequest();
+        dataModel.setServerStatusProperty("SERVER CONNECTED");
     }
 
     @FXML
     private void onSendButtonClick() {
         socketClient.sendRequest();
-        if(statusLabel != null)
-            statusLabel.setText("Invio messaggio...");
+        if(actionStatusLabel != null)
+            actionStatusLabel.setText("Invio messaggio...");
     }
 
     @FXML
     private void onForwardButtonClick() {
         Email selected = mailListView.getSelectionModel().getSelectedItem();
         if(selected == null) {
-            if(statusLabel != null)
-                statusLabel.setText("Seleziona una mail da inoltrare");
+            if(actionStatusLabel != null)
+                actionStatusLabel.setText("Seleziona una mail da inoltrare");
             return;
         }
-        if(statusLabel != null)
-            statusLabel.setText("Inoltro mail: " + selected);
+        if(actionStatusLabel != null)
+            actionStatusLabel.setText("Inoltro mail: " + selected);
     }
 
     @FXML
     private void onDeleteButtonClick() {
         Email selected = mailListView.getSelectionModel().getSelectedItem();
         if(selected == null) {
-            if(statusLabel != null)
-                statusLabel.setText("Seleziona una mail da cancellare");
+            if(actionStatusLabel != null)
+                actionStatusLabel.setText("Seleziona una mail da cancellare");
             return;
         }
         socketClient.deleteRequest();
-        if(statusLabel != null)
-            statusLabel.setText("Cancellazione mail...");
+        if(actionStatusLabel != null)
+            actionStatusLabel.setText("Cancellazione mail...");
     }
 
     @FXML

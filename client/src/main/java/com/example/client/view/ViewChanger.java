@@ -18,23 +18,28 @@ public class ViewChanger {
         this.dataModel = dataModel;
     }
 
-    public void setView(String fxmlFileName, String title, double width, double height) throws IOException {
-        URL fxmlUrl = ViewChanger.class.getResource("/com/example/client/" + fxmlFileName);
-        if(fxmlUrl == null) {
-            throw new IOException("File FXML non trovato: " + fxmlFileName);
+    public void setView(String fxmlFileName, String title, double width, double height) {
+        try {
+            URL fxmlUrl = ViewChanger.class.getResource("/com/example/client/" + fxmlFileName);
+            if(fxmlUrl == null) {
+                throw new IOException("File FXML non trovato: " + fxmlFileName);
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
+            Parent root = loader.load();
+
+            Object controller = loader.getController();
+            if(controller instanceof DataModelAwareController awareController) {
+                awareController.setup(dataModel, this);
+            }
+
+            Scene scene = new Scene(root, width, height);
+            stage.setTitle(title);
+            stage.setScene(scene);
+            stage.show();
         }
-
-        FXMLLoader loader = new FXMLLoader(fxmlUrl);
-        Parent root = loader.load();
-
-        Object controller = loader.getController();
-        if(controller instanceof DataModelAwareController awareController) {
-            awareController.setup(dataModel, this);
+        catch (IOException e) {
+            e.printStackTrace();
         }
-
-        Scene scene = new Scene(root, width, height);
-        stage.setTitle(title);
-        stage.setScene(scene);
-        stage.show();
     }
 }

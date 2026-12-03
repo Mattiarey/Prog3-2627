@@ -39,9 +39,10 @@ public class MailPolling implements Runnable {
             if(!response.equals("404")) {
                 List<Email>responseList = extractEmailsFromResponse(response);
                 dataModel.updateMails(responseList);
+                dataModel.setServerStatus("SERVER CONNECTED");
             }
-        } catch (Exception e) {
-            System.err.println("Errore durante il polling: " + e.getMessage());
+        } catch(Exception e) {
+            dataModel.setServerStatus("SERVER DISCONNECTED");
         }
     }
 
