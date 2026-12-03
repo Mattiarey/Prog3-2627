@@ -8,11 +8,13 @@
             stylesheets="@../../../css/inbox.css"
             xmlns:fx="http://javafx.com/fxml/1"
             xmlns="http://javafx.com/javafx/17.0.12"
-            fx:controller="com.example.client.controller.InboxController"
->
+            fx:controller="com.example.client.controller.InboxController">
+
     <top>
         <ToolBar prefHeight="46.0" styleClass="mail-toolbar">
             <items>
+                <Button onAction="#onNewMessageButtonClick" text="+ New Message"
+                        styleClass="action-btn, new-msg-btn" />
                 <Button onAction="#onSendButtonClick" text="Invia"
                         styleClass="action-btn, primary-btn" />
                 <Button onAction="#onForwardButtonClick" text="Inoltra"
@@ -22,13 +24,13 @@
                 <Separator orientation="VERTICAL" />
                 <Region HBox.hgrow="ALWAYS" />
                 <Button onAction="#onExitButtonClick" text="Esci"
-                        styleClass="action-btn" />
+                        styleClass="action-btn, quiet-btn" />
             </items>
         </ToolBar>
     </top>
 
     <center>
-        <SplitPane dividerPositions="0.38" styleClass="mail-split-pane">
+        <SplitPane dividerPositions="0.36" styleClass="mail-split-pane">
             <VBox spacing="6.0" styleClass="pane-box">
                 <padding>
                     <Insets top="8.0" right="6.0" bottom="8.0" left="8.0" />
@@ -49,12 +51,13 @@
     </center>
 
     <bottom>
-        <HBox alignment="CENTER_LEFT" styleClass="status-bar">
+        <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="status-bar">
             <padding>
-                <Insets top="4.0" right="12.0" bottom="4.0" left="12.0" />
+                <Insets top="4.0" right="10.0" bottom="4.0" left="10.0" />
             </padding>
             <Label fx:id="actionStatusLabel" text="Posta in arrivo" styleClass="status-label" />
-            <Label fx:id="serverStatusLabel" text="" styleClass="status-label"/>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="serverStatusLabel" text="" styleClass="status-label" />
         </HBox>
     </bottom>
 

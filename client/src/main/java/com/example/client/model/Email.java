@@ -19,6 +19,10 @@ public class Email {
 
     @Override
     public String toString() {
-        return subject + " | " + from + " | " + body + " | " + to + "\n";
+        return from + " | " + subject;
+    }
+
+    public String getBody() {
+        return body;
     }
 }

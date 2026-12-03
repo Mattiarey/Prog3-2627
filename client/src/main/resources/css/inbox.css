@@ -1,128 +1,160 @@
 .root {
-    -fx-font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-family: "Segoe UI", "Inter", "Liberation Sans", sans-serif;
     -fx-font-size: 13px;
-    -fx-background-color: #f6f7f9;
+    -fx-background-color: #f4f5f7;
 }
 
 .mail-toolbar {
-    -fx-background-color: #eef1f5;
-    -fx-border-color: transparent transparent #d4d9e2 transparent;
+    -fx-background-color: #f9f9fb;
+    -fx-border-color: transparent transparent #e0e2e6 transparent;
     -fx-border-width: 0 0 1 0;
-    -fx-padding: 6 12 6 12;
+    -fx-padding: 5 10 5 10;
 }
 
 .mail-toolbar .separator:vertical .line {
-    -fx-border-color: #cfd5df;
+    -fx-border-color: #e0e2e6;
     -fx-border-width: 0 1 0 0;
 }
 
 .action-btn {
     -fx-background-color: #ffffff;
-    -fx-text-fill: #1f2937;
-    -fx-border-color: #cbd2dc;
+    -fx-text-fill: #1f2328;
+    -fx-border-color: #d0d4dc;
     -fx-border-radius: 5;
     -fx-background-radius: 5;
-    -fx-padding: 6 14 6 14;
+    -fx-padding: 5 12 5 12;
     -fx-cursor: hand;
 }
 
 .action-btn:hover {
-    -fx-background-color: #f3f6fa;
-    -fx-border-color: #9aa5b4;
+    -fx-background-color: #f0f2f5;
+    -fx-border-color: #b8bec9;
 }
 
 .action-btn:pressed {
-    -fx-background-color: #e4e9f0;
+    -fx-background-color: #e4e7ec;
+}
+
+.new-msg-btn {
+    -fx-background-color: #0a84ff;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-border-color: #0a84ff;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.new-msg-btn:hover {
+    -fx-background-color: #0060df;
+    -fx-border-color: #0060df;
+}
+
+.new-msg-btn:pressed {
+    -fx-background-color: #0047a8;
+    -fx-border-color: #0047a8;
 }
 
 .primary-btn {
-    -fx-background-color: #0a60ff;
-    -fx-text-fill: #ffffff;
+    -fx-background-color: #e8f1ff;
+    -fx-text-fill: #0060df;
     -fx-font-weight: bold;
-    -fx-border-color: #0952d9;
+    -fx-border-color: #b8d4ff;
 }
 
 .primary-btn:hover {
-    -fx-background-color: #0952d9;
+    -fx-background-color: #d7e7ff;
+    -fx-border-color: #96beff;
 }
 
 .primary-btn:pressed {
-    -fx-background-color: #0743b2;
+    -fx-background-color: #c2daff;
 }
 
 .danger-btn:hover {
-    -fx-background-color: #fef2f2;
-    -fx-text-fill: #b91c1c;
-    -fx-border-color: #fca5a5;
+    -fx-background-color: #fff0f0;
+    -fx-text-fill: #c50042;
+    -fx-border-color: #f5b5be;
+}
+
+.quiet-btn {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: #4b525c;
+}
+
+.quiet-btn:hover {
+    -fx-background-color: #e9ecef;
+    -fx-border-color: #d0d4dc;
+    -fx-text-fill: #1f2328;
 }
 
 .mail-split-pane {
-    -fx-background-color: #f6f7f9;
+    -fx-background-color: #f4f5f7;
 }
 
 .mail-split-pane > .split-pane-divider {
-    -fx-background-color: #dde2ea;
+    -fx-background-color: #e0e2e6;
     -fx-padding: 0 1 0 1;
 }
 
 .pane-box {
-    -fx-background-color: #f6f7f9;
+    -fx-background-color: #f4f5f7;
 }
 
 .section-title {
     -fx-font-size: 12px;
     -fx-font-weight: bold;
-    -fx-text-fill: #4b5563;
+    -fx-text-fill: #4b525c;
 }
 
 .mail-list {
     -fx-background-color: #ffffff;
-    -fx-border-color: #d6dce5;
-    -fx-border-radius: 6;
-    -fx-background-radius: 6;
+    -fx-border-color: #e0e2e6;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
 }
 
 .mail-list .list-cell {
     -fx-padding: 10 12 10 12;
-    -fx-text-fill: #1f2937;
-    -fx-border-color: transparent transparent #edf0f5 transparent;
+    -fx-text-fill: #1f2328;
+    -fx-border-color: transparent transparent #eef0f3 transparent;
     -fx-border-width: 0 0 1 0;
 }
 
 .mail-list .list-cell:filled:hover {
-    -fx-background-color: #f0f5ff;
+    -fx-background-color: #f5f8fc;
 }
 
 .mail-list .list-cell:filled:selected,
 .mail-list .list-cell:filled:selected:hover {
-    -fx-background-color: #1d6feb;
-    -fx-text-fill: #ffffff;
+    -fx-background-color: #dcebff;
+    -fx-text-fill: #0052cc;
 }
 
 .mail-preview {
     -fx-background-color: #ffffff;
-    -fx-border-color: #d6dce5;
-    -fx-border-radius: 6;
-    -fx-background-radius: 6;
+    -fx-border-color: #e0e2e6;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
 }
 
 .mail-preview .content {
     -fx-background-color: #ffffff;
-    -fx-padding: 12;
+    -fx-padding: 14;
 }
 
 .mail-preview .text {
-    -fx-fill: #1f2937;
-    -fx-line-spacing: 3;
+    -fx-fill: #1f2328;
+    -fx-line-spacing: 4;
 }
 
 .status-bar {
-    -fx-background-color: #eceef2;
-    -fx-border-color: #d0d4dc transparent transparent transparent;
+    -fx-background-color: #f9f9fb;
+    -fx-border-color: #e0e2e6 transparent transparent transparent;
     -fx-border-width: 1 0 0 0;
 }
 
 .status-label {
     -fx-font-size: 11px;
-    -fx-text-fill: #555555;
+    -fx-text-fill: #57606a;
 }

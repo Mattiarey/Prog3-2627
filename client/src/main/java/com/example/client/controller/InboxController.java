@@ -4,6 +4,9 @@ import com.example.client.model.DataModel;
 import com.example.client.model.Email;
 import com.example.client.network.SocketClient;
 import com.example.client.view.ViewChanger;
+import javafx.beans.binding.Bindings;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
@@ -28,12 +31,31 @@ public class InboxController implements DataModelAwareController {
     public void setup(DataModel dataModel, ViewChanger viewChanger) {
         this.dataModel = dataModel;
         this.viewChanger = viewChanger;
+
         mailListView.setItems(dataModel.getInboxListProperty());
         mailView.textProperty().bind(dataModel.getCurrentMailProperty());
         serverStatusLabel.textProperty().bind(dataModel.getServerStatusProperty());
+        dataModel.getCurrentMailProperty().bind(
+                Bindings.createStringBinding(
+                        () -> {
+                            Email selectedMail = mailListView.getSelectionModel().getSelectedItem();
+                            if(selectedMail != null)
+                                return selectedMail.getBody();
+                            else
+                                return "";
+                        },
+                        mailListView.getSelectionModel().selectedItemProperty()
+                )
+        );
+
         socketClient = new SocketClient(dataModel);
         socketClient.pollingRequest();
         dataModel.setServerStatusProperty("SERVER CONNECTED");
+    }
+
+    @FXML
+    private void onNewMessageButtonClick() {
+
     }
 
     @FXML
