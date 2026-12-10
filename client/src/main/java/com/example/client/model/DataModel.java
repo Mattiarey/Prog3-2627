@@ -11,11 +11,13 @@ public class DataModel {
     private final SimpleStringProperty currentMailProperty;
     private final SimpleStringProperty serverStatusProperty;
     private String currentUser;
+    private String lastIdReceived;
 
     public DataModel() {
         this.emailList = FXCollections.observableArrayList();
         this.currentMailProperty = new SimpleStringProperty();
         this.serverStatusProperty = new SimpleStringProperty();
+        this.lastIdReceived = "0";
         this.currentUser = null;
     }
 
@@ -33,6 +35,7 @@ public class DataModel {
 
     public void updateMails(List<Email>newMails) {
         Platform.runLater(() -> emailList.addAll(newMails));
+        lastIdReceived = newMails.getLast().getId();
     }
 
     public void setCurrentUser(String currentUser) {
@@ -45,6 +48,14 @@ public class DataModel {
 
     public String getCurrentUser() {
         return currentUser;
+    }
+
+    public String getLastIdReceived() {
+        return lastIdReceived;
+    }
+
+    public void setLastIdReceived(String lastIdReceived) {
+        this.lastIdReceived = lastIdReceived;
     }
 
     public void resetUserInterface() {

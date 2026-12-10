@@ -51,14 +51,7 @@ public class InboxController implements DataModelAwareController {
 
     @FXML
     private void onNewMessageButtonClick() {
-
-    }
-
-    @FXML
-    private void onSendButtonClick() {
-        socket.sendRequest();
-        if(actionStatusLabel != null)
-            actionStatusLabel.setText("Invio messaggio...");
+        viewChanger.openModalView("newMessage.fxml", "Nuovo messaggio", 520, 420);
     }
 
     @FXML
@@ -69,8 +62,10 @@ public class InboxController implements DataModelAwareController {
                 actionStatusLabel.setText("Seleziona una mail da inoltrare");
             return;
         }
-        if(actionStatusLabel != null)
+        if(actionStatusLabel != null) {
+            socket.sendRequest(selected);
             actionStatusLabel.setText("Inoltro mail: " + selected);
+        }
     }
 
     @FXML
@@ -81,13 +76,13 @@ public class InboxController implements DataModelAwareController {
                 actionStatusLabel.setText("Seleziona una mail da cancellare");
             return;
         }
-        socket.deleteRequest();
+        socket.deleteRequest(selected.getId());
         if(actionStatusLabel != null)
             actionStatusLabel.setText("Cancellazione mail...");
     }
 
     @FXML
-    private void onExitButtonClick() throws IOException {
+    private void onExitButtonClick() {
         socket.logoutRequest();
         viewChanger.setView("login.fxml", "Client - Login", 600, 500);
     }

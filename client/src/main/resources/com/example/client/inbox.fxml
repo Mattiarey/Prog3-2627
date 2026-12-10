@@ -15,13 +15,11 @@
             <items>
                 <Button onAction="#onNewMessageButtonClick" text="+ New Message"
                         styleClass="action-btn, new-msg-btn" />
-                <Button onAction="#onSendButtonClick" text="Invia"
-                        styleClass="action-btn, primary-btn" />
+                <Separator orientation="VERTICAL" />
                 <Button onAction="#onForwardButtonClick" text="Inoltra"
                         styleClass="action-btn" />
                 <Button onAction="#onDeleteButtonClick" text="Cancella"
                         styleClass="action-btn, danger-btn" />
-                <Separator orientation="VERTICAL" />
                 <Region HBox.hgrow="ALWAYS" />
                 <Button onAction="#onExitButtonClick" text="Esci"
                         styleClass="action-btn, quiet-btn" />

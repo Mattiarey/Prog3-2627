@@ -5,11 +5,15 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.net.Socket;
+import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutionException;
+import java.util.regex.Pattern;
 
 public class MailLogin implements Callable<Boolean> {
+    private static final String LOGIN_CODE = "100";
+    private static final Pattern EMAIL_PATTERN = Pattern.compile("^[^|\\s]+$");
+
     private final int port;
     private final String email;
 
@@ -23,19 +27,23 @@ public class MailLogin implements Callable<Boolean> {
         if(email == null || email.isBlank())
             return false;
 
+        String cleanEmail = email.trim();
+        if(!EMAIL_PATTERN.matcher(cleanEmail).matches())
+            return false;
+
         try(Socket socket = new Socket("localhost", port);
              InputStream inStream = socket.getInputStream();
              OutputStream outStream = socket.getOutputStream();
-             Scanner in = new Scanner(inStream);
-             PrintWriter out = new PrintWriter(outStream, true)) {
-            out.println("100");
-            out.println(email.trim());
+             Scanner in = new Scanner(inStream, StandardCharsets.UTF_8);
+             PrintWriter out = new PrintWriter(outStream, true, StandardCharsets.UTF_8)) {
+
+            out.println(LOGIN_CODE + "|" + cleanEmail);
 
             if(!in.hasNextLine())
                 return false;
 
             String response = in.nextLine().trim();
-            return !response.equals("404");
+            return LOGIN_CODE.equals(response);
         }
     }
 }

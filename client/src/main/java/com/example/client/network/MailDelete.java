@@ -6,38 +6,55 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.net.Socket;
+import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
+import java.util.regex.Pattern;
 
 public class MailDelete implements Runnable {
+    private static final String DELETE_CODE = "400";
+    private static final Pattern SAFE_FIELD_PATTERN = Pattern.compile("^[^|\\r\\n]+$");
+
     private final DataModel dataModel;
     private final int port;
+    private final String id;
 
-    public MailDelete(DataModel dataModel, int port) {
+    public MailDelete(DataModel dataModel, int port, String id) {
         this.dataModel = dataModel;
         this.port = port;
+        this.id = id;
     }
 
     @Override
     public void run() {
-        try(Socket pollingSocket = new Socket("localhost", port);
-            InputStream inStream = pollingSocket.getInputStream();
-            OutputStream outStream = pollingSocket.getOutputStream();
-            Scanner in = new Scanner(inStream);
-            PrintWriter out = new PrintWriter(outStream, true))
-        {
-            String currentUser = dataModel.getCurrentUser();
-            out.println("400");
-            out.println(currentUser);
+        String fromDelete = dataModel.getCurrentUser().trim();
+        String idDelete = id.trim();
 
-            if(!in.hasNextLine())
+        if(!SAFE_FIELD_PATTERN.matcher(fromDelete).matches() || !SAFE_FIELD_PATTERN.matcher(idDelete).matches())
+            return;
+
+        try(Socket deleteSocket = new Socket("localhost", port);
+             InputStream inStream = deleteSocket.getInputStream();
+             OutputStream outStream = deleteSocket.getOutputStream();
+             Scanner in = new Scanner(inStream, StandardCharsets.UTF_8);
+             PrintWriter out = new PrintWriter(outStream, true, StandardCharsets.UTF_8)) {
+
+            String payload = String.join("|", DELETE_CODE, id, fromDelete);
+            out.println(payload);
+
+            if(!in.hasNextLine()) {
+                dataModel.setServerStatus("SERVER DISCONNECTED");
                 return;
-
-            String response = in.nextLine();
-            if(!response.equals("404")) {
             }
-        } catch(Exception e) {
+
+            String response = in.nextLine().trim();
+            dataModel.setServerStatus("SERVER CONNECTED");
+
+            if(DELETE_CODE.equals(response)) {
+                //TO DO
+            }
+        }
+        catch(Exception e) {
             dataModel.setServerStatus("SERVER DISCONNECTED");
         }
     }
 }
-

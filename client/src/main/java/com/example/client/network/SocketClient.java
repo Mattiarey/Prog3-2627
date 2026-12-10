@@ -1,6 +1,7 @@
 package com.example.client.network;
 
 import com.example.client.model.DataModel;
+import com.example.client.model.Email;
 
 import java.util.concurrent.*;
 
@@ -21,12 +22,12 @@ public class SocketClient {
         pollingExecutor.scheduleAtFixedRate(new MailPolling(dataModel, port), 0, 3, TimeUnit.SECONDS);
     }
 
-    public void sendRequest() {
-        pollingExecutor.submit(new MailSend(dataModel, port));
+    public void sendRequest(Email sendingEmail) {
+        pollingExecutor.submit(new MailSend(dataModel, port, sendingEmail));
     }
 
-    public void deleteRequest() {
-        pollingExecutor.submit(new MailDelete(dataModel, port));
+    public void deleteRequest(String deleteId) {
+        pollingExecutor.submit(new MailDelete(dataModel, port, deleteId));
     }
 
     public boolean loginRequest(String email) throws ExecutionException, InterruptedException {
@@ -41,5 +42,6 @@ public class SocketClient {
     public void shutdown() {
         if(pollingExecutor != null && !pollingExecutor.isShutdown())
             pollingExecutor.shutdown();
+        dataModel.setLastIdReceived("0");
     }
 }

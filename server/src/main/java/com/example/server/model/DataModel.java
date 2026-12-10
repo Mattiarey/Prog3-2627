@@ -46,15 +46,6 @@ public class DataModel {
         terminalList = FXCollections.observableArrayList();
     }
 
-    public void resetMailBox(String user) {
-        for(MailBox mb : storedMailBox) {
-            if(mb.getMailBoxEmail().equals(user)) {
-                mb.resetDownloadedMails();
-                break;
-            }
-        }
-    }
-
     public ListProperty<MailBox>getSelectedInboxProperty() {
         return selectedInboxMails;
     }
@@ -71,10 +62,10 @@ public class DataModel {
         return storedMailBox.size();
     }
 
-    public List<Email>getUserMails(String userMail) {
+    public List<Email>getUserMails(String userMail, String id) {
         for(MailBox lookingBox : storedMailBox) {
             if(lookingBox.getMailBoxEmail().equals(userMail))
-                return lookingBox.getMailsNotDownloaded();
+                return lookingBox.getMailsNotDownloaded(id);
         }
         return null;
     }
@@ -94,7 +85,7 @@ public class DataModel {
             if(lookingBox.getMailBoxEmail().equals(userMail)) {
                 List<Email>mails = lookingBox.getMails();
                 for(Email mail : mails) {
-                    if(mail.getId().equals(messageId)) {
+                    if(mail.getId().compareTo(messageId) == 0) {
                         mails.remove(mail);
                         return true;
                     }

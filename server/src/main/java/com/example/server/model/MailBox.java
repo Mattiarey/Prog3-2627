@@ -22,24 +22,17 @@ public class MailBox {
         return mailBoxEmail;
     }
 
-    public List<Email>getMailsNotDownloaded() {
+    public List<Email>getMailsNotDownloaded(String id) {
         ArrayList<Email>mailsCopy = new ArrayList<>();
         for(Email email : emails) {
-            if(!email.getIsDownloaded())
+            if(email.getId().compareTo(id) > 0)
                 mailsCopy.add(email);
-            email.setIsDownloaded(true);
         }
         return mailsCopy;
     }
 
     public List<Email>getMails() {
         return new ArrayList<>(emails);
-    }
-
-    public void resetDownloadedMails() {
-        for(Email email : emails) {
-            email.setIsDownloaded(false);
-        }
     }
 
     public String toString() {

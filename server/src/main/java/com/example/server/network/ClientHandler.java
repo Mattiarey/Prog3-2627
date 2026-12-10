@@ -7,96 +7,137 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.net.Socket;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Scanner;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class ClientHandler implements Runnable {
     private final Socket socket;
     private final DataModel dataModel;
+
+    private static final Pattern REQUEST_PATTERN = Pattern.compile("^(100|200|300|400|500)\\|(.*)$");
+    private static final Pattern POLLING_PATTERN = Pattern.compile("^([^|]+)\\|([^|]*)$");
+    private static final Pattern LOGIN_LOGOUT_PATTERN = Pattern.compile("^([^|]+)$");
+    private static final Pattern SEND_MAIL_PATTERN = Pattern.compile("^([^|]+)\\|([^|]+)\\|([^|]+)\\|([^|]*)\\|([^|]*)\\|(true|false)$", Pattern.CASE_INSENSITIVE);
+    private static final Pattern DELETE_MAIL_PATTERN = Pattern.compile("^([^|]+)\\|([^|]+)$");
 
     public ClientHandler(Socket socket, DataModel dataModel) {
         this.socket = socket;
         this.dataModel = dataModel;
     }
 
-    //Login == 100
-    //Polling == 200
-    //Invio di mail (salvataggio nella mailBox del destinatario) == 300
-    //Cancellazione di mail (cancellazione dalla mailBox del mittente) == 400
-    //Logout == 500
+    // Login == 100
+    // Polling == 200
+    // Invio di mail (salvataggio nella mailBox del destinatario) == 300
+    // Cancellazione di mail (cancellazione dalla mailBox del mittente) == 400
+    // Logout == 500
 
     @Override
     public void run() {
-        try( InputStream inStream = socket.getInputStream();
+        try(InputStream inStream = socket.getInputStream();
              OutputStream outStream = socket.getOutputStream();
-             Scanner in = new Scanner(inStream);
-             PrintWriter out = new PrintWriter(outStream, true)) {
-            while(in.hasNextLine()) {
-                String codeLine = in.nextLine().trim();
+             Scanner in = new Scanner(inStream, StandardCharsets.UTF_8);
+             PrintWriter out = new PrintWriter(outStream, true, StandardCharsets.UTF_8)) {
 
-                if(codeLine.isEmpty() || codeLine.equals("\0"))
+            while(in.hasNextLine()) {
+                String rawLine = in.nextLine();
+                if(rawLine == null)
                     continue;
 
-                out.println(executeTask(codeLine, in));
+                String line = rawLine.trim();
+                if(line.isEmpty() || line.equals("\0"))
+                    continue;
+
+                out.println(executeTask(line));
             }
-        } catch (Exception e) {
+        }
+        catch (Exception e) {
             System.err.println("Errore nella gestione del client: " + e.getMessage());
         }
     }
 
-    private String executeTask(String codeLine, Scanner in) {
-        String user;
-        switch(codeLine) {
-            case "100": //Login
-                String mail = in.nextLine().trim();
+    private String executeTask(String line) {
+        Matcher reqMatcher = REQUEST_PATTERN.matcher(line);
+        if(!reqMatcher.matches())
+            return "404";
+
+        String opCode = reqMatcher.group(1);
+        String payload = reqMatcher.group(2);
+
+        switch(opCode) {
+            case "100": {
+                Matcher m = LOGIN_LOGOUT_PATTERN.matcher(payload.trim());
+                if(!m.matches())
+                    return "404";
+                String mail = m.group(1).trim();
                 if(dataModel.checkUserMail(mail)) {
                     dataModel.addLog(DataModel.ServerOperation.LOGIN, "Nuovo login rilevato: " + mail);
                     return "100";
-                } else
+                }
+                return "404";
+            }
+            case "200": {
+                Matcher m = POLLING_PATTERN.matcher(payload.trim());
+                if(!m.matches())
                     return "404";
-
-            case "200": //Polling
-                user = in.nextLine().trim();
-                List<Email>mails = dataModel.getUserMails(user);
+                String user = m.group(1).trim();
+                String id = m.group(2).trim();
+                List<Email>mails = dataModel.getUserMails(user, id);
                 if(mails == null)
                     return "404";
                 dataModel.addLog(DataModel.ServerOperation.POLLING, "Richiesta di polling ricevuta da: " + user);
                 return formatEmails(mails);
+            }
 
-            case "300": //Invio email
-                String messageId = in.nextLine();
-                String from = in.nextLine();
-                String to = in.nextLine();
-                String subject = in.nextLine();
-                String body = in.nextLine();
-                boolean isRead = Boolean.parseBoolean(in.nextLine().trim());
+            case "300": { // Invio email: 300|messageId|from|to|subject|body|isRead
+                Matcher m = SEND_MAIL_PATTERN.matcher(payload);
+                if(!m.matches())
+                    return "404";
+                String messageId = m.group(1).trim();
+                String from = m.group(2).trim();
+                String to = m.group(3).trim();
+                String subject = m.group(4);
+                String body = m.group(5);
+                boolean isRead = Boolean.parseBoolean(m.group(6).trim());
+
                 boolean added = dataModel.addMailToMailBox(to, messageId, from, to, subject, body, isRead);
                 if(!added)
                     return "404";
                 dataModel.addLog(DataModel.ServerOperation.ADDING, "Nuova mail ricevuta per l'account: " + to + " - Oggetto: " + subject);
-                return "200";
+                return "300";
+            }
 
-            case "400": //Cancellazione email
-                String deleteMessageId = in.nextLine();
-                String deleteFrom = in.nextLine();
+            case "400": { // Cancellazione email: 400|deleteMessageId|deleteFrom
+                Matcher m = DELETE_MAIL_PATTERN.matcher(payload);
+                if(!m.matches())
+                    return "404";
+                String deleteMessageId = m.group(1).trim();
+                String deleteFrom = m.group(2).trim();
+
                 boolean deleted = dataModel.deleteMailFromMailBox(deleteFrom, deleteMessageId);
                 if(!deleted)
                     return "404";
                 dataModel.addLog(DataModel.ServerOperation.DELETING, "Mail eliminata dall'account: " + deleteFrom + " - Oggetto: " + deleteMessageId);
-                return "300";
-
-            case "500":
-                user = in.nextLine().trim();
-                dataModel.resetMailBox(user);
-                dataModel.addLog(DataModel.ServerOperation.DISCONNECTING, "User " + user + " disconnecting from the server");
                 return "400";
+            }
+
+            case "500": { // Logout: 500|user
+                Matcher m = LOGIN_LOGOUT_PATTERN.matcher(payload.trim());
+                if(!m.matches())
+                    return "404";
+                String user = m.group(1).trim();
+                dataModel.addLog(DataModel.ServerOperation.DISCONNECTING, "User " + user + " disconnecting from the server");
+                return "500";
+            }
 
             default:
                 return "404";
         }
     }
 
-    private String formatEmails(List<Email>mails) {
+    private String formatEmails(List<Email> mails) {
         if(mails.isEmpty())
             return "";
 

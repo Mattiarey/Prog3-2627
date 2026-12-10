@@ -6,8 +6,6 @@ import com.example.client.view.ViewChanger;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
-import java.io.IOException;
-
 public class Client {
     public static void main(String[] args) {
             Application.launch(StartClient.class, args);
