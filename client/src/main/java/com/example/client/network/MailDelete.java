@@ -1,6 +1,7 @@
 package com.example.client.network;
 
 import com.example.client.model.DataModel;
+import javafx.application.Platform;
 
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -50,7 +51,7 @@ public class MailDelete implements Runnable {
             dataModel.setServerStatus("SERVER CONNECTED");
 
             if(DELETE_CODE.equals(response)) {
-                //TO DO
+                dataModel.deleteMailById(id);
             }
         }
         catch(Exception e) {

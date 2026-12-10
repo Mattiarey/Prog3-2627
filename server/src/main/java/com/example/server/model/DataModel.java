@@ -105,7 +105,7 @@ public class DataModel {
     }
 
     public void initializeData() {
-        loadMailBox();
+        loadMailBoxes();
         displayMailBox();
         addLog(ServerOperation.INITIALIZATION, "Inizializzazione server - Carico le inbox degli account");
         addLog(ServerOperation.INITIALIZATION, "Mailbox caricate - In attesa di client");
@@ -115,7 +115,7 @@ public class DataModel {
         selectedInboxMails.addAll(storedMailBox);
     }
 
-    private void loadMailBox() {
+    private void loadMailBoxes() {
         JSONParser parser = new JSONParser();
         try(FileReader reader = new FileReader("src/main/resources/accounts.json")) {
             JSONArray accountsArray = (JSONArray) parser.parse(reader);

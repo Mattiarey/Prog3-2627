@@ -32,7 +32,7 @@ public class MailBox {
     }
 
     public List<Email>getMails() {
-        return new ArrayList<>(emails);
+        return emails;
     }
 
     public String toString() {

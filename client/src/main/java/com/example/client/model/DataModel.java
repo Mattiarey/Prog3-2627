@@ -34,8 +34,23 @@ public class DataModel {
     }
 
     public void updateMails(List<Email>newMails) {
-        Platform.runLater(() -> emailList.addAll(newMails));
-        lastIdReceived = newMails.getLast().getId();
+        if(!newMails.isEmpty()) {
+            Platform.runLater(() -> emailList.addAll(newMails));
+            lastIdReceived = newMails.getLast().getId();
+        }
+    }
+
+    public void deleteMailById(String id) {
+        for(Email mail : emailList) {
+            if(mail.getId().compareTo(id) == 0) {
+                Platform.runLater(() -> deleteMail(mail));
+                return;
+            }
+        }
+    }
+
+    public void deleteMail(Email mailToDelete) {
+        emailList.remove(mailToDelete);
     }
 
     public void setCurrentUser(String currentUser) {

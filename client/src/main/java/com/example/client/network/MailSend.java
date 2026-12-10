@@ -68,6 +68,7 @@ public class MailSend implements Runnable {
         }
         catch(Exception e) {
             dataModel.setServerStatus("SERVER DISCONNECTED");
+            System.out.println(e.getMessage());
         }
     }
 }

@@ -137,9 +137,9 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    private String formatEmails(List<Email> mails) {
+    private String formatEmails(List<Email>mails) {
         if(mails.isEmpty())
-            return "";
+            return "200";
 
         StringBuilder sb = new StringBuilder();
         for(int i = 0; i < mails.size(); i++) {

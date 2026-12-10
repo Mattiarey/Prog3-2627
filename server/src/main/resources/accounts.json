@@ -4,7 +4,7 @@
     "AccountMail": "a@unito.it",
     "Inbox": [
       {
-        "MessageId": "msg_101",
+        "MessageId": "1",
         "From": "b@unito.it",
         "To": "a@unito.it",
         "Subject": "Programma seminario del mese prossimo",
@@ -12,7 +12,7 @@
         "IsRead": true
       },
       {
-        "MessageId": "msg_102",
+        "MessageId": "2",
         "From": "c@unito.it",
         "To": "a@unito.it",
         "Subject": "Appunti lezione di algoritmi",
@@ -26,7 +26,7 @@
     "AccountMail": "b@unito.it",
     "Inbox": [
       {
-        "MessageId": "msg_201",
+        "MessageId": "1",
         "From": "a@unito.it",
         "To": "b@unito.it",
         "Subject": "Convocazione consiglio di dipartimento",
@@ -34,7 +34,7 @@
         "IsRead": true
       },
       {
-        "MessageId": "msg_202",
+        "MessageId": "2",
         "From": "c@unito.it",
         "To": "b@unito.it",
         "Subject": "Conferma learning agreement",
@@ -48,7 +48,7 @@
     "AccountMail": "c@unito.it",
     "Inbox": [
       {
-        "MessageId": "msg_301",
+        "MessageId": "1",
         "From": "a@unito.it",
         "To": "c@unito.it",
         "Subject": "Bozza articolo su reti neurali",
@@ -56,7 +56,7 @@
         "IsRead": true
       },
       {
-        "MessageId": "msg_302",
+        "MessageId": "2",
         "From": "b@unito.it",
         "To": "c@unito.it",
         "Subject": "Disponibilità volumi richiesti",
