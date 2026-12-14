@@ -19,7 +19,7 @@ public class SocketClient {
     }
 
     public void pollingRequest() {
-        pollingExecutor.scheduleAtFixedRate(new MailPolling(dataModel, port), 0, 3, TimeUnit.SECONDS);
+        pollingExecutor.scheduleAtFixedRate(new MailPolling(dataModel, port), 0, 4, TimeUnit.SECONDS);
     }
 
     public void sendRequest(Email sendingEmail) {

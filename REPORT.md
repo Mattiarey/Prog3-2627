@@ -305,12 +305,12 @@ The specification’s configurability sentence is incomplete: “Permette di cam
 
 ### Build and launch
 
-- [ ] Fix the JavaFX Maven entry points in both POMs.
-- [ ] Verify that multiple client instances can run concurrently.
+- [x] Fix the JavaFX Maven entry points in both POMs.
+- [x] Verify that multiple client instances can run concurrently.
 
 ### Client behavior
 
-- [ ] Set polling to four seconds.
+- [x] Set polling to four seconds.
 - [ ] Separate initial mailbox loading from incremental polling.
 - [ ] Validate recipient email syntax.
 - [ ] Support multiple recipients when composing and forwarding.
