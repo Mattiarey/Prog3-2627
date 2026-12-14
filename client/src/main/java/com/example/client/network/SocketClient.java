@@ -3,15 +3,17 @@ package com.example.client.network;
 import com.example.client.model.DataModel;
 import com.example.client.model.Email;
 
+import java.util.ArrayList;
 import java.util.concurrent.*;
 
 public class SocketClient {
     private ScheduledExecutorService pollingExecutor;
     private final DataModel dataModel;
-    private final int port = 9000;
+    private final int port;
 
-    public SocketClient(DataModel dataModel) {
+    public SocketClient(DataModel dataModel, int port) {
         this.dataModel = dataModel;
+        this.port = port;
     }
 
     public void setupExecutor() {
@@ -20,6 +22,10 @@ public class SocketClient {
 
     public void pollingRequest() {
         pollingExecutor.scheduleAtFixedRate(new MailPolling(dataModel, port), 0, 4, TimeUnit.SECONDS);
+    }
+
+    public void mailReadRequest(String id) {
+        pollingExecutor.submit(new MailRead(dataModel, port, id));
     }
 
     public void sendRequest(Email sendingEmail) {

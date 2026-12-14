@@ -9,7 +9,10 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class Server {
     public static void main(String[] args) {
@@ -24,14 +27,28 @@ public class Server {
             Scene scene = new Scene(fxmlLoader.load(), bounds.getWidth() * 0.8, bounds.getHeight() * 0.8);
             stage.setTitle("Server - Console di LOG");
             stage.setScene(scene);
-            stage.setOnCloseRequest(event -> {SocketServer.shutdown();});
+            stage.setOnCloseRequest(event -> {
+                SocketServer.shutdown();
+            });
             DataModel dataModel = new DataModel();
             dataModel.initializeData();
             LogController controller = fxmlLoader.getController();
             controller.setup(dataModel);
             stage.show();
-            SocketServer welcomeSocket = new SocketServer((dataModel.getMailBoxSize() * 2), 9000, dataModel);
+            SocketServer welcomeSocket = new SocketServer((dataModel.getMailBoxSize() * 2), findPort(), dataModel);
             new Thread(welcomeSocket::startSocket, "welcomeSocket").start();
+        }
+
+        private static int findPort() {
+            Path path = Path.of("src/main/resources/config/port.txt");
+            try {
+                String content = Files.readString(path).trim();
+                return Integer.parseInt(content);
+            }
+            catch(Exception e) {
+                e.printStackTrace();
+                return 0;
+            }
         }
     }
 }

@@ -6,6 +6,9 @@ import com.example.client.view.ViewChanger;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 public class Client {
     public static void main(String[] args) {
             Application.launch(StartClient.class, args);
@@ -15,10 +18,22 @@ public class Client {
         @Override
         public void start(Stage stage) {
             DataModel dataModel = new DataModel();
-            SocketClient socketClient = new SocketClient(dataModel);
+            SocketClient socketClient = new SocketClient(dataModel, findPort());
             ViewChanger viewChanger = new ViewChanger(stage, dataModel, socketClient);
             stage.setOnCloseRequest(event -> {socketClient.shutdown();});
             viewChanger.setView("login.fxml", "Client - Login", 600, 500);
+        }
+
+        private static int findPort() {
+            Path path = Path.of("src/main/resources/config/port.txt");
+            try {
+                String content = Files.readString(path).trim();
+                return Integer.parseInt(content);
+            }
+            catch(Exception e) {
+                e.printStackTrace();
+                return 0;
+            }
         }
     }
 }

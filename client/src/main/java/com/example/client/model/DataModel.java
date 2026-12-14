@@ -4,6 +4,8 @@ import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+
+import java.util.ArrayList;
 import java.util.List;
 
 public class DataModel {
@@ -12,6 +14,7 @@ public class DataModel {
     private final SimpleStringProperty serverStatusProperty;
     private String currentUser;
     private String lastIdReceived;
+    private List<String>readEmails;
 
     public DataModel() {
         this.emailList = FXCollections.observableArrayList();
@@ -19,6 +22,7 @@ public class DataModel {
         this.serverStatusProperty = new SimpleStringProperty();
         this.lastIdReceived = "0";
         this.currentUser = null;
+        this.readEmails = new ArrayList<>();
     }
 
     public ObservableList<Email>getInboxListProperty() {
@@ -47,6 +51,14 @@ public class DataModel {
                 return;
             }
         }
+    }
+
+    public void addEmailRead(String newId) {
+        readEmails.add(newId);
+    }
+
+    public List<String>getReadEmails() {
+        return new ArrayList<>(readEmails);
     }
 
     public void deleteMail(Email mailToDelete) {

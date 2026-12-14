@@ -44,9 +44,19 @@ public class InboxController implements DataModelAwareController {
                         mailListView.getSelectionModel().selectedItemProperty()
                 )
         );
+        mailListView.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> sendReadEmails(newVal));
 
         socket.pollingRequest();
         dataModel.setServerStatusProperty("SERVER CONNECTED");
+    }
+
+    private void sendReadEmails(Email newVal) {
+        if(newVal != null) {
+            if(!newVal.getIsRead()) {
+                socket.mailReadRequest(newVal.getId());
+                newVal.setIsRead(true);
+            }
+        }
     }
 
     @FXML

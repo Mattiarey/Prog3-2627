@@ -132,6 +132,9 @@ public class ClientHandler implements Runnable {
                 return "500";
             }
 
+            //CASE DELL'ID DELLA MAIL LETTA
+                //dataModel.setIsRead(id, user, true)
+
             default:
                 return "404";
         }
