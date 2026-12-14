@@ -2,8 +2,6 @@ package com.example.client.network;
 
 import com.example.client.model.DataModel;
 import com.example.client.model.Email;
-
-import java.util.ArrayList;
 import java.util.concurrent.*;
 
 public class SocketClient {

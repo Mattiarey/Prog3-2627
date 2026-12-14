@@ -46,7 +46,7 @@ public class ViewChanger {
         }
     }
 
-    public Stage openModalView(String fxmlFileName, String title, double width, double height) {
+    public void openModalView(String fxmlFileName, String title, double width, double height) {
         try {
             URL fxmlUrl = ViewChanger.class.getResource("/com/example/client/" + fxmlFileName);
             if(fxmlUrl == null)
@@ -67,11 +67,9 @@ public class ViewChanger {
             Scene scene = new Scene(root, width, height);
             modalStage.setScene(scene);
             modalStage.showAndWait();
-            return modalStage;
         }
         catch(IOException e) {
             e.printStackTrace();
-            return null;
         }
     }
 

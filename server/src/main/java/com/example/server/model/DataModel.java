@@ -62,6 +62,42 @@ public class DataModel {
         return storedMailBox.size();
     }
 
+    public void setIsRead(String mailId, String user, boolean isRead) {
+        for(MailBox mb : storedMailBox) {
+            if(mb.getMailBoxEmail().equals(user)) {
+                ArrayList<Email>mails = (ArrayList) mb.getMails();
+                for(Email mail : mails) {
+                    if(mail.getId().equals(mailId)) {
+                        mail.setIsRead(isRead);
+                    }
+                }
+            }
+        }
+    }
+
+    public String getLastEmailId(String user) {
+        for(MailBox mb : storedMailBox) {
+            if(mb.getMailBoxEmail().equals(user)) {
+                List<Email>mails = mb.getMails();
+                if(mails != null && !mails.isEmpty())
+                    return mails.get(mails.size() - 1).getId();
+                return "-1";
+            }
+        }
+        return "-1";
+    }
+
+    public String getNextEmailId(String user) {
+        String lastId = getLastEmailId(user);
+        try {
+            int next = Integer.parseInt(lastId.trim()) + 1;
+            return String.valueOf(next);
+        }
+        catch(NumberFormatException e) {
+            return "1";
+        }
+    }
+
     public List<Email>getUserMails(String userMail, String id) {
         for(MailBox lookingBox : storedMailBox) {
             if(lookingBox.getMailBoxEmail().equals(userMail))

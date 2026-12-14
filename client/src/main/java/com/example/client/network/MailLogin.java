@@ -1,5 +1,9 @@
 package com.example.client.network;
 
+import org.json.simple.JSONObject;
+import org.json.simple.parser.JSONParser;
+import org.json.simple.parser.ParseException;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -8,14 +12,13 @@ import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 import java.util.concurrent.Callable;
-import java.util.regex.Pattern;
 
 public class MailLogin implements Callable<Boolean> {
     private static final String LOGIN_CODE = "100";
-    private static final Pattern EMAIL_PATTERN = Pattern.compile("^[^|\\s]+$");
 
     private final int port;
     private final String email;
+    private final JSONParser parser = new JSONParser();
 
     public MailLogin(String email, int port) {
         this.email = email;
@@ -27,23 +30,25 @@ public class MailLogin implements Callable<Boolean> {
         if(email == null || email.isBlank())
             return false;
 
-        String cleanEmail = email.trim();
-        if(!EMAIL_PATTERN.matcher(cleanEmail).matches())
-            return false;
-
         try(Socket socket = new Socket("localhost", port);
              InputStream inStream = socket.getInputStream();
              OutputStream outStream = socket.getOutputStream();
              Scanner in = new Scanner(inStream, StandardCharsets.UTF_8);
              PrintWriter out = new PrintWriter(outStream, true, StandardCharsets.UTF_8)) {
 
-            out.println(LOGIN_CODE + "|" + cleanEmail);
+            JSONObject req = new JSONObject();
+            req.put("op", LOGIN_CODE);
+            req.put("mail", email.trim());
+            out.println(req.toJSONString());
 
             if(!in.hasNextLine())
                 return false;
 
-            String response = in.nextLine().trim();
-            return LOGIN_CODE.equals(response);
+            JSONObject res = (JSONObject) parser.parse(in.nextLine());
+            return LOGIN_CODE.equals(res.get("status"));
+        }
+        catch(ParseException e) {
+            throw new RuntimeException(e);
         }
     }
 }

@@ -14,7 +14,6 @@ public class DataModel {
     private final SimpleStringProperty serverStatusProperty;
     private String currentUser;
     private String lastIdReceived;
-    private List<String>readEmails;
 
     public DataModel() {
         this.emailList = FXCollections.observableArrayList();
@@ -22,7 +21,6 @@ public class DataModel {
         this.serverStatusProperty = new SimpleStringProperty();
         this.lastIdReceived = "0";
         this.currentUser = null;
-        this.readEmails = new ArrayList<>();
     }
 
     public ObservableList<Email>getInboxListProperty() {
@@ -53,14 +51,6 @@ public class DataModel {
         }
     }
 
-    public void addEmailRead(String newId) {
-        readEmails.add(newId);
-    }
-
-    public List<String>getReadEmails() {
-        return new ArrayList<>(readEmails);
-    }
-
     public void deleteMail(Email mailToDelete) {
         emailList.remove(mailToDelete);
     }
@@ -88,10 +78,6 @@ public class DataModel {
     public void resetUserInterface() {
         this.currentUser = null;
         this.emailList.clear();
-    }
-
-    public void resetInterface() {
-        Platform.runLater(this::resetUserInterface);
     }
 
     public void setServerStatus(String newStatus) {

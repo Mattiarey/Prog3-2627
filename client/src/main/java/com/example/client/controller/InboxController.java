@@ -14,6 +14,7 @@ import java.io.IOException;
 public class InboxController implements DataModelAwareController {
     private SocketClient socket;
     private ViewChanger viewChanger;
+    private DataModel dataModel;
 
     @FXML
     private ListView<Email>mailListView;
@@ -28,6 +29,7 @@ public class InboxController implements DataModelAwareController {
     public void setup(DataModel dataModel, SocketClient socket, ViewChanger viewChanger) {
         this.viewChanger = viewChanger;
         this.socket = socket;
+        this.dataModel = dataModel;
 
         mailListView.setItems(dataModel.getInboxListProperty());
         mailView.textProperty().bind(dataModel.getCurrentMailProperty());
@@ -52,10 +54,9 @@ public class InboxController implements DataModelAwareController {
 
     private void sendReadEmails(Email newVal) {
         if(newVal != null) {
-            if(!newVal.getIsRead()) {
+            if(!newVal.getIsRead())
                 socket.mailReadRequest(newVal.getId());
                 newVal.setIsRead(true);
-            }
         }
     }
 
@@ -95,5 +96,6 @@ public class InboxController implements DataModelAwareController {
     private void onExitButtonClick() {
         socket.logoutRequest();
         viewChanger.setView("login.fxml", "Client - Login", 600, 500);
+        dataModel.resetUserInterface();
     }
 }

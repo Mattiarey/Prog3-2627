@@ -2,6 +2,7 @@ module com.example.client {
     requires javafx.controls;
     requires javafx.fxml;
     requires java.desktop;
+    requires json.simple;
 
 
     opens com.example.client to javafx.fxml;

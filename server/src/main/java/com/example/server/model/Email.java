@@ -6,7 +6,7 @@ public class Email {
     private final String to;
     private final String subject;
     private final String body;
-    private final boolean isRead;
+    private boolean isRead;
 
     public Email(String messageId, String from, String to, String subject, String body, boolean isRead) {
         this.messageId = messageId;
@@ -39,6 +39,10 @@ public class Email {
 
     public String getId() {
         return messageId;
+    }
+
+    public void setIsRead(boolean isRead) {
+        this.isRead = isRead;
     }
 
     @Override
