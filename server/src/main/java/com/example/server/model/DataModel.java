@@ -106,10 +106,10 @@ public class DataModel {
         return null;
     }
 
-    public boolean addMailToMailBox(String userMail, String messageId, String from, String to, String subject, String body, boolean isRead) {
+    public boolean addMailToMailBox(String userMail, String messageId, String from, String to, String cc, String subject, String body, boolean isRead) {
         for(MailBox lookingBox : storedMailBox) {
             if(lookingBox.getMailBoxEmail().equals(userMail)) {
-                lookingBox.addMail(messageId, from, to, subject, body, isRead);
+                lookingBox.addMail(messageId, from, to, cc, subject, body, isRead);
                 return true;
             }
         }
@@ -168,10 +168,11 @@ public class DataModel {
                     String messageId = (String) mail.get("MessageId");
                     String from = (String) mail.get("From");
                     String to = (String) mail.get("To");
+                    String cc = (String) mail.get("CC");
                     String subject = (String) mail.get("Subject");
                     String body = (String) mail.get("Body");
                     boolean isRead = (boolean) mail.get("IsRead");
-                    mailBox.addMail(messageId, from, to, subject, body, isRead);
+                    mailBox.addMail(messageId, from, to, cc, subject, body, isRead);
                 }
                 storedMailBox.add(mailBox);
             }

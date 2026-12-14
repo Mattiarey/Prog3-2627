@@ -28,6 +28,22 @@ public class MailSend implements Runnable {
 
     @Override
     public void run() {
+        String from = dataModel.getCurrentUser().trim();
+        String to = sendingMail.getTo().trim();
+        String cc = sendingMail.getCC() == null ? "" : sendingMail.getCC().trim();
+        String subject = sendingMail.getSubject().trim();
+        String body = sendingMail.getBody().trim();
+        String id = sendingMail.getId();
+        boolean isRead = sendingMail.getIsRead();
+
+        if(!SAFE_FIELD_PATTERN.matcher(from).matches()
+                || !SAFE_FIELD_PATTERN.matcher(to).matches()
+                || !SAFE_FIELD_PATTERN.matcher(cc).matches()
+                || !SAFE_FIELD_PATTERN.matcher(subject).matches()
+                || !SAFE_FIELD_PATTERN.matcher(body).matches()) {
+            return;
+        }
+
         try (Socket sendSocket = new Socket("localhost", port);
              InputStream inStream = sendSocket.getInputStream();
              OutputStream outStream = sendSocket.getOutputStream();
@@ -36,12 +52,13 @@ public class MailSend implements Runnable {
 
             JSONObject req = new JSONObject();
             req.put("op", SEND_CODE);
-            req.put("messageId", sendingMail.getId());
-            req.put("from", dataModel.getCurrentUser().trim());
-            req.put("to", sendingMail.getTo().trim());
-            req.put("subject", sendingMail.getSubject().trim());
-            req.put("body", sendingMail.getBody().trim());
-            req.put("isRead", sendingMail.getIsRead());
+            req.put("messageId", id);
+            req.put("from", from);
+            req.put("to", to);
+            req.put("cc", cc);
+            req.put("subject", subject);
+            req.put("body", body);
+            req.put("isRead", isRead);
             out.println(req.toJSONString());
 
             if(!in.hasNextLine()) {

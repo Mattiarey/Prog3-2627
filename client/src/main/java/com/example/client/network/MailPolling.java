@@ -74,10 +74,11 @@ public class MailPolling implements Runnable {
             String mailId = (String) item.get("id");
             String from = (String) item.get("from");
             String to = (String) item.get("to");
+            String cc = (String) item.get("cc");
             String subject = (String) item.get("subject");
             String body = (String) item.get("body");
             boolean isRead = Boolean.parseBoolean(item.get("isRead").toString());
-            result.add(new Email(mailId, from, to, subject, body, isRead));
+            result.add(new Email(mailId, from, to, cc, subject, body, isRead));
         }
 
         return result;

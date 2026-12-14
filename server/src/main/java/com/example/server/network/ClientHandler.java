@@ -124,6 +124,7 @@ public class ClientHandler implements Runnable {
             item.put("id", mail.getId());
             item.put("from", mail.getFrom());
             item.put("to", mail.getTo());
+            item.put("cc", mail.getCC());
             item.put("subject", mail.getSubject());
             item.put("body", mail.getBody());
             item.put("isRead", mail.getIsRead());
