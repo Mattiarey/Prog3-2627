@@ -9,7 +9,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
-import java.io.IOException;
 
 public class InboxController implements DataModelAwareController {
     private SocketClient socket;
@@ -57,6 +56,7 @@ public class InboxController implements DataModelAwareController {
             if(!newVal.getIsRead())
                 socket.mailReadRequest(newVal.getId());
                 newVal.setIsRead(true);
+                mailListView.refresh();
         }
     }
 

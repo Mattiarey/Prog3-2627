@@ -67,9 +67,8 @@ public class DataModel {
             if(mb.getMailBoxEmail().equals(user)) {
                 ArrayList<Email>mails = (ArrayList) mb.getMails();
                 for(Email mail : mails) {
-                    if(mail.getId().equals(mailId)) {
+                    if(mail.getId().equals(mailId))
                         mail.setIsRead(isRead);
-                    }
                 }
             }
         }
