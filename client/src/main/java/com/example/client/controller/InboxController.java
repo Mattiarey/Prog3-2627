@@ -72,10 +72,47 @@ public class InboxController implements DataModelAwareController {
                 actionStatusLabel.setText("Seleziona una mail da inoltrare");
             return;
         }
-        if(actionStatusLabel != null) {
-            socket.sendRequest(selected);
-            actionStatusLabel.setText("Inoltro mail: " + selected);
+        viewChanger.openComposeView(
+                "",                                  //To
+                "",                                     //CC
+                "Re: " + selected.getSubject(),         //Oggetto
+                "\n ------- \n" + selected.getBody()    //Body
+        );
+    }
+
+    @FXML
+    private void onReplyButtonClick()
+    {
+        Email selected = mailListView.getSelectionModel().getSelectedItem();
+        if(selected == null) {
+            if(actionStatusLabel != null)
+                actionStatusLabel.setText("Seleziona una mail a cui rispondere");
+            return;
         }
+
+        viewChanger.openComposeView(
+                selected.getFrom(),                     //To
+                "",                                     //CC
+                "Re: " + selected.getSubject(),         //Oggetto
+                "\n ------- \n" + selected.getBody()    //Body
+        );
+    }
+
+    @FXML
+    private void onReplyAllButtonClick()
+    {
+        Email selected = mailListView.getSelectionModel().getSelectedItem();
+        if(selected == null) {
+            if(actionStatusLabel != null)
+                actionStatusLabel.setText("Seleziona una mail a cui rispondere");
+            return;
+        }
+        viewChanger.openComposeView(
+                selected.getFrom(),                     //To
+                selected.getCC(),                       //CC
+                "Re: " + selected.getSubject(),         //Oggetto
+                "\n ------- \n" + selected.getBody()    //Body
+        );
     }
 
     @FXML

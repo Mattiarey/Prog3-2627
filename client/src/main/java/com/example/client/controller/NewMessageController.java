@@ -18,6 +18,8 @@ public class NewMessageController implements DataModelAwareController {
     @FXML
     private TextField toField;
     @FXML
+    private TextField ccField;
+    @FXML
     private TextField subjectField;
     @FXML
     private TextArea bodyArea;
@@ -32,6 +34,7 @@ public class NewMessageController implements DataModelAwareController {
     @FXML
     private void onSendClick() {
         String to = toField.getText() == null ? "" : toField.getText().trim();
+        String cc = ccField.getText() == null ? "" : ccField.getText().trim();
         String subject = subjectField.getText() == null ? "" : subjectField.getText().trim();
         String body = bodyArea.getText() == null ? "" : bodyArea.getText().trim();
 
@@ -55,7 +58,7 @@ public class NewMessageController implements DataModelAwareController {
             alert.showAndWait();
             return;
         }
-        clientSocket.sendRequest(new Email(null, dataModel.getCurrentUser(), to, subject, body, false));
+        clientSocket.sendRequest(new Email(null, dataModel.getCurrentUser(), to, cc, subject, body, false));
         closeModal();
     }
 
@@ -74,5 +77,12 @@ public class NewMessageController implements DataModelAwareController {
         Stage currentStage = getCurrentStage();
         if(currentStage != null)
             currentStage.close();
+    }
+
+    public void prefill(String to, String cc, String subject, String body){
+        toField.setText(to);
+        ccField.setText(cc == null ? "" : cc);
+        subjectField.setText(subject);
+        bodyArea.setText(body);
     }
 }

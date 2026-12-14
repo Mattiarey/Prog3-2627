@@ -1,6 +1,7 @@
 package com.example.client.view;
 
 import com.example.client.controller.DataModelAwareController;
+import com.example.client.controller.NewMessageController;
 import com.example.client.model.DataModel;
 import com.example.client.network.SocketClient;
 import javafx.fxml.FXMLLoader;
@@ -70,6 +71,33 @@ public class ViewChanger {
             return modalStage;
         }
         catch(IOException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public Stage openComposeView(String to, String cc, String subject, String body) {
+        try {
+            URL fxmlUrl = ViewChanger.class.getResource("/com/example/client/newMessage.fxml");
+            if (fxmlUrl == null)
+                throw new IOException("File FXML non trovato: newMessage.fxml");
+
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
+            Parent root = loader.load();
+
+            NewMessageController controller = loader.getController();
+            controller.setup(dataModel, clientSocket, this);
+            controller.prefill(to, cc, subject, body);
+
+            Stage modalStage = new Stage();
+            modalStage.setTitle("Nuovo messaggio");
+            modalStage.initModality(Modality.APPLICATION_MODAL);
+            modalStage.initOwner(stage);
+            modalStage.setScene(new Scene(root, 714, 500));
+            modalStage.showAndWait();
+
+            return modalStage;
+        } catch (IOException e) {
             e.printStackTrace();
             return null;
         }

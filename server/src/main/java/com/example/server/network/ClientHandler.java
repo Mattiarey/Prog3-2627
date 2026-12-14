@@ -20,7 +20,7 @@ public class ClientHandler implements Runnable {
     private static final Pattern REQUEST_PATTERN = Pattern.compile("^(100|200|300|400|500)\\|(.*)$");
     private static final Pattern POLLING_PATTERN = Pattern.compile("^([^|]+)\\|([^|]*)$");
     private static final Pattern LOGIN_LOGOUT_PATTERN = Pattern.compile("^([^|]+)$");
-    private static final Pattern SEND_MAIL_PATTERN = Pattern.compile("^([^|]+)\\|([^|]+)\\|([^|]+)\\|([^|]*)\\|([^|]*)\\|(true|false)$", Pattern.CASE_INSENSITIVE);
+    private static final Pattern SEND_MAIL_PATTERN = Pattern.compile("^([^|]+)\\|([^|]+)\\|([^|]+)\\|([^|]*)\\|([^|]*)\\|([^|]*)\\|(true|false)$", Pattern.CASE_INSENSITIVE);
     private static final Pattern DELETE_MAIL_PATTERN = Pattern.compile("^([^|]+)\\|([^|]+)$");
 
     public ClientHandler(Socket socket, DataModel dataModel) {
@@ -98,13 +98,19 @@ public class ClientHandler implements Runnable {
                 String messageId = m.group(1).trim();
                 String from = m.group(2).trim();
                 String to = m.group(3).trim();
-                String subject = m.group(4);
-                String body = m.group(5);
-                boolean isRead = Boolean.parseBoolean(m.group(6).trim());
+                String cc = m.group(4).trim();
+                String subject = m.group(5);
+                String body = m.group(6);
+                boolean isRead = Boolean.parseBoolean(m.group(7).trim());
 
-                boolean added = dataModel.addMailToMailBox(to, messageId, from, to, subject, body, isRead);
+                boolean added = dataModel.addMailToMailBox(to, messageId, from, to, cc, subject, body, isRead);
                 if(!added)
                     return "404";
+                if(!cc.isBlank() && !cc.equalsIgnoreCase(to)){
+                    boolean ccAdded = dataModel.addMailToMailBox(cc, messageId, from, to, cc, subject, body, isRead);
+                    if (!ccAdded)
+                        return "404";
+                }
                 dataModel.addLog(DataModel.ServerOperation.ADDING, "Nuova mail ricevuta per l'account: " + to + " - Oggetto: " + subject);
                 return "300";
             }
@@ -153,6 +159,7 @@ public class ClientHandler implements Runnable {
                     mail.getId(),
                     mail.getFrom(),
                     mail.getTo(),
+                    mail.getCC() == null ? "" : mail.getCC(),
                     mail.getSubject(),
                     mail.getBody(),
                     String.valueOf(mail.getIsRead())

@@ -70,16 +70,17 @@ public class MailPolling implements Runnable {
                 continue;
 
             String[]fields = rawEmail.split("\\|", -1);
-            if(fields.length < 6)
+            if(fields.length < 7)
                 continue;
 
             String id = fields[0];
             String from = fields[1];
             String to = fields[2];
-            String subject = fields[3];
-            String body = fields[4];
-            boolean isRead = Boolean.parseBoolean(fields[5].trim());
-            result.add(new Email(id, from, to, subject, body, isRead));
+            String cc = fields[3];
+            String subject = fields[4];
+            String body = fields[5];
+            boolean isRead = Boolean.parseBoolean(fields[6].trim());
+            result.add(new Email(id, from, to, cc, subject, body, isRead));
         }
         return result;
     }

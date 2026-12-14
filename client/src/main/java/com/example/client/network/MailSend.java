@@ -29,6 +29,7 @@ public class MailSend implements Runnable {
     public void run() {
         String from  = dataModel.getCurrentUser().trim();
         String to = sendingMail.getTo().trim();
+        String cc = sendingMail.getCC() == null ? "" : sendingMail.getCC().trim();
         String subject = sendingMail.getSubject().trim();
         String body = sendingMail.getBody().trim();
         String id = sendingMail.getId();
@@ -36,6 +37,7 @@ public class MailSend implements Runnable {
 
         if(!SAFE_FIELD_PATTERN.matcher(from).matches()
                 || !SAFE_FIELD_PATTERN.matcher(to).matches()
+                || !SAFE_FIELD_PATTERN.matcher(cc).matches()
                 || !SAFE_FIELD_PATTERN.matcher(subject).matches()
                 || !SAFE_FIELD_PATTERN.matcher(body).matches()) {
             return;
@@ -52,6 +54,7 @@ public class MailSend implements Runnable {
                     id,
                     from,
                     to,
+                    cc,
                     subject,
                     body,
                     String.valueOf(isRead)

@@ -4,17 +4,13 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox prefHeight="420.0" prefWidth="520.0" spacing="10.0"
-      stylesheets="@../../../css/inbox.css"
-      xmlns:fx="http://javafx.com/fxml/1"
-      xmlns="http://javafx.com/javafx/17.0.12"
-      fx:controller="com.example.client.controller.NewMessageController">
+<VBox prefHeight="500.0" prefWidth="714.0" spacing="10.0" stylesheets="@../../../css/inbox.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.client.controller.NewMessageController">
 
     <padding>
-        <Insets top="14.0" right="14.0" bottom="14.0" left="14.0" />
+        <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
     </padding>
 
-    <Label text="Nuovo messaggio" styleClass="section-title" />
+    <Label styleClass="section-title" text="Nuovo messaggio" />
 
     <GridPane hgap="8.0" vgap="8.0">
         <columnConstraints>
@@ -23,21 +19,26 @@
         </columnConstraints>
 
         <Label text="Destinatario:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-        <TextField fx:id="toField" promptText="es. mario@esempio.it"
-                   GridPane.columnIndex="1" GridPane.rowIndex="0" />
+        <TextField fx:id="toField" promptText="es. mario@esempio.it" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-        <Label text="Soggetto:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-        <TextField fx:id="subjectField" promptText="Oggetto del messaggio"
-                   GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        <Label text="CC:" GridPane.rowIndex="1" />
+        <TextField fx:id="ccField" promptText="es. piero@esempio.it" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Soggetto:" GridPane.rowIndex="2" />
+        <TextField fx:id="subjectField" promptText="Oggetto del messaggio" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
     </GridPane>
 
     <Label text="Messaggio:" />
-    <TextArea fx:id="bodyArea" promptText="Scrivi qui il testo..." wrapText="true"
-              VBox.vgrow="ALWAYS" />
+    <TextArea fx:id="bodyArea" prefHeight="191.0" prefWidth="602.0" promptText="Scrivi qui il testo..." wrapText="true" VBox.vgrow="ALWAYS" />
 
     <HBox alignment="CENTER_RIGHT" spacing="8.0">
-        <Button onAction="#onCancelClick" text="Annulla" styleClass="action-btn, quiet-btn" />
-        <Button onAction="#onSendClick" text="Invia" styleClass="action-btn, primary-btn" />
+        <Button onAction="#onCancelClick" styleClass="action-btn, quiet-btn" text="Annulla" />
+        <Button onAction="#onSendClick" styleClass="action-btn, primary-btn" text="Invia" />
     </HBox>
 
 </VBox>

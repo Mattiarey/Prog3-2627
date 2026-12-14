@@ -18,6 +18,10 @@
                 <Separator orientation="VERTICAL" />
                 <Button onAction="#onForwardButtonClick" text="Inoltra"
                         styleClass="action-btn" />
+                <Button onAction="#onReplyButtonClick" text="Rispondi"
+                        styleClass="action-btn" />
+                <Button onAction="#onReplyAllButtonClick" text="Rispondi a tutti"
+                        styleClass="action-btn" />
                 <Button onAction="#onDeleteButtonClick" text="Cancella"
                         styleClass="action-btn, danger-btn" />
                 <Region HBox.hgrow="ALWAYS" />
