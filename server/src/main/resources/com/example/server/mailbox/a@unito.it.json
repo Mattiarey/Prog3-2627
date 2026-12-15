@@ -1,0 +1,27 @@
+{
+  "AccountName": "Mario Rossi",
+  "AccountMail": "a@unito.it",
+  "Inbox": [
+    {
+      "MessageId": "1",
+      "From": "b@unito.it",
+      "To": [
+        "a@unito.it",
+        "c@unito.it"
+      ],
+      "Subject": "Programma seminario del mese prossimo",
+      "Body": "Ciao Mario, ti allego la locandina provvisoria per l'incontro con gli ospiti esterni.",
+      "IsRead": false
+    },
+    {
+      "MessageId": "2",
+      "From": "c@unito.it",
+      "To": [
+        "a@unito.it"
+      ],
+      "Subject": "Appunti lezione di algoritmi",
+      "Body": "Ciao Mario, hai per caso gli appunti dell'ultima esercitazione? Non sono riuscito a venire.",
+      "IsRead": false
+    }
+  ]
+}

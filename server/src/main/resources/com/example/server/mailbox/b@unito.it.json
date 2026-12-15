@@ -1,0 +1,27 @@
+{
+  "AccountName": "Graziella Verdi",
+  "AccountMail": "b@unito.it",
+  "Inbox": [
+    {
+      "MessageId": "1",
+      "From": "a@unito.it",
+      "To": [
+        "b@unito.it",
+        "c@unito.it"
+      ],
+      "Subject": "Convocazione consiglio di dipartimento",
+      "Body": "Gentile Graziella, la invitiamo alla riunione di giovedì alle ore 15:00 in aula magna.",
+      "IsRead": false
+    },
+    {
+      "MessageId": "2",
+      "From": "c@unito.it",
+      "To": [
+        "b@unito.it"
+      ],
+      "Subject": "Conferma learning agreement",
+      "Body": "Ciao Graziella, il mio learning agreement è stato approvato e firmato dal coordinatore.",
+      "IsRead": false
+    }
+  ]
+}

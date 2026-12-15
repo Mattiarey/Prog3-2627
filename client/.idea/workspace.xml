@@ -5,9 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="d5d0f8ff-0c59-48e1-b695-e8db6c6a4c85" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/../server/src/main/resources/com/example/server/mailbox/a@unito.it.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../server/src/main/resources/com/example/server/mailbox/b@unito.it.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../server/src/main/resources/com/example/server/mailbox/c@unito.it.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/client/controller/InboxController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/client/controller/InboxController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/css/inbox.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/css/inbox.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/client/model/DataModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/client/model/DataModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/example/server/controller/LogController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/example/server/controller/LogController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../server/src/main/resources/accounts.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../server/src/main/resources/config/port.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/resources/com/example/server/config/port.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
