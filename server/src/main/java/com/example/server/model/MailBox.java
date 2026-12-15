@@ -23,6 +23,10 @@ public class MailBox {
         emails.add(new Email(messageId, from, to, cc, subject, body, isRead));
     }
 
+    public String getMailBoxName() {
+        return mailBoxName;
+    }
+
     public String getMailBoxEmail() {
         return mailBoxEmail;
     }
@@ -44,40 +48,4 @@ public class MailBox {
     public String toString() {
         return "Nome: " + mailBoxName + " Mail: " + mailBoxEmail;
     }
-
-    // ============== tutti i cacchi del json ======================
-
-    @SuppressWarnings("unchecked")
-    public JSONObject toJson() {
-        JSONObject json = new JSONObject();
-        json.put("mailBoxName", this.mailBoxName);
-        json.put("mailBoxEmail", this.mailBoxEmail);
-
-        JSONArray emailsArray = new JSONArray();
-        for (Email email : this.emails) {
-            emailsArray.add(email.toJson());
-        }
-        json.put("emails", emailsArray);
-
-        return json;
-    }
-
-
-    public static MailBox fromJson(JSONObject json) {
-        String name = (String) json.get("mailBoxName");
-        String address = (String) json.get("mailBoxEmail");
-
-        MailBox mailBox = new MailBox(name, address);
-
-        JSONArray emailsArray = (JSONArray) json.get("emails");
-        if (emailsArray != null) {
-            for (Object item : emailsArray) {
-                JSONObject emailJson = (JSONObject) item;
-                mailBox.emails.add(Email.fromJson(emailJson));
-            }
-        }
-
-        return mailBox;
-    }
-
 }

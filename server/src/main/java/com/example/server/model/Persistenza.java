@@ -1,5 +1,6 @@
 package com.example.server.model;
 
+import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
@@ -13,17 +14,21 @@ import java.nio.file.InvalidPathException;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class Persistenza {
+    private static final String JSON_EXTENSION = ".json";
+    private static final Pattern EMAIL_PATTERN = Pattern.compile("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+
     private final Path path;
 
     public Persistenza (String pathBase) throws IOException {
         // non so sinceramente dove sia generato l'eseguibile, quindi non so da dove parta il path per arrivare alla cartella che dovrebbe essere parallela a src
-        // String pathBase = "/Data";
+        // String pathBase = "Data";
         Path p = Path.of(pathBase);
 
         if(!Files.exists(p)){
@@ -32,71 +37,101 @@ public class Persistenza {
         this.path = p;
     }
 
-    public void saveMailbox(MailBox m) throws IOException, InvalidPathException{
+    public void saveMailbox(MailBox m) throws IOException{
         Path pathFile = getFilePath(m.getMailBoxEmail());
+        JSONObject json = mailboxToJson(m);
 
-        JSONObject json = m.toJson();
-
-        try(BufferedWriter w = Files.newBufferedWriter(pathFile)){
-            json.writeJSONString(w);
-        } catch (Exception e) {
-            throw new RuntimeException(e);
+        try (BufferedWriter writer = Files.newBufferedWriter(pathFile)) {
+            json.writeJSONString(writer);
         }
-
     }
-    public ArrayList<String> getAllMailName () throws IOException{
+    public List<String> getAllMailName () throws IOException{
         try(Stream<Path> s = Files.list(path)){
             return s.filter(Files :: isRegularFile)
                     .map( p -> p.getFileName().toString())
-                    .filter( name -> name.endsWith("json"))
+                    .filter( name -> name.endsWith(JSON_EXTENSION))
+                    .map(name -> name.substring(0, name.length() - JSON_EXTENSION.length()))
                     .collect(Collectors.toCollection(ArrayList::new));
-        } catch (Exception e) {
-            throw new RuntimeException(e);
         }
     }
-    public MailBox getMailbox(String emailAddr) throws NoSuchFileException, RuntimeException, IOException {
+    public MailBox getMailbox(String emailAddr) throws IOException, ParseException {
         Path pathFile = getFilePath(emailAddr);
 
-        if (Files.exists(pathFile)){
-            try (BufferedReader r = Files.newBufferedReader(pathFile)){
-                JSONParser parser = new JSONParser();
-                JSONObject json = (JSONObject) parser.parse(r);
+        if (Files.notExists(pathFile)) {
+            throw new NoSuchFileException("Mailbox non trovata per l'indirizzo: " + emailAddr);
+        }
 
-                return MailBox.fromJson(json);
-
-            }catch (IOException e){
-                throw new IOException(e);
-            } catch (ParseException e) {
-                throw new RuntimeException(e);
-            }
-        }else {
-            NoSuchFileException nsfe = new NoSuchFileException("Questa mailbox non è stata trovata");
-            throw nsfe;
+        try (BufferedReader reader = Files.newBufferedReader(pathFile)) {
+            JSONParser parser = new JSONParser();
+            JSONObject json = (JSONObject) parser.parse(reader);
+            return mailboxFromJson(json);
         }
     }
 
 
-    // in questo modo si evitano mail strane che rompono il file system
-    private String getPlainName(String mail){
-        String regex = "^([a-zA-Z0-9]+)@([a-zA-Z0-9]+)\\\\.([a-zA-Z0-9]+)$";
-        Pattern pattern = Pattern.compile(regex);
-        Matcher matcher = pattern.matcher(mail);
-
-        if (matcher.matches()) {
-            String prima = matcher.group(1);    // "mario"
-            String dopo = matcher.group(2);     // "gmail"
-            String dopodopo = matcher.group(3); // "it"
-
-            return prima.toUpperCase() + "_" + dopo.toUpperCase() + "_" + dopodopo.toUpperCase();
-        } return "";
+    private Path getFilePath(String emailAddr) {
+        if (emailAddr == null || !EMAIL_PATTERN.matcher(emailAddr).matches()) {
+            throw new IllegalArgumentException("Indirizzo email non valido per il salvataggio: " + emailAddr);
+        }
+        String normalizedFileName = emailAddr.toLowerCase() + JSON_EXTENSION;
+        return path.resolve(normalizedFileName);
     }
 
-    private Path getFilePath (String emailAddr){
-        String nomeFile = getPlainName(emailAddr);
-        return path.resolve(nomeFile + ".json");
+    @SuppressWarnings("unchecked")
+    private JSONObject mailboxToJson(MailBox mailBox) {
+        JSONObject json = new JSONObject();
+        json.put("mailBoxName", mailBox.getMailBoxName());
+        json.put("mailBoxEmail", mailBox.getMailBoxEmail());
+
+        JSONArray emailsArray = new JSONArray();
+        for (Email email : mailBox.getMails()) {
+            emailsArray.add(emailToJson(email));
+        }
+        json.put("emails", emailsArray);
+
+        return json;
     }
 
-    
+    private MailBox mailboxFromJson(JSONObject json) {
+        String name = (String) json.get("mailBoxName");
+        String address = (String) json.get("mailBoxEmail");
 
+        MailBox mailBox = new MailBox(name, address);
+
+        JSONArray emailsArray = (JSONArray) json.get("emails");
+        if (emailsArray != null) {
+            for (Object item : emailsArray) {
+                JSONObject emailJson = (JSONObject) item;
+                addEmailFromJson(mailBox, emailJson);
+            }
+        }
+
+        return mailBox;
+    }
+
+    @SuppressWarnings("unchecked")
+    private JSONObject emailToJson(Email email) {
+        JSONObject json = new JSONObject();
+        json.put("messageId", email.getId());
+        json.put("from", email.getFrom());
+        json.put("to", email.getTo());
+        json.put("cc", email.getCC());
+        json.put("subject", email.getSubject());
+        json.put("body", email.getBody());
+        json.put("isRead", email.getIsRead());
+        return json;
+    }
+
+    private void addEmailFromJson(MailBox mailBox, JSONObject json) {
+        String messageId = (String) json.get("messageId");
+        String from = (String) json.get("from");
+        String to = (String) json.get("to");
+        String cc = (String) json.get("cc");
+        String subject = (String) json.get("subject");
+        String body = (String) json.get("body");
+        boolean isRead = Boolean.TRUE.equals(json.get("isRead"));
+
+        mailBox.addMail(messageId, from, to, cc, subject, body, isRead);
+    }
 
 }

@@ -59,34 +59,4 @@ public class Email {
     public String toString() {
         return "From: " + from + " Subject: " + subject + "\n";
     }
-
-    // ============== tutti i cacchi del json ======================
-
-    @SuppressWarnings("unchecked")
-    public JSONObject toJson() {
-        JSONObject json = new JSONObject();
-        json.put("messageId", this.messageId);
-        json.put("from", this.from);
-        json.put("to", this.to);
-        json.put("cc", this.cc);
-        json.put("subject", this.subject);
-        json.put("body", this.body);
-        json.put("isRead", this.isRead);
-        return json;
-    }
-
-    public static Email fromJson(JSONObject json) {
-        String messageId = (String) json.get("messageId");
-        String from = (String) json.get("from");
-        String to = (String) json.get("to");
-        String cc = (String) json.get("cc");
-        String subject = (String) json.get("subject");
-        String body = (String) json.get("body");
-
-        Boolean readValue = (Boolean) json.get("isRead");
-        boolean isRead = (readValue != null) && readValue;
-
-        return new Email(messageId, from, to, cc, subject, body, isRead);
-    }
-
 }
