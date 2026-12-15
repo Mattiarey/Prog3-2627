@@ -7,6 +7,7 @@ import com.example.client.view.ViewChanger;
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 
@@ -45,18 +46,41 @@ public class InboxController implements DataModelAwareController {
                         mailListView.getSelectionModel().selectedItemProperty()
                 )
         );
-        mailListView.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> sendReadEmails(newVal));
+        mailListView.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> sendReadEmails(mailListView, newVal));
+
+        mailListView.setCellFactory(lv -> new ListCell<Email>() {
+            @Override
+            protected void updateItem(Email item, boolean empty) {
+                super.updateItem(item, empty);
+                getStyleClass().removeAll("mail-letta", "mail-non-letta");
+
+                if(empty || item == null) {
+                    setText(null);
+                    setGraphic(null);
+                    return;
+                }
+
+                setText(item.getSubject());
+
+                if(item.getIsRead())
+                    getStyleClass().add("mail-letta");
+                else
+                    getStyleClass().add("mail-non-letta");
+            }
+        });
 
         socket.pollingRequest();
         dataModel.setServerStatusProperty("SERVER CONNECTED");
     }
 
-    private void sendReadEmails(Email newVal) {
-        if(newVal != null) {
-            if(!newVal.getIsRead())
-                socket.mailReadRequest(newVal.getId());
-                newVal.setIsRead(true);
-                mailListView.refresh();
+    private void sendReadEmails(ListView<Email>view, Email newVal) {
+        if(newVal != null && !newVal.getIsRead()) {
+            socket.mailReadRequest(newVal.getId());
+            newVal.setIsRead(true);
+
+            int index = view.getItems().indexOf(newVal);
+            if(index >= 0)
+                view.getItems().set(index, newVal);
         }
     }
 

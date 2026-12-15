@@ -148,6 +148,16 @@
     -fx-line-spacing: 4;
 }
 
+.list-cell.mail-non-letta {
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+}
+
+.list-cell.mail-letta {
+    -fx-font-weight: normal;
+    -fx-text-fill: #666666;
+}
+
 .status-bar {
     -fx-background-color: #f9f9fb;
     -fx-border-color: #e0e2e6 transparent transparent transparent;
