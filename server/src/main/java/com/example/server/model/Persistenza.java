@@ -47,7 +47,4 @@ public class Persistenza {
             return prima.toUpperCase() + "_" + dopo.toUpperCase() + "_" + dopodopo.toUpperCase();
         } return "";
     }
-    
-
-
 }

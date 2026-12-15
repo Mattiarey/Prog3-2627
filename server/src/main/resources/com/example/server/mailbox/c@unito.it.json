@@ -1,0 +1,27 @@
+{
+  "AccountName": "Luca Bianchi",
+  "AccountMail": "c@unito.it",
+  "Inbox": [
+    {
+      "MessageId": "1",
+      "From": "a@unito.it",
+      "To": [
+        "b@unito.it",
+        "c@unito.it"
+      ],
+      "Subject": "Bozza articolo su reti neurali",
+      "Body": "Ciao Luca, ho caricato la revisione del capitolo 3. Fammi sapere cosa ne pensi.",
+      "IsRead": false
+    },
+    {
+      "MessageId": "2",
+      "From": "b@unito.it",
+      "To": [
+        "c@unito.it"
+      ],
+      "Subject": "Disponibilità volumi richiesti",
+      "Body": "Ciao Luca, i libri richiesti in prestito interbibliotecario sono pronti per il ritiro.",
+      "IsRead": false
+    }
+  ]
+}

@@ -29,9 +29,8 @@ public class LogController {
                             ObservableList<String>items = FXCollections.observableArrayList();
                             if(selectedInbox == null || selectedInbox.getMails() == null)
                                 return items;
-                            for(Email mail : selectedInbox.getMails()) {
+                            for(Email mail : selectedInbox.getMails())
                                 items.add(mail.toString());
-                            }
                             return items;
                         },
                         inboxView.getSelectionModel().selectedItemProperty()
