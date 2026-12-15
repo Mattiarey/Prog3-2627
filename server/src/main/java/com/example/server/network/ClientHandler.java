@@ -41,7 +41,7 @@ public class ClientHandler implements Runnable {
 
             out.println(executeTask(line));
         }
-        catch (Exception e) {
+        catch(Exception e) {
             System.err.println("Errore nella gestione del client: " + e.getMessage());
         }
     }
@@ -110,7 +110,7 @@ public class ClientHandler implements Runnable {
                     return statusResponse("404");
             }
         }
-        catch (Exception e) {
+        catch(Exception e) {
             e.printStackTrace();
             return statusResponse("404");
         }

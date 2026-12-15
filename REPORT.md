@@ -311,15 +311,13 @@ The specification’s configurability sentence is incomplete: “Permette di cam
 ### Client behavior
 
 - [x] Set polling to four seconds.
-- [ ] Separate initial mailbox loading from incremental polling.
+- [x] Generate unique message IDs and use a reliable polling cursor.
+- [x] Mark messages read when opened and update the server.
 - [ ] Validate recipient email syntax.
 - [ ] Support multiple recipients when composing and forwarding.
 - [ ] Implement reply/reply-all with prefilled recipients and quoted bodies.
 - [ ] Forward as the logged-in user, not the original sender.
-- [ ] Generate unique message IDs and use a reliable polling cursor.
 - [ ] Show server-side send failures, including unknown recipients.
-- [ ] Wait for logout completion before switching views.
-- [ ] Mark messages read when opened and update the server.
 
 ### Server behavior
 

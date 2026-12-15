@@ -9,6 +9,7 @@
         "b@unito.it",
         "c@unito.it"
       ],
+      "CC": [""],
       "Subject": "Convocazione consiglio di dipartimento",
       "Body": "Gentile Graziella, la invitiamo alla riunione di giovedì alle ore 15:00 in aula magna.",
       "IsRead": false
@@ -19,6 +20,7 @@
       "To": [
         "b@unito.it"
       ],
+      "CC": [""],
       "Subject": "Conferma learning agreement",
       "Body": "Ciao Graziella, il mio learning agreement è stato approvato e firmato dal coordinatore.",
       "IsRead": false

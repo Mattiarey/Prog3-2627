@@ -39,16 +39,13 @@ public class MailPolling implements Runnable {
              Scanner in = new Scanner(inStream, StandardCharsets.UTF_8);
              PrintWriter out = new PrintWriter(outStream, true, StandardCharsets.UTF_8)) {
 
+            dataModel.setServerStatus("SERVER CONNECTED");
+
             JSONObject req = new JSONObject();
             req.put("op", POLLING_CODE);
             req.put("user", user);
             req.put("id", dataModel.getLastIdReceived());
             out.println(req.toJSONString());
-
-            if(!in.hasNextLine()) {
-                dataModel.setServerStatus("SERVER DISCONNECTED");
-                return;
-            }
 
             JSONObject res = (JSONObject) parser.parse(in.nextLine());
             if("404".equals(res.get("status")))
@@ -56,7 +53,6 @@ public class MailPolling implements Runnable {
 
             List<Email>responseList = extractEmails(res);
             dataModel.updateMails(responseList);
-            dataModel.setServerStatus("SERVER CONNECTED");
         }
         catch(Exception e) {
             dataModel.setServerStatus("SERVER DISCONNECTED");

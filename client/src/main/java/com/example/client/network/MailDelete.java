@@ -1,6 +1,8 @@
 package com.example.client.network;
 
 import com.example.client.model.DataModel;
+import javafx.application.Platform;
+import javafx.scene.control.Alert;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 
@@ -33,25 +35,30 @@ public class MailDelete implements Runnable {
              Scanner in = new Scanner(inStream, StandardCharsets.UTF_8);
              PrintWriter out = new PrintWriter(outStream, true, StandardCharsets.UTF_8)) {
 
+            dataModel.setServerStatus("SERVER CONNECTED");
+
             JSONObject req = new JSONObject();
             req.put("op", DELETE_CODE);
             req.put("deleteMessageId", id.trim());
             req.put("deleteFrom", dataModel.getCurrentUser().trim());
             out.println(req.toJSONString());
 
-            if(!in.hasNextLine()) {
-                dataModel.setServerStatus("SERVER DISCONNECTED");
+            JSONObject res = (JSONObject) parser.parse(in.nextLine());
+            if("404".equals(res.get("status"))) {
+                dataModel.setServerStatus("Impossibile cancellare la mail, non è presente nel server!");
                 return;
             }
-
-            JSONObject res = (JSONObject) parser.parse(in.nextLine());
-            dataModel.setServerStatus("SERVER CONNECTED");
-
-            if(DELETE_CODE.equals(res.get("status")))
-                dataModel.deleteMailById(id);
+            dataModel.deleteMailById(id);
         }
         catch(Exception e) {
             dataModel.setServerStatus("SERVER DISCONNECTED");
+            Platform.runLater(() -> {
+                Alert alert = new Alert(
+                        Alert.AlertType.WARNING,
+                        "Impossibile cancellare la mail\nServer non attivo!"
+                );
+                alert.showAndWait();
+            });
         }
     }
 }

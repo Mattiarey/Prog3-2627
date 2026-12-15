@@ -2,12 +2,17 @@ package com.example.client.network;
 
 import com.example.client.model.DataModel;
 import com.example.client.model.Email;
+import javafx.application.Platform;
+import javafx.scene.control.Alert;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
+
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
+import java.util.Scanner;
 
 public class MailSend implements Runnable {
     private static final String SEND_CODE = "300";
@@ -26,8 +31,12 @@ public class MailSend implements Runnable {
     @Override
     public void run() {
         try(Socket sendSocket = new Socket("localhost", port);
-             OutputStream outStream = sendSocket.getOutputStream();
-             PrintWriter out = new PrintWriter(outStream, true, StandardCharsets.UTF_8)) {
+            InputStream inStream = sendSocket.getInputStream();
+            OutputStream outStream = sendSocket.getOutputStream();
+            Scanner in = new Scanner(inStream, StandardCharsets.UTF_8);
+            PrintWriter out = new PrintWriter(outStream, true, StandardCharsets.UTF_8)) {
+
+            dataModel.setServerStatus("SERVER CONNECTED");
 
             JSONObject req = new JSONObject();
             req.put("op", SEND_CODE);
@@ -39,11 +48,27 @@ public class MailSend implements Runnable {
             req.put("body", sendingMail.getBody().trim());
             req.put("isRead", false);
             out.println(req.toJSONString());
-            dataModel.setServerStatus("SERVER CONNECTED");
+
+            JSONObject res = (JSONObject) parser.parse(in.nextLine());
+            if("404".equals(res.get("status"))) {
+                Platform.runLater(() -> {
+                    Alert alert = new Alert(
+                            Alert.AlertType.WARNING,
+                            "Impossibile inviare una mail\nDestinatario non presente sul server!"
+                    );
+                    alert.showAndWait();
+                });
+            }
         }
         catch(Exception e) {
             dataModel.setServerStatus("SERVER DISCONNECTED");
-            e.printStackTrace();
+            Platform.runLater(() -> {
+                Alert alert = new Alert(
+                        Alert.AlertType.WARNING,
+                        "Impossibile inviare una mail\nServer non attivo!"
+                );
+                alert.showAndWait();
+            });
         }
     }
 }
