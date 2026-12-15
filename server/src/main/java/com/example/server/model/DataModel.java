@@ -152,7 +152,7 @@ public class DataModel {
 
     private void loadMailBoxes() {
         JSONParser parser = new JSONParser();
-        try(FileReader reader = new FileReader("src/main/resources/mailbox/accounts.json")) {
+        try(FileReader reader = new FileReader("src/main/resources/accounts.json")) {
             JSONArray accountsArray = (JSONArray) parser.parse(reader);
 
             for(Object obj : accountsArray) {
