@@ -1,9 +1,5 @@
 package com.example.server.model;
 
-import org.json.simple.JSONObject;
-import org.json.simple.parser.JSONParser;
-import org.json.simple.parser.ParseException;
-
 public class Email {
     private final String messageId;
     private final String from;
