@@ -5,23 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="d5d0f8ff-0c59-48e1-b695-e8db6c6a4c85" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/../server/src/main/resources/mailbox/accounts.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../REPORT.md" beforeDir="false" afterPath="$PROJECT_DIR$/../REPORT.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/client/controller/InboxController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/client/controller/InboxController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/client/network/MailDelete.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/client/network/MailDelete.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/client/network/MailLogin.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/client/network/MailLogin.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/client/network/MailPolling.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/client/network/MailPolling.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/client/network/MailRead.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/client/network/MailRead.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/client/network/MailSend.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/client/network/MailSend.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/example/server/Server.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/example/server/Server.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/example/server/model/DataModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/example/server/model/DataModel.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/example/server/network/ClientHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/example/server/network/ClientHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/resources/com/example/server/checkingAccounts.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/resources/com/example/server/checkingAccounts.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/resources/com/example/server/config/port.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/resources/config/port.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/resources/com/example/server/css/dashboard.css" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/resources/css/dashboard.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/resources/com/example/server/mailbox/a@unito.it.json" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/resources/mailbox/a@unito.it.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/resources/com/example/server/mailbox/b@unito.it.json" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/resources/mailbox/b@unito.it.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/resources/com/example/server/mailbox/c@unito.it.json" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/resources/mailbox/c@unito.it.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

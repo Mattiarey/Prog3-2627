@@ -15,25 +15,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DataModel {
-    public enum ServerOperation {
-        INITIALIZATION("op-init"),
-        LOGIN("op-login"),
-        POLLING("op-poll"),
-        ADDING("op-add"),
-        DELETING("op-del"),
-        DISCONNECTING("op-disc");
-
-        private final String styleClass;
-
-        ServerOperation(String styleClass) {
-            this.styleClass = styleClass;
-        }
-
-        public String getStyleClass() {
-            return styleClass;
-        }
-    }
-
     private static ArrayList<MailBox>storedMailBox;
     private final ListProperty<MailBox>selectedInboxMails;
     private final ListProperty<String>currentMailProperty;
@@ -178,6 +159,25 @@ public class DataModel {
         }
         catch(Exception e) {
             e.printStackTrace();
+        }
+    }
+
+    public enum ServerOperation {
+        INITIALIZATION("op-init"),
+        LOGIN("op-login"),
+        POLLING("op-poll"),
+        ADDING("op-add"),
+        DELETING("op-del"),
+        DISCONNECTING("op-disc");
+
+        private final String styleClass;
+
+        ServerOperation(String styleClass) {
+            this.styleClass = styleClass;
+        }
+
+        public String getStyleClass() {
+            return styleClass;
         }
     }
 
