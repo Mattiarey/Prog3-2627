@@ -76,11 +76,22 @@ public class ClientHandler implements Runnable {
                     String subject = (String) req.get("subject");
                     String body = (String) req.get("body");
                     String cc = (String) req.get("cc");
+                    String ccn = (String) req.get("ccn");
                     String messageId = dataModel.getNextEmailId(to);
 
-                    if(!dataModel.addMailToMailBox(to, messageId, from, to, cc, subject, body, false))
+                    if(!dataModel.addMailToMailBox(to, messageId, from, to, cc, ccn, subject, body, false))
                         return statusResponse("404");
                     dataModel.addLog(DataModel.ServerOperation.ADDING, "Nuova mail ricevuta per l'account: " + to + " - Oggetto: " + subject);
+                    if(!cc.isBlank() && !cc.equalsIgnoreCase(to)){
+                        boolean ccAdded = dataModel.addMailToMailBox(cc, messageId, from, to, cc, ccn, subject, body, false);
+                        if (!ccAdded)
+                            return "404";
+                    }
+                    if(!ccn.isBlank() && !ccn.equalsIgnoreCase(to)){
+                        boolean ccnAdded = dataModel.addMailToMailBox(ccn, messageId, from, to, cc, ccn, subject, body, false);
+                        if (!ccnAdded)
+                            return "404";
+                    }
                     return statusResponse("300");
                 }
 

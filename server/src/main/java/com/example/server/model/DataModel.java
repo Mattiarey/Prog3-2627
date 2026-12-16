@@ -137,7 +137,7 @@ public class DataModel {
         }
     }
 
-    public boolean addMailToMailBox(String userMail, String messageId, String from, String to, String cc, String subject, String body, boolean isRead) {
+    public boolean addMailToMailBox(String userMail, String messageId, String from, String to, String cc, String ccn, String subject, String body, boolean isRead) {
         String normalizedUser = normalizeEmail(userMail);
         MailBox lookingBox = findMailBox(normalizedUser);
         if(lookingBox == null || persistency == null)
@@ -146,7 +146,7 @@ public class DataModel {
         ReentrantReadWriteLock boxLock = getLockFor(normalizedUser);
         boxLock.writeLock().lock();
         try {
-            lookingBox.addMail(messageId, from, to, cc, subject, body, isRead);
+            lookingBox.addMail(messageId, from, to, cc, ccn, subject, body, isRead);
             try {
                 persistency.saveMailbox(lookingBox);
                 return true;

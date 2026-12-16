@@ -119,11 +119,12 @@ public class Persistency {
         String from = (String) json.get("From");
         String to = extractAddresses(json.get("To"));
         String cc = extractAddresses(json.get("CC"));
+        String ccn = extractAddresses(json.get("CCn"));
         String subject = (String) json.get("Subject");
         String body = (String) json.get("Body");
         boolean isRead = Boolean.TRUE.equals(json.get("IsRead"));
 
-        mailBox.addMail(messageId, from, to, cc, subject, body, isRead);
+        mailBox.addMail(messageId, from, to, cc, ccn, subject, body, isRead);
     }
 
     private String extractAddresses(Object value) {

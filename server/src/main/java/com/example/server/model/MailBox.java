@@ -14,8 +14,8 @@ public class MailBox {
         this.emails = new ArrayList<>();
     }
 
-    public void addMail(String messageId, String from, String to, String cc, String subject, String body, boolean isRead) {
-        emails.add(new Email(messageId, from, to, cc, subject, body, isRead));
+    public void addMail(String messageId, String from, String to, String cc, String ccn, String subject, String body, boolean isRead) {
+        emails.add(new Email(messageId, from, to, cc, ccn, subject, body, isRead));
     }
 
     public String getMailBoxName() {

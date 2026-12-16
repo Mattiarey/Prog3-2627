@@ -5,22 +5,19 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="d5d0f8ff-0c59-48e1-b695-e8db6c6a4c85" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/../Data/mario.rossi_at_gmail.it.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/client/network/MailDelete.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/client/network/MailDelete.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/client/network/MailLogin.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/client/network/MailLogin.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/client/network/MailLogout.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/client/network/MailLogout.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/client/controller/NewMessageController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/client/controller/NewMessageController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/client/model/Email.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/client/model/Email.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/example/client/network/MailPolling.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/client/network/MailPolling.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/example/client/network/MailSend.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/client/network/MailSend.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/example/server/Server.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/example/server/Server.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/client/network/SocketClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/client/network/SocketClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/client/view/ViewChanger.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/client/view/ViewChanger.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/com/example/client/newMessage.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/com/example/client/newMessage.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/example/server/model/DataModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/example/server/model/DataModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/example/server/model/Email.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/example/server/model/Email.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/example/server/model/MailBox.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/example/server/model/MailBox.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/example/server/model/Persistenza.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/example/server/model/Persistency.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/resources/css/dashboard.css" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/resources/css/dashboard.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/resources/mailbox/a@unito.it.json" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/resources/mailbox/a@unito.it.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/resources/mailbox/b@unito.it.json" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/resources/mailbox/b@unito.it.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../server/src/main/resources/mailbox/c@unito.it.json" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/resources/mailbox/c@unito.it.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/example/server/model/Persistency.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/example/server/model/Persistency.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../server/src/main/java/com/example/server/network/ClientHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/../server/src/main/java/com/example/server/network/ClientHandler.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -51,12 +48,12 @@
     &quot;assignee&quot;: &quot;lukeugo&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/Mattiarey/Prog3-2627.git&quot;,
-    &quot;accountId&quot;: &quot;569e25df-10d7-49d4-b3e0-0b6d8cd648ec&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/Mattiarey/Prog3-2627.git",
+    "accountId": "635c9f78-bce8-430a-84d1-dbdbc16d8823"
   }
-}</component>
+}]]></component>
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
@@ -66,61 +63,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.011759740214149" />
-      <entry key="MS500" value="1.4112250345450874" />
-      <entry key="S2" value="1.8044993786904355" />
-      <entry key="S5" value="2.0215394874801573" />
-      <entry key="S10" value="2.285762550646174" />
-      <entry key="S30" value="2.992408220728398" />
-      <entry key="S60" value="4.036384239131875" />
-      <entry key="M2" value="5.493146422369875" />
-      <entry key="M5" value="7.229503668383636" />
-      <entry key="M10" value="8.764329504041854" />
-      <entry key="M15" value="11.101407313285982" />
-      <entry key="M30" value="24.784845836235007" />
-      <entry key="H1" value="73.53074000015005" />
-      <entry key="H2" value="194.51341763752916" />
-      <entry key="H4" value="426.0950899051719" />
-      <entry key="D1" value="1225.840930294678" />
-      <entry key="W1" value="1555.1540127991766" />
+      <entry key="MS100" value="1.0000000022618942" />
+      <entry key="MS500" value="1.0217448986725068" />
+      <entry key="S2" value="1.605288624641294" />
+      <entry key="S5" value="2.252478779548225" />
+      <entry key="S10" value="3.0941995985087396" />
+      <entry key="S30" value="7.881366309861543" />
+      <entry key="S60" value="11.878483526033571" />
+      <entry key="M2" value="14.925431826218567" />
+      <entry key="M5" value="17.303127410644027" />
+      <entry key="M10" value="18.7929225204996" />
+      <entry key="M15" value="20.14097365775994" />
+      <entry key="M30" value="26.370264315464965" />
+      <entry key="H1" value="52.14861575032275" />
+      <entry key="H2" value="141.2632421815581" />
+      <entry key="H4" value="353.1525211208518" />
+      <entry key="D1" value="1214.1801236722413" />
+      <entry key="W1" value="1598.6607847960322" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="5.2994698273778244E-169" />
-      <entry key="MS500" value="2.2123125589571465E-34" />
-      <entry key="S2" value="3.8566623771241946E-9" />
-      <entry key="S5" value="4.310073224075465E-4" />
-      <entry key="S10" value="0.020760715845258012" />
-      <entry key="S30" value="0.274842815629867" />
-      <entry key="S60" value="0.5257647285742151" />
-      <entry key="M2" value="0.7629431874552213" />
-      <entry key="M5" value="1.1609801187813145" />
-      <entry key="M10" value="1.710329071166304" />
-      <entry key="M15" value="2.484809459258325" />
-      <entry key="M30" value="6.096056905996126" />
-      <entry key="H1" value="17.34635142208644" />
-      <entry key="H2" value="45.955679075452935" />
-      <entry key="H4" value="103.02459329972564" />
-      <entry key="D1" value="297.41011335861896" />
-      <entry key="W1" value="375.49294715556897" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="7.797176631905467E-251" />
+      <entry key="S5" value="9.052633727222203E-101" />
+      <entry key="S10" value="9.514532950819085E-51" />
+      <entry key="S30" value="2.1189912246153016E-17" />
+      <entry key="S60" value="4.603250182876555E-9" />
+      <entry key="M2" value="6.784725628256654E-5" />
+      <entry key="M5" value="0.02151466009315027" />
+      <entry key="M10" value="0.15144509658568148" />
+      <entry key="M15" value="0.3278074494940227" />
+      <entry key="M30" value="1.2892665325139518" />
+      <entry key="H1" value="6.316535988009782" />
+      <entry key="H2" value="26.2188101430403" />
+      <entry key="H4" value="77.08304491751953" />
+      <entry key="D1" value="285.2277318379082" />
+      <entry key="W1" value="376.5102192183003" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.5212960679769475" />
-      <entry key="MS500" value="1.0224078206406466" />
-      <entry key="S2" value="1.5871471156285846" />
-      <entry key="S5" value="1.9034893855827169" />
-      <entry key="S10" value="2.2264208165969794" />
-      <entry key="S30" value="3.216333229125321" />
-      <entry key="S60" value="4.510378157064671" />
-      <entry key="M2" value="6.205414975744584" />
-      <entry key="M5" value="8.355743217067735" />
-      <entry key="M10" value="10.451093507724742" />
-      <entry key="M15" value="13.565394881845913" />
-      <entry key="M30" value="30.859263637050432" />
-      <entry key="H1" value="90.85110673381463" />
-      <entry key="H2" value="240.43915252811607" />
-      <entry key="H4" value="529.089314693541" />
-      <entry key="D1" value="1523.2378281693245" />
-      <entry key="W1" value="1930.64461483274" />
+      <entry key="MS100" value="0.9265880640007653" />
+      <entry key="MS500" value="1.0062452068547296" />
+      <entry key="S2" value="1.5980905821879758" />
+      <entry key="S5" value="2.2479745650684353" />
+      <entry key="S10" value="3.0910927234040186" />
+      <entry key="S30" value="7.878971329847918" />
+      <entry key="S60" value="11.87673064750121" />
+      <entry key="M2" value="14.924411179037381" />
+      <entry key="M5" value="17.323980348755676" />
+      <entry key="M10" value="18.943474909776523" />
+      <entry key="M15" value="20.467553412219633" />
+      <entry key="M30" value="27.65638376364389" />
+      <entry key="H1" value="58.45653084068212" />
+      <entry key="H2" value="167.46530359361347" />
+      <entry key="H4" value="430.2129403997673" />
+      <entry key="D1" value="1499.3951806482385" />
+      <entry key="W1" value="1975.1686519818907" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -165,28 +162,28 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.Client.executor&quot;: &quot;Run&quot;,
-    &quot;Application.Launcher.executor&quot;: &quot;Run&quot;,
-    &quot;Application.client.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/lorenzo/Scrivania/Prog3-2627/client&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Client.executor": "Run",
+    "Application.Launcher.executor": "Run",
+    "Application.client.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "copilot.chat.legacySessionMetadata.migrated": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/home/lorenzo/Scrivania/Prog3-2627/client",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\ACER\Desktop\UNI\2026-2027\Primo semestre\LAB\Prog III\PROGETTO-D'ESAME\Prog3-2627\client\src\main\resources" />
@@ -204,7 +201,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.200" />
+        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.353" />
       </set>
     </attachedChunks>
   </component>

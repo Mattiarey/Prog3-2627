@@ -26,7 +26,10 @@
 
         <Label text="Soggetto:" GridPane.rowIndex="2" />
         <TextField fx:id="subjectField" promptText="Oggetto del messaggio" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+      <Label layoutX="10.0" layoutY="48.0" text="CCn:" GridPane.rowIndex="2" />
+      <TextField fx:id="ccnField" layoutX="113.0" layoutY="44.0" promptText="es. giacomo@esempio.it" GridPane.columnIndex="1" GridPane.rowIndex="3" />
       <rowConstraints>
+         <RowConstraints />
          <RowConstraints />
          <RowConstraints />
          <RowConstraints />

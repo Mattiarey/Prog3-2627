@@ -74,7 +74,7 @@ public class ViewChanger {
         }
     }
 
-    public Stage openComposeView(String to, String cc, String subject, String body) {
+    public void openComposeView(String to, String cc, String subject, String body) {
         try {
             URL fxmlUrl = ViewChanger.class.getResource("/com/example/client/newMessage.fxml");
             if (fxmlUrl == null)
@@ -94,10 +94,8 @@ public class ViewChanger {
             modalStage.setScene(new Scene(root, 714, 500));
             modalStage.showAndWait();
 
-            return modalStage;
         } catch (IOException e) {
             e.printStackTrace();
-            return null;
         }
     }
 

@@ -45,6 +45,7 @@ public class MailSend implements Runnable {
             req.put("from", dataModel.getCurrentUser().trim());
             req.put("to", sendingMail.getTo().trim());
             req.put("cc", sendingMail.getCC().trim());
+            req.put("ccn", sendingMail.getCCn().trim());
             req.put("subject", sendingMail.getSubject().trim());
             req.put("body", sendingMail.getBody().trim());
             req.put("isRead", false);
