@@ -41,9 +41,6 @@ public class MailLogin implements Callable<Boolean> {
             req.put("mail", email.trim());
             out.println(req.toJSONString());
 
-            if(!in.hasNextLine())
-                return false;
-
             JSONObject res = (JSONObject) parser.parse(in.nextLine());
             return LOGIN_CODE.equals(res.get("status"));
         }

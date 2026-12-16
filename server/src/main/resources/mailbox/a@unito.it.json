@@ -9,6 +9,7 @@
         "a@unito.it",
         "c@unito.it"
       ],
+      "CC": [""],
       "Subject": "Programma seminario del mese prossimo",
       "Body": "Ciao Mario, ti allego la locandina provvisoria per l'incontro con gli ospiti esterni.",
       "IsRead": false
@@ -19,6 +20,7 @@
       "To": [
         "a@unito.it"
       ],
+      "CC": [""],
       "Subject": "Appunti lezione di algoritmi",
       "Body": "Ciao Mario, hai per caso gli appunti dell'ultima esercitazione? Non sono riuscito a venire.",
       "IsRead": false

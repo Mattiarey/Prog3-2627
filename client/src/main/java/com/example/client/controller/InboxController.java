@@ -77,10 +77,6 @@ public class InboxController implements DataModelAwareController {
         if(newVal != null && !newVal.getIsRead()) {
             socket.mailReadRequest(newVal.getId());
             newVal.setIsRead(true);
-
-            int index = view.getItems().indexOf(newVal);
-            if(index >= 0)
-                view.getItems().set(index, newVal);
         }
     }
 

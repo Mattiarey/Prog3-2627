@@ -1,17 +1,12 @@
 package com.example.server.model;
 
-import org.json.simple.JSONArray;
-import org.json.simple.JSONObject;
-import org.json.simple.parser.JSONParser;
-import org.json.simple.parser.ParseException;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class MailBox {
     private final String mailBoxName;
     private final String mailBoxEmail;
-    private final List<Email> emails;
+    private final List<Email>emails;
 
     public MailBox(String mailBoxName, String mailBoxEmail) {
         this.mailBoxName = mailBoxName;
@@ -31,16 +26,16 @@ public class MailBox {
         return mailBoxEmail;
     }
 
-    public List<Email> getMailsNotDownloaded(String id) {
-        ArrayList<Email> mailsCopy = new ArrayList<>();
-        for (Email email : emails) {
-            if (email.getId().compareTo(id) > 0)
+    public List<Email>getMailsNotDownloaded(String id) {
+        ArrayList<Email>mailsCopy = new ArrayList<>();
+        for(Email email : emails) {
+            if(email.getId().compareTo(id) > 0)
                 mailsCopy.add(email);
         }
         return mailsCopy;
     }
 
-    public List<Email> getMails() {
+    public List<Email>getMails() {
         return emails;
     }
 
