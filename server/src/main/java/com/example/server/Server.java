@@ -2,6 +2,7 @@ package com.example.server;
 
 import com.example.server.controller.LogController;
 import com.example.server.model.DataModel;
+import com.example.server.model.Persistency;
 import com.example.server.network.SocketServer;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -29,11 +30,13 @@ public class Server {
             stage.setScene(scene);
             stage.setOnCloseRequest(event -> { SocketServer.shutdown(); });
             DataModel dataModel = new DataModel();
-            dataModel.initializeData();
+            Persistency persistency = new Persistency("src/main/resources/mailbox");
+            dataModel.initializeData(persistency);
             LogController controller = fxmlLoader.getController();
             controller.setup(dataModel);
             stage.show();
-            SocketServer welcomeSocket = new SocketServer((dataModel.getMailBoxSize() * 2), findPort(), dataModel);
+            int numThread = dataModel.getMailBoxSize() != 0 ? numThread = dataModel.getMailBoxSize() * 2 : 8;
+            SocketServer welcomeSocket = new SocketServer(numThread, findPort(), dataModel);
             new Thread(welcomeSocket::startSocket, "welcomeSocket").start();
         }
 

@@ -20,11 +20,12 @@ public class MailPolling implements Runnable {
 
     private final DataModel dataModel;
     private final int port;
-    private final JSONParser parser = new JSONParser();
+    private final JSONParser parser;
 
     public MailPolling(DataModel dataModel, int port) {
         this.dataModel = dataModel;
         this.port = port;
+        parser = new JSONParser();
     }
 
     @Override

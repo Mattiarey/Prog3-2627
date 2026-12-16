@@ -85,3 +85,7 @@
 .terminal-view .label.op-disc {
     -fx-text-fill: #a78bfa;
 }
+
+.terminal-view .label.op-error {
+    -fx-text-fill: #a78bfa;
+}

@@ -14,7 +14,6 @@ public class MailLogout implements Runnable {
 
     private final DataModel dataModel;
     private final int port;
-    private final JSONParser parser = new JSONParser();
 
     public MailLogout(DataModel dataModel, int port) {
         this.dataModel = dataModel;

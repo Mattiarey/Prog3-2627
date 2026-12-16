@@ -6,52 +6,25 @@ import javafx.beans.property.SimpleListProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.Label;
-import org.json.simple.JSONArray;
-import org.json.simple.JSONObject;
-import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
 
-import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
 public class DataModel {
-    public enum ServerOperation {
-        INITIALIZATION("op-init"),
-        LOGIN("op-login"),
-        POLLING("op-poll"),
-        ADDING("op-add"),
-        DELETING("op-del"),
-        DISCONNECTING("op-disc"),
-        ERROR("op-err");
-
-        private final String styleClass;
-
-        ServerOperation(String styleClass) {
-            this.styleClass = styleClass;
-        }
-
-        public String getStyleClass() {
-            return styleClass;
-        }
-    }
-
-    private static final String STORAGE_DIRECTORY = "Data";
-
     private final ArrayList<MailBox>storedMailBoxes;
     private final ListProperty<MailBox>selectedInboxMails;
     private final ListProperty<String>currentMailProperty;
     private final ObservableList<Label>terminalList;
 
-    private Persistenza persistenza;
+    private Persistency persistency;
     private final ReadWriteLock listLock;
-    private final Map<String, ReentrantReadWriteLock> mailboxLocks;
+    private final Map<String, ReentrantReadWriteLock>mailboxLocks;
 
     public DataModel() {
         storedMailBoxes = new ArrayList<>();
@@ -78,7 +51,8 @@ public class DataModel {
         listLock.readLock().lock();
         try {
             return storedMailBoxes.size();
-        } finally {
+        }
+        finally {
             listLock.readLock().unlock();
         }
     }
@@ -86,30 +60,30 @@ public class DataModel {
     public void setIsRead(String mailId, String user, boolean isRead) {
         String normalizedUser = normalizeEmail(user);
         MailBox mb = findMailBox(normalizedUser);
-        if (mb == null || persistenza == null || mailId == null) {
+        if(mb == null || persistency == null || mailId == null)
             return;
-        }
 
         ReentrantReadWriteLock boxLock = getLockFor(normalizedUser);
         boxLock.writeLock().lock();
         try {
-            for (Email mail : mb.getMails()) {
-                if (mail.getId().equals(mailId)) {
+            for(Email mail : mb.getMails()) {
+                if(mail.getId().equals(mailId)) {
                     boolean previousState = mail.getIsRead();
-                    if (previousState == isRead) {
+                    if(previousState == isRead)
                         return;
-                    }
                     mail.setIsRead(isRead);
                     try {
-                        persistenza.saveMailbox(mb);
-                    } catch (IOException e) {
+                        persistency.saveMailbox(mb);
+                    }
+                    catch(IOException e) {
                         mail.setIsRead(previousState);
                         addLog(ServerOperation.ERROR, "Errore salvataggio stato lettura per " + normalizedUser + ": " + e.getMessage());
                     }
                     return;
                 }
             }
-        } finally {
+        }
+        finally {
             boxLock.writeLock().unlock();
         }
     }
@@ -117,25 +91,21 @@ public class DataModel {
     public String getLastEmailId(String user) {
         String normalizedUser = normalizeEmail(user);
         MailBox mb = findMailBox(normalizedUser);
-        if (mb == null) {
+        if(mb == null)
             return "-1";
-        }
 
         ReentrantReadWriteLock boxLock = getLockFor(normalizedUser);
         boxLock.readLock().lock();
         try {
             int maxId = -1;
-            for (Email email : mb.getMails()) {
-                try {
-                    int currentId = Integer.parseInt(email.getId().trim());
-                    if (currentId > maxId) {
-                        maxId = currentId;
-                    }
-                } catch (NumberFormatException ignored) {
-                }
+            for(Email email : mb.getMails()) {
+                int currentId = Integer.parseInt(email.getId().trim());
+                if(currentId > maxId)
+                    maxId = currentId;
             }
             return String.valueOf(maxId);
-        } finally {
+        }
+        finally {
             boxLock.readLock().unlock();
         }
     }
@@ -145,23 +115,24 @@ public class DataModel {
         try {
             int next = Integer.parseInt(lastId.trim()) + 1;
             return next <= 0 ? "1" : String.valueOf(next);
-        } catch (NumberFormatException e) {
+        }
+        catch(NumberFormatException e) {
             return "1";
         }
     }
 
-    public List<Email> getUserMails(String userMail, String id) {
+    public List<Email>getUserMails(String userMail, String id) {
         String normalizedUser = normalizeEmail(userMail);
         MailBox lookingBox = findMailBox(normalizedUser);
-        if (lookingBox == null) {
+        if(lookingBox == null)
             return null;
-        }
 
         ReentrantReadWriteLock boxLock = getLockFor(normalizedUser);
         boxLock.readLock().lock();
         try {
             return lookingBox.getMailsNotDownloaded(id);
-        } finally {
+        }
+        finally {
             boxLock.readLock().unlock();
         }
     }
@@ -169,26 +140,26 @@ public class DataModel {
     public boolean addMailToMailBox(String userMail, String messageId, String from, String to, String cc, String subject, String body, boolean isRead) {
         String normalizedUser = normalizeEmail(userMail);
         MailBox lookingBox = findMailBox(normalizedUser);
-        if (lookingBox == null || persistenza == null) {
+        if(lookingBox == null || persistency == null)
             return false;
-        }
 
         ReentrantReadWriteLock boxLock = getLockFor(normalizedUser);
         boxLock.writeLock().lock();
         try {
             lookingBox.addMail(messageId, from, to, cc, subject, body, isRead);
             try {
-                persistenza.saveMailbox(lookingBox);
+                persistency.saveMailbox(lookingBox);
                 return true;
-            } catch (IOException e) {
-                List<Email> mails = lookingBox.getMails();
-                if (!mails.isEmpty()) {
+            }
+            catch(IOException e) {
+                List<Email>mails = lookingBox.getMails();
+                if(!mails.isEmpty())
                     mails.removeLast();
-                }
                 addLog(ServerOperation.ERROR, "Errore salvataggio email su disco per " + normalizedUser + ": " + e.getMessage());
                 return false;
             }
-        } finally {
+        }
+        finally {
             boxLock.writeLock().unlock();
         }
     }
@@ -196,22 +167,22 @@ public class DataModel {
     public boolean deleteMailFromMailBox(String userMail, String messageId) {
         String normalizedUser = normalizeEmail(userMail);
         MailBox lookingBox = findMailBox(normalizedUser);
-        if (lookingBox == null || persistenza == null || messageId == null) {
+        if(lookingBox == null || persistency == null || messageId == null)
             return false;
-        }
 
         ReentrantReadWriteLock boxLock = getLockFor(normalizedUser);
         boxLock.writeLock().lock();
         try {
-            List<Email> mails = lookingBox.getMails();
-            for (int i = 0; i < mails.size(); i++) {
+            List<Email>mails = lookingBox.getMails();
+            for(int i = 0; i < mails.size(); i++) {
                 Email mail = mails.get(i);
-                if (mail.getId().equals(messageId)) {
+                if(mail.getId().equals(messageId)) {
                     mails.remove(i);
                     try {
-                        persistenza.saveMailbox(lookingBox);
+                        persistency.saveMailbox(lookingBox);
                         return true;
-                    } catch (IOException e) {
+                    }
+                    catch (IOException e) {
                         mails.add(i, mail);
                         addLog(ServerOperation.ERROR, "Errore aggiornamento file dopo eliminazione per " + normalizedUser + ": " + e.getMessage());
                         return false;
@@ -219,7 +190,8 @@ public class DataModel {
                 }
             }
             return false;
-        } finally {
+        }
+        finally {
             boxLock.writeLock().unlock();
         }
     }
@@ -228,45 +200,49 @@ public class DataModel {
         return findMailBox(userMail) != null;
     }
 
-    public void initializeData() {
+    public void initializeData(Persistency persistency) {
         addLog(ServerOperation.INITIALIZATION, "Inizializzazione server - Carico le inbox degli account");
         try {
-            this.persistenza = new Persistenza(STORAGE_DIRECTORY);
+            this.persistency = persistency;
             loadMailBoxes();
             displayMailBox();
             addLog(ServerOperation.INITIALIZATION, "Mailbox caricate (" + getMailBoxSize() + ") - In attesa di client");
-        } catch (IOException e) {
+        }
+        catch(IOException e) {
             addLog(ServerOperation.ERROR, "Errore critico inizializzazione persistenza: " + e.getMessage());
         }
     }
 
     private void displayMailBox() {
-        List<MailBox> snapshot;
+        List<MailBox>snapshot;
         listLock.readLock().lock();
         try {
             snapshot = new ArrayList<>(storedMailBoxes);
-        } finally {
+        }
+        finally {
             listLock.readLock().unlock();
         }
         Platform.runLater(() -> selectedInboxMails.setAll(snapshot));
     }
 
     private void loadMailBoxes() throws IOException {
-        List<String> accountEmails = persistenza.getAllMailName();
-        for (String emailAddr : accountEmails) {
+        List<String>accountEmails = persistency.getAllMailName();
+        for(String emailAddr : accountEmails) {
             try {
-                MailBox mailBox = persistenza.getMailbox(emailAddr);
+                MailBox mailBox = persistency.getMailbox(emailAddr);
                 String normalizedMail = normalizeEmail(mailBox.getMailBoxEmail());
-                if (normalizedMail != null && !normalizedMail.isEmpty()) {
+                if(normalizedMail != null && !normalizedMail.isEmpty()) {
                     listLock.writeLock().lock();
                     try {
                         storedMailBoxes.add(mailBox);
-                    } finally {
+                    }
+                    finally {
                         listLock.writeLock().unlock();
                     }
                     getLockFor(normalizedMail);
                 }
-            } catch (IOException | ParseException | IllegalArgumentException e) {
+            }
+            catch(IOException | ParseException | IllegalArgumentException e) {
                 addLog(ServerOperation.ERROR, "Impossibile caricare la mailbox per " + emailAddr + ": " + e.getMessage());
             }
         }
@@ -278,7 +254,8 @@ public class DataModel {
         POLLING("op-poll"),
         ADDING("op-add"),
         DELETING("op-del"),
-        DISCONNECTING("op-disc");
+        DISCONNECTING("op-disc"),
+        ERROR("op-error");
 
         private final String styleClass;
 
@@ -298,27 +275,29 @@ public class DataModel {
             terminalList.add(row);
         });
     }
+
     private MailBox findMailBox(String userMail) {
         String normalized = normalizeEmail(userMail);
-        if (normalized == null || normalized.isEmpty()) {
+        if(normalized == null || normalized.isEmpty())
             return null;
-        }
 
         listLock.readLock().lock();
         try {
-            for (MailBox mb : storedMailBoxes) {
-                if (normalized.equals(normalizeEmail(mb.getMailBoxEmail()))) {
+            for(MailBox mb : storedMailBoxes) {
+                if(normalized.equals(normalizeEmail(mb.getMailBoxEmail())))
                     return mb;
-                }
             }
-        } finally {
+        }
+        finally {
             listLock.readLock().unlock();
         }
         return null;
     }
+
+    /*
     public boolean registerMailBox(String name, String userMail) {
         String normalizedMail = normalizeEmail(userMail);
-        if (persistenza == null || normalizedMail == null || normalizedMail.isEmpty() || name == null || name.isBlank()) {
+        if (persistency == null || normalizedMail == null || normalizedMail.isEmpty() || name == null || name.isBlank()) {
             return false;
         }
 
@@ -341,7 +320,7 @@ public class DataModel {
         // se un altro thread richiede listlock quando ha già boxlock scoppia tutto
         boxLock.writeLock().lock();
         try {
-            persistenza.saveMailbox(newMailBox);
+            persistency.saveMailbox(newMailBox);
             Platform.runLater(() -> selectedInboxMails.add(newMailBox));
             return true;
         } catch (IOException | IllegalArgumentException e) {
@@ -358,13 +337,14 @@ public class DataModel {
             boxLock.writeLock().unlock();
         }
     }
+    */
 
     private String normalizeEmail(String email) {
-        if (email == null) {
+        if(email == null)
             return null;
-        }
         return email.trim().toLowerCase();
     }
+
     private ReentrantReadWriteLock getLockFor(String normalizedEmail) {
         return mailboxLocks.computeIfAbsent(normalizedEmail, k -> new ReentrantReadWriteLock(true));
     }

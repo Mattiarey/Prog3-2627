@@ -20,12 +20,13 @@ public class MailSend implements Runnable {
     private final Email sendingMail;
     private final DataModel dataModel;
     private final int port;
-    private final JSONParser parser = new JSONParser();
+    private final JSONParser parser;
 
     public MailSend(DataModel dataModel, int port, Email sendingMail) {
         this.dataModel = dataModel;
         this.port = port;
         this.sendingMail = sendingMail;
+        parser = new JSONParser();
     }
 
     @Override

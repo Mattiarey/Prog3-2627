@@ -18,11 +18,12 @@ public class MailLogin implements Callable<Boolean> {
 
     private final int port;
     private final String email;
-    private final JSONParser parser = new JSONParser();
+    private final JSONParser parser;
 
     public MailLogin(String email, int port) {
         this.email = email;
         this.port = port;
+        parser = new JSONParser();
     }
 
     @Override

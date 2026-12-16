@@ -5,7 +5,7 @@ import java.util.List;
 
 public class MailBox {
     private final String mailBoxName;
-    private final String mailBoxEmail;
+    private String mailBoxEmail;
     private final List<Email>emails;
 
     public MailBox(String mailBoxName, String mailBoxEmail) {

@@ -19,12 +19,13 @@ public class MailDelete implements Runnable {
     private final DataModel dataModel;
     private final int port;
     private final String id;
-    private final JSONParser parser = new JSONParser();
+    private final JSONParser parser;
 
     public MailDelete(DataModel dataModel, int port, String id) {
         this.dataModel = dataModel;
         this.port = port;
         this.id = id;
+        parser = new JSONParser();
     }
 
     @Override
