@@ -4,6 +4,7 @@ import com.example.client.model.DataModel;
 import com.example.client.model.Email;
 import javafx.application.Platform;
 import javafx.scene.control.Alert;
+import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 
@@ -12,6 +13,8 @@ import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Scanner;
 
 public class MailSend implements Runnable {
@@ -35,6 +38,7 @@ public class MailSend implements Runnable {
             InputStream inStream = sendSocket.getInputStream();
             OutputStream outStream = sendSocket.getOutputStream();
             Scanner in = new Scanner(inStream, StandardCharsets.UTF_8);
+
             PrintWriter out = new PrintWriter(outStream, true, StandardCharsets.UTF_8)) {
 
             dataModel.setServerStatus("SERVER CONNECTED");
@@ -43,9 +47,9 @@ public class MailSend implements Runnable {
             req.put("op", SEND_CODE);
             req.put("messageId", sendingMail.getId());
             req.put("from", dataModel.getCurrentUser().trim());
-            req.put("to", sendingMail.getTo().trim());
-            req.put("cc", sendingMail.getCC().trim());
-            req.put("ccn", sendingMail.getCCn().trim());
+            req.put("to", parseAddresses(sendingMail.getTo()));
+            req.put("cc", parseAddresses(sendingMail.getCC()));
+            req.put("ccn", parseAddresses(sendingMail.getCCn()));
             req.put("subject", sendingMail.getSubject().trim());
             req.put("body", sendingMail.getBody().trim());
             req.put("isRead", false);
@@ -72,5 +76,21 @@ public class MailSend implements Runnable {
                 alert.showAndWait();
             });
         }
+    }
+
+    private JSONArray parseAddresses(String text){
+        JSONArray addresses = new JSONArray();
+
+        if(text == null)
+            return addresses;
+
+        for(String part : text.split(",")){
+            String address = part.trim();
+
+            if(!address.isEmpty() && !addresses.contains(address))
+                addresses.add(address);
+        }
+
+        return addresses;
     }
 }

@@ -11,6 +11,7 @@ import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -72,26 +73,50 @@ public class ClientHandler implements Runnable {
 
                 case "300": {
                     String from = ((String) req.get("from")).trim();
-                    String to = ((String) req.get("to")).trim();
+                    //String to = ((String) req.get("to")).trim();
                     String subject = (String) req.get("subject");
                     String body = (String) req.get("body");
-                    String cc = (String) req.get("cc");
-                    String ccn = (String) req.get("ccn");
-                    String messageId = dataModel.getNextEmailId(to);
+                    //String cc = (String) req.get("cc");
+                    //String ccn = (String) req.get("ccn");
+                    //String messageId = dataModel.getNextEmailId(to);
 
-                    if(!dataModel.addMailToMailBox(to, messageId, from, to, cc, ccn, subject, body, false))
+                    List<String> toAddresses = readAddresses(req.get("to"));
+                    List<String> ccAddresses = readAddresses(req.get("cc"));
+                    List<String> ccnAddresses = readAddresses(req.get("ccn"));
+
+                    List<String> addresses = new ArrayList<>();
+
+                    for(List<String> temp : List.of(toAddresses, ccAddresses, ccnAddresses)){
+                        for(String temp1 : temp){
+                            if(!dataModel.checkUserMail(temp1))
+                                return statusResponse("404");
+                            addresses.add(temp1);
+                        }
+                    }
+
+                    String toHeader = String.join(", ", toAddresses);
+                    String ccHeader = String.join(", ", ccAddresses);
+
+                    for(String address : addresses){
+                        String messageId = dataModel.getNextEmailId(address);
+
+                        if(!dataModel.addMailToMailBox(address, messageId, from, toHeader, ccHeader, "", subject, body, false))
+                            return statusResponse("404");
+                    }
+
+                    /*if(!dataModel.addMailToMailBox(to, messageId, from, to, cc, "", subject, body, false))
                         return statusResponse("404");
                     dataModel.addLog(DataModel.ServerOperation.ADDING, "Nuova mail ricevuta per l'account: " + to + " - Oggetto: " + subject);
                     if(!cc.isBlank() && !cc.equalsIgnoreCase(to)){
-                        boolean ccAdded = dataModel.addMailToMailBox(cc, messageId, from, to, cc, ccn, subject, body, false);
+                        boolean ccAdded = dataModel.addMailToMailBox(cc, messageId, from, to, cc, "", subject, body, false);
                         if (!ccAdded)
-                            return "404";
+                            return statusResponse("404");
                     }
                     if(!ccn.isBlank() && !ccn.equalsIgnoreCase(to)){
-                        boolean ccnAdded = dataModel.addMailToMailBox(ccn, messageId, from, to, cc, ccn, subject, body, false);
+                        boolean ccnAdded = dataModel.addMailToMailBox(ccn, messageId, from, to, cc, "", subject, body, false);
                         if (!ccnAdded)
-                            return "404";
-                    }
+                            return statusResponse("404");
+                    }*/
                     return statusResponse("300");
                 }
 
@@ -152,5 +177,25 @@ public class ClientHandler implements Runnable {
         JSONObject res = new JSONObject();
         res.put("status", status);
         return res.toJSONString();
+    }
+
+    private List<String> readAddresses(Object value) {
+        if(!(value instanceof JSONArray array))
+            return null;
+
+        List<String> addresses = new ArrayList<>();
+
+        for(Object item : array) {
+            if(!(item instanceof String address) || address.isBlank())
+                return null;
+
+            String trimmed = address.trim();
+            boolean alreadyPresent = addresses.stream().anyMatch(existing -> existing.equalsIgnoreCase(trimmed));
+
+            if(!alreadyPresent)
+                addresses.add(trimmed);
+        }
+
+        return addresses;
     }
 }

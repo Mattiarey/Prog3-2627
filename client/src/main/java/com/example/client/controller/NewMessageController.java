@@ -37,7 +37,7 @@ public class NewMessageController implements DataModelAwareController {
     private void onSendClick() {
         String to = toField.getText() == null ? "" : toField.getText().trim();
         String cc = ccField.getText() == null ? "" : ccField.getText().trim();
-        String ccn = ccField.getText() == null ? "" : ccnField.getText().trim();
+        String ccn = ccnField.getText() == null ? "" : ccnField.getText().trim();
         String subject = subjectField.getText() == null ? "" : subjectField.getText().trim();
         String body = bodyArea.getText() == null ? "" : bodyArea.getText().trim();
 
