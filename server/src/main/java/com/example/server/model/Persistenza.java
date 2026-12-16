@@ -45,12 +45,14 @@ public class Persistenza {
             json.writeJSONString(writer);
         }
     }
-    public List<String> getAllMailName () throws IOException{
-        try(Stream<Path> s = Files.list(path)){
-            return s.filter(Files :: isRegularFile)
-                    .map( p -> p.getFileName().toString())
-                    .filter( name -> name.endsWith(JSON_EXTENSION))
+    public List<String> getAllMailName() throws IOException {
+        try (Stream<Path> stream = Files.list(path)) {
+            return stream
+                    .filter(Files::isRegularFile)
+                    .map(p -> p.getFileName().toString())
+                    .filter(name -> name.endsWith(JSON_EXTENSION))
                     .map(name -> name.substring(0, name.length() - JSON_EXTENSION.length()))
+                    .map(this::decodeEmailFromFileName)
                     .collect(Collectors.toCollection(ArrayList::new));
         }
     }
@@ -70,11 +72,20 @@ public class Persistenza {
 
 
     private Path getFilePath(String emailAddr) {
-        if (emailAddr == null || !EMAIL_PATTERN.matcher(emailAddr).matches()) {
+        if (emailAddr == null || !EMAIL_PATTERN.matcher(emailAddr.trim()).matches()) {
             throw new IllegalArgumentException("Indirizzo email non valido per il salvataggio: " + emailAddr);
         }
-        String normalizedFileName = emailAddr.toLowerCase() + JSON_EXTENSION;
-        return path.resolve(normalizedFileName);
+        String normalizedEmail = emailAddr.trim().toLowerCase();
+        String encodedFileName = encodeEmailForFileName(normalizedEmail) + JSON_EXTENSION;
+        return path.resolve(encodedFileName);
+    }
+
+    private String encodeEmailForFileName(String normalizedEmail) {
+        return normalizedEmail.replace("@", "_at_");
+    }
+
+    private String decodeEmailFromFileName(String plainFileName) {
+        return plainFileName.replace("_at_", "@");
     }
 
     @SuppressWarnings("unchecked")
