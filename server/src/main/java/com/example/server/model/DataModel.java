@@ -121,7 +121,7 @@ public class DataModel {
         }
     }
 
-    public List<Email>getUserMails(String userMail, String id) {
+    public List<Email>getUserMails(String userMail, ArrayList<String>listId) {
         String normalizedUser = normalizeEmail(userMail);
         MailBox lookingBox = findMailBox(normalizedUser);
         if(lookingBox == null)
@@ -130,7 +130,7 @@ public class DataModel {
         ReentrantReadWriteLock boxLock = getLockFor(normalizedUser);
         boxLock.readLock().lock();
         try {
-            return lookingBox.getMailsNotDownloaded(id);
+            return lookingBox.mailPolling(listId);
         }
         finally {
             boxLock.readLock().unlock();
@@ -182,7 +182,7 @@ public class DataModel {
                         persistency.saveMailbox(lookingBox);
                         return true;
                     }
-                    catch (IOException e) {
+                    catch(IOException e) {
                         mails.add(i, mail);
                         addLog(ServerOperation.ERROR, "Errore aggiornamento file dopo eliminazione per " + normalizedUser + ": " + e.getMessage());
                         return false;

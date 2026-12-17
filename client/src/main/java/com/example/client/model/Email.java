@@ -51,6 +51,10 @@ public class Email {
         return messageId;
     }
 
+    public String getSender() {
+        return from;
+    }
+
     public void setIsRead(boolean isRead) {
         this.isRead = isRead;
     }

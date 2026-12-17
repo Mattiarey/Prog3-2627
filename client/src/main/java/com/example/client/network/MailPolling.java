@@ -30,10 +30,6 @@ public class MailPolling implements Runnable {
 
     @Override
     public void run() {
-        String user = dataModel.getCurrentUser().trim();
-        if(user.isEmpty())
-            return;
-
         try(Socket pollingSocket = new Socket("localhost", port);
              InputStream inStream = pollingSocket.getInputStream();
              OutputStream outStream = pollingSocket.getOutputStream();
@@ -44,21 +40,37 @@ public class MailPolling implements Runnable {
 
             JSONObject req = new JSONObject();
             req.put("op", POLLING_CODE);
-            req.put("user", user);
-            req.put("id", dataModel.getLastIdReceived());
+            req.put("user", dataModel.getCurrentUser().trim());
+            req.put("id", dataModel.getIdList());
             out.println(req.toJSONString());
 
             JSONObject res = (JSONObject) parser.parse(in.nextLine());
-            if("404".equals(res.get("status")))
+            Object status = res.get("status");
+            if("404".equals(String.valueOf(status)))
                 return;
 
             List<Email>responseList = extractEmails(res);
-            dataModel.updateMails(responseList);
+            if(responseList != null && !responseList.isEmpty()) {
+                List<Email> newOrUpdatedMails = new ArrayList<>();
+                List<String> deletedIds = new ArrayList<>();
+
+                for(Email mail : responseList) {
+                    if(mail == null)
+                        continue;
+                    if(mail.getSender() == null)
+                        deletedIds.add(mail.getId());
+                    else
+                        newOrUpdatedMails.add(mail);
+                }
+
+                dataModel.updateMails(newOrUpdatedMails, deletedIds);
+            }
         }
         catch(Exception e) {
             dataModel.setServerStatus("SERVER DISCONNECTED");
         }
     }
+
 
     private List<Email>extractEmails(JSONObject res) {
         List<Email>result = new ArrayList<>();

@@ -145,8 +145,6 @@ public class InboxController implements DataModelAwareController {
             return;
         }
         socket.deleteRequest(selected.getId());
-        if(actionStatusLabel != null)
-            actionStatusLabel.setText("Cancellazione mail...");
     }
 
     @FXML

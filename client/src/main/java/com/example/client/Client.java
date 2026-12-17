@@ -20,6 +20,7 @@ public class Client {
             DataModel dataModel = new DataModel();
             SocketClient socketClient = new SocketClient(dataModel, findPort());
             ViewChanger viewChanger = new ViewChanger(stage, dataModel, socketClient);
+            stage.setResizable(false);
             stage.setOnCloseRequest(event -> {socketClient.shutdown();});
             viewChanger.setView("login.fxml", "Client - Login", 600, 500);
         }

@@ -4,20 +4,24 @@ import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class DataModel {
     private final ObservableList<Email>emailList;
     private final SimpleStringProperty currentMailProperty;
     private final SimpleStringProperty serverStatusProperty;
     private String currentUser;
-    private String lastIdReceived;
+    private List<String>mailBoxIdList;
 
     public DataModel() {
         this.emailList = FXCollections.observableArrayList();
         this.currentMailProperty = new SimpleStringProperty();
         this.serverStatusProperty = new SimpleStringProperty();
-        this.lastIdReceived = "0";
+        this.mailBoxIdList = new ArrayList<>();
         this.currentUser = null;
     }
 
@@ -33,12 +37,25 @@ public class DataModel {
         return serverStatusProperty;
     }
 
-    public void updateMails(List<Email>newMails) {
-        if(!newMails.isEmpty()) {
-            Platform.runLater(() -> emailList.addAll(newMails));
-            lastIdReceived = newMails.getLast().getId();
-        }
+    public void updateMails(List<Email> newMails, List<String> deleteIds) {
+        boolean hasNew = newMails != null && !newMails.isEmpty();
+        boolean hasDeleted = deleteIds != null && !deleteIds.isEmpty();
+
+        if(!hasNew && !hasDeleted)
+            return;
+
+        Platform.runLater(() -> {
+            Set<String>idsToRemove = new HashSet<>(deleteIds);
+            mailBoxIdList.removeIf(idsToRemove::contains);
+            emailList.removeIf(mail -> mail != null && idsToRemove.contains(mail.getId()));
+
+            for(Email mail : newMails) {
+                mailBoxIdList.add(mail.getId());
+                emailList.add(mail);
+            }
+        });
     }
+
 
     public void deleteMailById(String id) {
         for(Email mail : emailList) {
@@ -65,17 +82,14 @@ public class DataModel {
         return currentUser;
     }
 
-    public String getLastIdReceived() {
-        return lastIdReceived;
-    }
-
-    public void setLastIdReceived(String lastIdReceived) {
-        this.lastIdReceived = lastIdReceived;
+    public List<String>getIdList() {
+        return mailBoxIdList;
     }
 
     public void resetUserInterface() {
         this.currentUser = null;
         this.emailList.clear();
+        this.mailBoxIdList.clear();
     }
 
     public void setServerStatus(String newStatus) {

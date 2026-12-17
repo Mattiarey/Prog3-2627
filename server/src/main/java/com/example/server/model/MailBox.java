@@ -26,13 +26,20 @@ public class MailBox {
         return mailBoxEmail;
     }
 
-    public List<Email>getMailsNotDownloaded(String id) {
-        ArrayList<Email>mailsCopy = new ArrayList<>();
-        for(Email email : emails) {
-            if(email.getId().compareTo(id) > 0)
-                mailsCopy.add(email);
+    public List<Email>mailPolling(ArrayList<String>listId) {
+        List<Email>mailsData = new ArrayList<>();
+        List<String>remainingIds = new ArrayList<>(listId);
+
+        for(Email mail : emails) {
+            if(!remainingIds.remove(mail.getId()))
+                mailsData.add(mail);
         }
-        return mailsCopy;
+
+        for(String deletedId : remainingIds) {
+            mailsData.add(new Email(deletedId, null, null, null, null, null, null, false));
+        }
+
+        return mailsData;
     }
 
     public List<Email>getMails() {

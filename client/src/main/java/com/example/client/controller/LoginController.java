@@ -28,8 +28,6 @@ public class LoginController implements DataModelAwareController {
     @FXML
     private TextField emailField;
     @FXML
-    private Button loginButton;
-    @FXML
     private Label feedbackLabel;
 
     @FXML
@@ -68,5 +66,10 @@ public class LoginController implements DataModelAwareController {
         dataModel.setCurrentUser(email);
         feedbackLabel.setText("");
         viewChanger.setView("inbox.fxml", "Client - Posta in arrivo", 600, 500);
+    }
+
+    @FXML
+    private void onRegisterButtonClick() {
+
     }
 }

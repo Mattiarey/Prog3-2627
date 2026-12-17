@@ -46,6 +46,5 @@ public class SocketClient {
     public void shutdown() {
         if(pollingExecutor != null && !pollingExecutor.isShutdown())
             pollingExecutor.shutdown();
-        dataModel.setLastIdReceived("0");
     }
 }

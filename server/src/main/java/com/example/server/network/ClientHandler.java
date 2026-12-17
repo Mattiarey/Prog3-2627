@@ -63,8 +63,8 @@ public class ClientHandler implements Runnable {
 
                 case "200": {
                     String user = ((String) req.get("user")).trim();
-                    String id = ((String) req.get("id")).trim();
-                    List<Email>mails = dataModel.getUserMails(user, id);
+                    ArrayList<String>listId = ((ArrayList) req.get("id"));
+                    List<Email>mails = dataModel.getUserMails(user, listId);
                     if(mails == null)
                         return statusResponse("404");
                     dataModel.addLog(DataModel.ServerOperation.POLLING, "Richiesta di polling ricevuta da: " + user);

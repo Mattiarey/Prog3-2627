@@ -33,6 +33,10 @@ public class Email {
         return cc;
     }
 
+    public String getCCN() {
+        return ccn;
+    }
+
     public String getSubject() {
         return subject;
     }

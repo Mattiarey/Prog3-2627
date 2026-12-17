@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.VBox?>
 
 <StackPane
-        prefHeight="420.0"
+        prefHeight="460.0"
         prefWidth="520.0"
         styleClass="login-root"
         stylesheets="@../../../css/login.css"
@@ -21,43 +21,52 @@
         <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
     </padding>
 
-    <VBox maxWidth="370.0" spacing="16.0" styleClass="login-card">
+    <VBox maxWidth="370.0" spacing="18.0" styleClass="login-card">
         <padding>
-            <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+            <Insets bottom="28.0" left="28.0" right="28.0" top="28.0" />
         </padding>
 
-        <StackPane alignment="CENTER" maxHeight="44.0" maxWidth="44.0" prefHeight="44.0" prefWidth="44.0" styleClass="badge-icon">
+        <StackPane maxHeight="44.0" maxWidth="44.0" prefHeight="44.0" prefWidth="44.0" styleClass="badge-icon">
             <Label styleClass="badge-text" text="\@" />
         </StackPane>
 
         <VBox spacing="4.0">
-            <Label styleClass="login-title" text="Bentornato" />
-            <Label styleClass="login-subtitle" text="Inserisci la tua email per accedere alla casella." />
+            <Label styleClass="login-title" text="Welcome back" />
+            <Label styleClass="login-subtitle" text="Insert your email to log in your mailbox" />
         </VBox>
 
-        <VBox spacing="6.0">
-            <Label styleClass="field-label" text="Indirizzo email" />
-            <TextField
-                    fx:id="emailField"
-                    promptText="nome.cognome@dominio.it"
-                    styleClass="email-field"
-            />
-            <Label
-                    fx:id="feedbackLabel"
-                    styleClass="feedback-label"
-                    text=""
-                    wrapText="true"
+        <VBox spacing="8.0">
+            <VBox spacing="4.0">
+                <Label styleClass="field-label" text="Email address" />
+                <TextField
+                        fx:id="emailField"
+                        promptText="nome.cognome@dominio.it"
+                        styleClass="email-field"
+                />
+                <Label
+                        fx:id="feedbackLabel"
+                        styleClass="feedback-label"
+                        wrapText="true"
+                />
+            </VBox>
+
+            <Button
+                    defaultButton="true"
+                    maxWidth="Infinity"
+                    mnemonicParsing="false"
+                    onAction="#onLoginButtonClick"
+                    styleClass="login-button"
+                    text="Accedi"
             />
         </VBox>
 
         <Button
-                fx:id="loginButton"
-                defaultButton="true"
                 maxWidth="Infinity"
                 mnemonicParsing="false"
-                onAction="#onLoginButtonClick"
-                styleClass="login-button"
-                text="Accedi"
+                onAction="#onRegisterButtonClick"
+                styleClass="register-button"
+                text="Registrati"
         />
+
     </VBox>
 </StackPane>
