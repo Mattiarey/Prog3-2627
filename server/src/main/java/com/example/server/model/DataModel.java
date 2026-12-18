@@ -62,7 +62,7 @@ public class DataModel {
         boxLock.writeLock().lock();
         try {
             for (Email mail : mb.getMails()) {
-                if (mail.getId().equals(mailId)) {
+                if (mail != null && mailId.equals(mail.getId())) {
                     boolean previousState = mail.getIsRead();
                     if (previousState == isRead)
                         return;
@@ -181,7 +181,7 @@ public class DataModel {
             List<Email> mails = lookingBox.getMails();
             for (int i = 0; i < mails.size(); i++) {
                 Email mail = mails.get(i);
-                if (mail.getId().equals(messageId)) {
+                if (mail != null && messageId.equals(mail.getId())) {
                     mails.remove(i);
                     try {
                         persistency.saveMailbox(lookingBox);
