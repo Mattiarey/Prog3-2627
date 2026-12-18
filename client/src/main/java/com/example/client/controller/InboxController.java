@@ -6,10 +6,7 @@ import com.example.client.network.SocketClient;
 import com.example.client.view.ViewChanger;
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListCell;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextArea;
+import javafx.scene.control.*;
 
 public class InboxController implements DataModelAwareController {
     private SocketClient socket;
@@ -24,6 +21,8 @@ public class InboxController implements DataModelAwareController {
     private Label actionStatusLabel;
     @FXML
     private Label serverStatusLabel;
+    @FXML
+    private Label userLabel;
 
     @Override
     public void setup(DataModel dataModel, SocketClient socket, ViewChanger viewChanger) {
@@ -52,7 +51,7 @@ public class InboxController implements DataModelAwareController {
             @Override
             protected void updateItem(Email item, boolean empty) {
                 super.updateItem(item, empty);
-                getStyleClass().removeAll("mail-letta", "mail-non-letta");
+                getStyleClass().removeAll("mail-read", "mail-non-read");
 
                 if(empty || item == null) {
                     setText(null);
@@ -63,12 +62,13 @@ public class InboxController implements DataModelAwareController {
                 setText(item.getSubject());
 
                 if(item.getIsRead())
-                    getStyleClass().add("mail-letta");
+                    getStyleClass().add("mail-read");
                 else
-                    getStyleClass().add("mail-non-letta");
+                    getStyleClass().add("mail-non-read");
             }
         });
 
+        userLabel.setText(dataModel.getCurrentUser());
         socket.pollingRequest();
         dataModel.setServerStatusProperty("SERVER CONNECTED");
     }
@@ -82,7 +82,7 @@ public class InboxController implements DataModelAwareController {
 
     @FXML
     private void onNewMessageButtonClick() {
-        viewChanger.openModalView("newMessage.fxml", "Nuovo messaggio", 520, 420);
+        viewChanger.openModalView("newMessage.fxml", "New Mail", 520, 420);
     }
 
     @FXML
@@ -90,7 +90,7 @@ public class InboxController implements DataModelAwareController {
         Email selected = mailListView.getSelectionModel().getSelectedItem();
         if(selected == null) {
             if(actionStatusLabel != null)
-                actionStatusLabel.setText("Seleziona una mail da inoltrare");
+                actionStatusLabel.setText("First select a Mail to forward!");
             return;
         }
         viewChanger.openComposeView(
@@ -107,7 +107,7 @@ public class InboxController implements DataModelAwareController {
         Email selected = mailListView.getSelectionModel().getSelectedItem();
         if(selected == null) {
             if(actionStatusLabel != null)
-                actionStatusLabel.setText("Seleziona una mail a cui rispondere");
+                actionStatusLabel.setText("First select a Mail to reply to!");
             return;
         }
 
@@ -125,7 +125,7 @@ public class InboxController implements DataModelAwareController {
         Email selected = mailListView.getSelectionModel().getSelectedItem();
         if(selected == null) {
             if(actionStatusLabel != null)
-                actionStatusLabel.setText("Seleziona una mail a cui rispondere");
+                actionStatusLabel.setText("First select a Mail to reply to!");
             return;
         }
         viewChanger.openComposeView(
@@ -141,7 +141,7 @@ public class InboxController implements DataModelAwareController {
         Email selected = mailListView.getSelectionModel().getSelectedItem();
         if(selected == null) {
             if(actionStatusLabel != null)
-                actionStatusLabel.setText("Seleziona una mail da cancellare");
+                actionStatusLabel.setText("First select a Mail to delete!");
             return;
         }
         socket.deleteRequest(selected.getId());

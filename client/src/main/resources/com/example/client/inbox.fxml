@@ -13,74 +13,71 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="660.0" prefWidth="1060.0"
-            stylesheets="@../../../css/inbox.css"
-            xmlns:fx="http://javafx.com/fxml/1"
-            xmlns="http://javafx.com/javafx/17.0.12"
-            fx:controller="com.example.client.controller.InboxController">
+<BorderPane
+        prefHeight="660.0" prefWidth="1060.0"
+        stylesheets="@../../../css/inbox.css"
+        xmlns:fx="http://javafx.com/fxml/1"
+        xmlns="http://javafx.com/javafx/17.0.12"
+        fx:controller="com.example.client.controller.InboxController"
+>
 
-    <!-- Barra globale superiore: contesto app e uscita -->
     <top>
         <ToolBar prefHeight="42.0" styleClass="mail-toolbar">
-            <items>
-                <Label text="Posta elettronica" styleClass="app-title" />
-                <Region HBox.hgrow="ALWAYS" />
-                <Button onAction="#onExitButtonClick" text="Esci"
-                        styleClass="action-btn, quiet-btn" />
-            </items>
+            <Label text="Email" styleClass="main-bar"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label
+                    fx:id="userLabel"
+                    styleClass="main-bar"
+            />
+            <Button onAction="#onExitButtonClick" text="Logout" styleClass="action-btn, quiet-btn"/>
         </ToolBar>
     </top>
 
-    <!-- Corpo principale: Operazioni a sinistra, Lista + Lettura a destra -->
     <center>
         <SplitPane dividerPositions="0.22" styleClass="main-split-pane">
 
-            <!-- Pannello sinistro: Nuovo messaggio + OPERAZIONI -->
             <VBox spacing="8.0" styleClass="folder-pane" minWidth="190.0" maxWidth="280.0">
                 <padding>
                     <Insets top="10.0" right="10.0" bottom="10.0" left="10.0" />
                 </padding>
 
-                <Button onAction="#onNewMessageButtonClick" text="+ Nuovo messaggio"
+                <Button onAction="#onNewMessageButtonClick" text="+ New Mail"
                         maxWidth="Infinity" styleClass="action-btn, new-msg-btn" />
 
-                <Label text="OPERAZIONI" styleClass="section-title" />
+                <Label text="OPERATIONS" styleClass="section-title" />
 
-                <VBox spacing="6.0" styleClass="operations-box">
-                    <Button onAction="#onReplyButtonClick" text="Rispondi"
+                <VBox spacing="6.0">
+                    <Button onAction="#onReplyButtonClick" text="Answer"
                             maxWidth="Infinity" styleClass="action-btn, primary-btn, side-btn" />
-                    <Button onAction="#onReplyAllButtonClick" text="Rispondi a tutti"
+                    <Button onAction="#onReplyAllButtonClick" text="Answer to all"
                             maxWidth="Infinity" styleClass="action-btn, side-btn" />
-                    <Button onAction="#onForwardButtonClick" text="Inoltra"
+                    <Button onAction="#onForwardButtonClick" text="Forward"
                             maxWidth="Infinity" styleClass="action-btn, side-btn" />
                     <Separator />
-                    <Button onAction="#onDeleteButtonClick" text="Cancella"
+                    <Button onAction="#onDeleteButtonClick" text="Delete"
                             maxWidth="Infinity" styleClass="action-btn, danger-btn, side-btn" />
                 </VBox>
 
                 <Region VBox.vgrow="ALWAYS" />
             </VBox>
 
-            <!-- Area messaggi: Elenco in alto, Anteprima in basso -->
             <SplitPane dividerPositions="0.44" orientation="VERTICAL" styleClass="message-split-pane">
 
-                <!-- Elenco messaggi -->
                 <VBox spacing="6.0" styleClass="pane-box">
                     <padding>
                         <Insets top="8.0" right="10.0" bottom="6.0" left="10.0" />
                     </padding>
                     <HBox alignment="CENTER_LEFT">
-                        <Label text="Posta in arrivo" styleClass="section-title" />
+                        <Label text="Inbox" styleClass="section-title" />
                     </HBox>
                     <ListView fx:id="mailListView" styleClass="mail-list" VBox.vgrow="ALWAYS" />
                 </VBox>
 
-                <!-- Area di lettura -->
                 <VBox spacing="6.0" styleClass="pane-box">
                     <padding>
                         <Insets top="6.0" right="10.0" bottom="10.0" left="10.0" />
                     </padding>
-                    <Label text="Messaggio" styleClass="section-title" />
+                    <Label text="Body" styleClass="section-title" />
                     <TextArea fx:id="mailView" editable="false" wrapText="true"
                               styleClass="mail-preview" VBox.vgrow="ALWAYS" />
                 </VBox>
@@ -90,13 +87,12 @@
         </SplitPane>
     </center>
 
-    <!-- Status bar in basso -->
     <bottom>
         <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="status-bar">
             <padding>
                 <Insets top="5.0" right="12.0" bottom="5.0" left="12.0" />
             </padding>
-            <Label fx:id="actionStatusLabel" text="Posta in arrivo" styleClass="status-label" />
+            <Label fx:id="actionStatusLabel" text="Inbox" styleClass="status-label" />
             <Region HBox.hgrow="ALWAYS" />
             <Label fx:id="serverStatusLabel" styleClass="status-label" />
         </HBox>

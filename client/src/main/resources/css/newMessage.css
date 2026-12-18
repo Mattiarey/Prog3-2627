@@ -1,0 +1,162 @@
+.new-message-root {
+    -fx-background-color: #f4f5f7;
+    -fx-font-family: "Segoe UI", "Inter", "Liberation Sans", sans-serif;
+    -fx-font-size: 13px;
+}
+
+.new-message-header-stack {
+    -fx-background-color: #f8f9fb;
+}
+
+.new-message-toolbar {
+    -fx-background-color: #eef0f4;
+    -fx-padding: 8 12 8 12;
+    -fx-border-color: transparent transparent #d8dce3 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.new-message-root .section-title {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #57606a;
+    -fx-letter-spacing: 0.4px;
+    -fx-padding: 2 0 4 0;
+}
+
+.new-message-grid {
+    -fx-background-color: #f8f9fb;
+    -fx-padding: 10 12 12 12;
+    -fx-border-color: transparent transparent #e0e2e6 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.new-message-grid > .label {
+    -fx-text-fill: #57606a;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER_RIGHT;
+}
+
+.new-message-root .text-field {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-color: #d0d4dc;
+    -fx-border-radius: 4;
+    -fx-padding: 6 9 6 9;
+    -fx-text-fill: #1f2328;
+    -fx-prompt-text-fill: #8c959f;
+}
+
+.new-message-root .text-field:focused {
+    -fx-border-color: #0a84ff;
+    -fx-effect: dropshadow(gaussian, rgba(10, 132, 255, 0.18), 6, 0, 0, 0);
+}
+
+.new-message-grid > .text-field:last-child {
+    -fx-font-weight: bold;
+}
+
+.new-message-attachments {
+    -fx-background-color: #f4f5f7;
+    -fx-padding: 6 14 8 14;
+    -fx-border-color: #e0e2e6 transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.new-message-body-wrap {
+    -fx-background-color: #f4f5f7;
+    -fx-padding: 10 14 10 14;
+}
+
+.new-message-root .text-area {
+    -fx-background-color: #ffffff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-color: #d8dce3;
+    -fx-border-radius: 6;
+    -fx-control-inner-background: #ffffff;
+    -fx-text-fill: #1f2328;
+    -fx-prompt-text-fill: #8c959f;
+    -fx-font-size: 13.5px;
+    -fx-padding: 12 14 12 14;
+    -fx-effect: dropshadow(gaussian, rgba(31, 35, 40, 0.04), 8, 0, 0, 2);
+}
+
+.new-message-root .text-area:focused {
+    -fx-border-color: #0a84ff;
+    -fx-effect: dropshadow(gaussian, rgba(10, 132, 255, 0.14), 10, 0, 0, 2);
+}
+
+.new-message-root .text-area .content {
+    -fx-background-color: #ffffff;
+    -fx-padding: 0;
+}
+
+.new-message-status-bar {
+    -fx-background-color: #f0f1f4;
+    -fx-padding: 8 14 8 14;
+    -fx-border-color: #d8dce3 transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.new-message-root .action-btn {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #1f2328;
+    -fx-border-color: #d0d4dc;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 6 14 6 14;
+    -fx-cursor: hand;
+}
+
+.new-message-root .action-btn:hover {
+    -fx-background-color: #f0f2f5;
+    -fx-border-color: #b8bec9;
+}
+
+.new-message-root .action-btn:pressed {
+    -fx-background-color: #e4e7ec;
+}
+
+.new-message-root .quiet-btn {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: #4b525c;
+}
+
+.new-message-root .quiet-btn:hover {
+    -fx-background-color: #e4e7ec;
+    -fx-border-color: #c8cdd6;
+    -fx-text-fill: #1f2328;
+}
+
+.new-message-root .header-toggle {
+    -fx-padding: 3 8 3 8;
+    -fx-font-size: 12px;
+    -fx-text-fill: #0060df;
+    -fx-border-color: #d0d4dc;
+}
+
+.new-message-root .header-toggle:selected {
+    -fx-background-color: #dcebff;
+    -fx-border-color: #96beff;
+    -fx-font-weight: bold;
+}
+
+.new-message-root .primary-btn {
+    -fx-background-color: #0a84ff;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-border-color: #0a84ff;
+}
+
+.new-message-root .primary-btn:hover {
+    -fx-background-color: #0060df;
+    -fx-border-color: #0060df;
+}
+
+.new-message-root .primary-btn:pressed {
+    -fx-background-color: #0047a8;
+    -fx-border-color: #0047a8;
+}

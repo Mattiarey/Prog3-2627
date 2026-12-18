@@ -4,46 +4,124 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox prefHeight="500.0" prefWidth="714.0" spacing="10.0" stylesheets="@../../../css/inbox.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.client.controller.NewMessageController">
+<BorderPane
+        prefHeight="560.0" prefWidth="760.0"
+        styleClass="new-message-root"
+        stylesheets="@../../../css/newMessage.css"
+        xmlns="http://javafx.com/javafx/17.0.12"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="com.example.client.controller.NewMessageController"
+>
 
-    <padding>
-        <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
-    </padding>
+    <top>
+        <VBox styleClass="new-message-header-stack">
+            <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="new-message-toolbar">
+                <Button
+                        onAction="#onSendClick"
+                        styleClass="action-btn, primary-btn"
+                        text="Invia"
+                />
 
-    <Label styleClass="section-title" text="Nuovo messaggio" />
+                <Separator orientation="VERTICAL" prefHeight="24.0" />
 
-    <GridPane hgap="8.0" vgap="8.0">
-        <columnConstraints>
-            <ColumnConstraints minWidth="95.0" prefWidth="95.0" />
-            <ColumnConstraints hgrow="ALWAYS" />
-        </columnConstraints>
+                <Region HBox.hgrow="ALWAYS" />
 
-        <Label text="Destinatario:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-        <TextField fx:id="toField" promptText="es. mario@esempio.it" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <Button
+                        onAction="#onCancelClick"
+                        styleClass="action-btn, quiet-btn"
+                        text="Annulla"
+                />
+            </HBox>
 
-        <Label text="CC:" GridPane.rowIndex="1" />
-        <TextField fx:id="ccField" promptText="es. piero@esempio.it" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <GridPane hgap="10.0" vgap="7.0" styleClass="new-message-grid">
+                <padding>
+                    <Insets top="10.0" right="14.0" bottom="10.0" left="14.0" />
+                </padding>
+                <columnConstraints>
+                    <ColumnConstraints minWidth="88.0" prefWidth="88.0" halignment="RIGHT" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                    <ColumnConstraints minWidth="92.0" halignment="RIGHT" />
+                </columnConstraints>
 
-        <Label layoutX="10.0" layoutY="48.0" text="CCn:" GridPane.rowIndex="2" />
-        <TextField fx:id="ccnField" layoutX="113.0" layoutY="44.0" promptText="es. giacomo@esempio.it" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <Label text="A:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField
+                        fx:id="toField"
+                        promptText="es. mario@esempio.it (separated by a comma)"
+                        GridPane.columnIndex="1" GridPane.rowIndex="0"
+                />
+                <HBox alignment="CENTER_RIGHT" spacing="6.0" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                    <ToggleButton
+                            fx:id="ccToggle"
+                            onAction="#onToggleCc"
+                            styleClass="action-btn, quiet-btn, header-toggle"
+                            text="Cc"
+                    />
+                    <ToggleButton
+                            fx:id="bccToggle"
+                            onAction="#onToggleBcc"
+                            styleClass="action-btn, quiet-btn, header-toggle"
+                            text="Ccn"
+                    />
+                </HBox>
 
-        <Label text="Soggetto:" GridPane.rowIndex="3" />
-        <TextField fx:id="subjectField" promptText="Oggetto del messaggio" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                <Label
+                        fx:id="ccLabel"
+                        managed="false"
+                        visible="false"
+                        text="Cc:"
+                        GridPane.columnIndex="0" GridPane.rowIndex="1"
+                />
 
-      <rowConstraints>
-         <RowConstraints />
-         <RowConstraints />
-         <RowConstraints />
-         <RowConstraints />
-      </rowConstraints>
-    </GridPane>
+                <TextField
+                        fx:id="ccField"
+                        managed="false"
+                        visible="false"
+                        promptText="es. piero@esempio.it"
+                        GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="1"
+                />
 
-    <Label text="Messaggio:" />
-    <TextArea fx:id="bodyArea" prefHeight="191.0" prefWidth="602.0" promptText="Scrivi qui il testo..." wrapText="true" VBox.vgrow="ALWAYS" />
+                <Label
+                        fx:id="bccLabel"
+                        managed="false"
+                        visible="false"
+                        text="Ccn:"
+                        GridPane.columnIndex="0" GridPane.rowIndex="2"
+                />
 
-    <HBox alignment="CENTER_RIGHT" spacing="8.0">
-        <Button onAction="#onCancelClick" styleClass="action-btn, quiet-btn" text="Annulla" />
-        <Button onAction="#onSendClick" styleClass="action-btn, primary-btn" text="Invia" />
-    </HBox>
+                <TextField
+                        fx:id="ccnField"
+                        managed="false"
+                        visible="false"
+                        promptText="es. giacomo@esempio.it"
+                        GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="2"
+                />
 
-</VBox>
+                <Label text="Subject:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <TextField fx:id="subjectField"
+                           promptText="Email's subject"
+                           GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="3" />
+            </GridPane>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox styleClass="new-message-body-wrap">
+            <TextArea
+                    fx:id="bodyArea"
+                    promptText="Write here the Email's body..."
+                    wrapText="true"
+                    VBox.vgrow="ALWAYS"
+            />
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="new-message-status-bar">
+            <padding>
+                <Insets top="6.0" right="12.0" bottom="6.0" left="12.0" />
+            </padding>
+            <Label text="Ready" HBox.hgrow="ALWAYS"/>
+            <Label text="0 characters"/>
+        </HBox>
+    </bottom>
+</BorderPane>

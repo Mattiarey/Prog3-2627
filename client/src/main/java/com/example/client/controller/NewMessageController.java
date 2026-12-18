@@ -6,8 +6,10 @@ import com.example.client.network.SocketClient;
 import com.example.client.view.ViewChanger;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleButton;
 import javafx.stage.Stage;
 
 public class NewMessageController implements DataModelAwareController {
@@ -18,9 +20,17 @@ public class NewMessageController implements DataModelAwareController {
     @FXML
     private TextField toField;
     @FXML
+    private Label ccLabel;
+    @FXML
     private TextField ccField;
     @FXML
+    private Label bccLabel;
+    @FXML
     private TextField ccnField;
+    @FXML
+    private ToggleButton ccToggle;
+    @FXML
+    private ToggleButton bccToggle;
     @FXML
     private TextField subjectField;
     @FXML
@@ -42,25 +52,26 @@ public class NewMessageController implements DataModelAwareController {
         String body = bodyArea.getText() == null ? "" : bodyArea.getText().trim();
 
         if(to.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.WARNING, "Inserisci un destinatario.");
+            Alert alert = new Alert(Alert.AlertType.WARNING, "First put che Email's addressee");
             alert.initOwner(getCurrentStage());
             alert.showAndWait();
             return;
         }
 
         if(subject.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.WARNING, "Inserisci un Oggetto della Email.");
+            Alert alert = new Alert(Alert.AlertType.WARNING, "First put the Email's subject!");
             alert.initOwner(getCurrentStage());
             alert.showAndWait();
             return;
         }
 
         if(body.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.WARNING, "Inserisci del testo nella Email.");
+            Alert alert = new Alert(Alert.AlertType.WARNING, "First put the Email's body!");
             alert.initOwner(getCurrentStage());
             alert.showAndWait();
             return;
         }
+
         clientSocket.sendRequest(new Email(null, dataModel.getCurrentUser(), to, cc, ccn, subject, body, false));
         closeModal();
     }
@@ -68,6 +79,52 @@ public class NewMessageController implements DataModelAwareController {
     @FXML
     private void onCancelClick() {
         closeModal();
+    }
+
+    @FXML
+    private void onToggleCc() {
+        boolean show = ccToggle.isSelected();
+        setCcExpanded(show, ccField.getText(), show);
+    }
+
+    @FXML
+    private void onToggleBcc() {
+        boolean show = bccToggle.isSelected();
+        setBccExpanded(show, ccnField.getText(), show);
+    }
+
+    private void setCcExpanded(boolean show, String value, boolean focusField) {
+        ccToggle.setSelected(show);
+        ccLabel.setVisible(show);
+        ccLabel.setManaged(show);
+        ccField.setVisible(show);
+        ccField.setManaged(show);
+
+        if(show) {
+            if(value != null)
+                ccField.setText(value);
+            if(focusField)
+                ccField.requestFocus();
+        }
+        else
+            ccField.clear();
+    }
+
+    private void setBccExpanded(boolean show, String value, boolean focusField) {
+        bccToggle.setSelected(show);
+        bccLabel.setVisible(show);
+        bccLabel.setManaged(show);
+        ccnField.setVisible(show);
+        ccnField.setManaged(show);
+
+        if(show) {
+            if(value != null)
+                ccnField.setText(value);
+            if(focusField)
+                ccnField.requestFocus();
+        }
+        else
+            ccnField.clear();
     }
 
     private Stage getCurrentStage() {
@@ -82,11 +139,13 @@ public class NewMessageController implements DataModelAwareController {
             currentStage.close();
     }
 
-    public void prefill(String to, String cc, String subject, String body){
-        toField.setText(to);
-        ccField.setText(cc == null ? "" : cc);
-        ccnField.setText("");
-        subjectField.setText(subject);
-        bodyArea.setText(body);
+    public void prefill(String to, String cc, String subject, String body) {
+        toField.setText(to == null ? "" : to);
+        subjectField.setText(subject == null ? "" : subject);
+        bodyArea.setText(body == null ? "" : body);
+
+        boolean hasCc = cc != null && !cc.isBlank();
+        setCcExpanded(hasCc, hasCc ? cc : "", false);
+        setBccExpanded(false, "", false);
     }
 }

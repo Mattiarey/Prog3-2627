@@ -4,7 +4,7 @@
     -fx-background-color: #f4f5f7;
 }
 
-.app-title {
+.main-bar {
     -fx-font-size: 13px;
     -fx-font-weight: bold;
     -fx-text-fill: #1f2328;
@@ -20,44 +20,6 @@
 
 .folder-pane {
     -fx-background-color: #eef0f4;
-}
-
-.folder-list {
-    -fx-background-color: transparent;
-    -fx-background-insets: 0;
-    -fx-padding: 0;
-}
-
-.folder-list .list-cell {
-    -fx-background-color: transparent;
-    -fx-padding: 7 10 7 10;
-    -fx-background-radius: 6;
-    -fx-text-fill: #24292f;
-}
-
-.folder-list .list-cell:filled:hover {
-    -fx-background-color: #e2e6ed;
-}
-
-.folder-list .list-cell:filled:selected,
-.folder-list .list-cell:filled:selected:hover {
-    -fx-background-color: #0a84ff;
-    -fx-text-fill: #ffffff;
-    -fx-font-weight: bold;
-}
-
-.message-action-bar {
-    -fx-background-color: #f8f9fb;
-    -fx-border-color: #e0e2e6;
-    -fx-border-width: 1;
-    -fx-border-radius: 6;
-    -fx-background-radius: 6;
-    -fx-padding: 5 8 5 8;
-}
-
-.message-action-bar .separator:vertical .line {
-    -fx-border-color: #e0e2e6;
-    -fx-border-width: 0 1 0 0;
 }
 
 .action-btn {
@@ -201,12 +163,12 @@
     -fx-line-spacing: 4;
 }
 
-.list-cell.mail-non-letta {
+.list-cell.mail-non-read {
     -fx-font-weight: bold;
     -fx-text-fill: #111111;
 }
 
-.list-cell.mail-letta {
+.list-cell.mail-read {
     -fx-font-weight: normal;
     -fx-text-fill: #666666;
 }
