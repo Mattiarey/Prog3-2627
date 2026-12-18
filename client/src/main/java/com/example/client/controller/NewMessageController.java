@@ -4,6 +4,7 @@ import com.example.client.model.DataModel;
 import com.example.client.model.Email;
 import com.example.client.network.SocketClient;
 import com.example.client.view.ViewChanger;
+import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
@@ -35,12 +36,22 @@ public class NewMessageController implements DataModelAwareController {
     private TextField subjectField;
     @FXML
     private TextArea bodyArea;
+    @FXML
+    private Label charCountLabel;
 
     @Override
     public void setup(DataModel dataModel, SocketClient clientSocket, ViewChanger viewChanger) {
         this.dataModel = dataModel;
         this.clientSocket = clientSocket;
         this.viewChanger = viewChanger;
+
+        charCountLabel.textProperty().bind(
+                Bindings.createStringBinding(() -> {
+                    String text = bodyArea.getText();
+                    int count = (text == null) ? 0 : text.length();
+                    return count + (count == 1 ? " character" : " characters");
+                }, bodyArea.textProperty())
+        );
     }
 
     @FXML
@@ -131,6 +142,11 @@ public class NewMessageController implements DataModelAwareController {
         if(toField != null && toField.getScene() != null && toField.getScene().getWindow() instanceof Stage s)
             return s;
         return viewChanger != null ? viewChanger.getStage() : null;
+    }
+
+    private void updateCharCount(String text) {
+        int count = (text == null) ? 0 : text.length();
+        charCountLabel.setText(count + (count == 1 ? " character" : " characters"));
     }
 
     private void closeModal() {

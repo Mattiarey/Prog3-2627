@@ -40,6 +40,7 @@ public class ViewChanger {
             Scene scene = new Scene(root, width, height);
             stage.setTitle(title);
             stage.setScene(scene);
+            stage.setResizable(false);
             stage.show();
         }
         catch(IOException e) {
@@ -67,8 +68,8 @@ public class ViewChanger {
 
             Scene scene = new Scene(root, width, height);
             modalStage.setScene(scene);
-            modalStage.showAndWait();
             modalStage.setResizable(false);
+            modalStage.showAndWait();
         }
         catch(IOException e) {
             System.out.println("Error while opening the Modal view");
@@ -79,7 +80,7 @@ public class ViewChanger {
         try {
             URL fxmlUrl = ViewChanger.class.getResource("/com/example/client/newMessage.fxml");
             if(fxmlUrl == null)
-                throw new IOException("File FXML non trovato: newMessage.fxml");
+                throw new IOException("FXML File not found: newMessage.fxml");
 
             FXMLLoader loader = new FXMLLoader(fxmlUrl);
             Parent root = loader.load();
@@ -89,10 +90,11 @@ public class ViewChanger {
             controller.prefill(to, cc, subject, body);
 
             Stage modalStage = new Stage();
-            modalStage.setTitle("Nuovo messaggio");
+            modalStage.setTitle("New Message");
             modalStage.initModality(Modality.APPLICATION_MODAL);
             modalStage.initOwner(stage);
             modalStage.setScene(new Scene(root, 714, 500));
+            modalStage.setResizable(false);
             modalStage.showAndWait();
         }
         catch(IOException e) {

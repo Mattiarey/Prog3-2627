@@ -121,7 +121,7 @@
                 <Insets top="6.0" right="12.0" bottom="6.0" left="12.0" />
             </padding>
             <Label text="Ready" HBox.hgrow="ALWAYS"/>
-            <Label text="0 characters"/>
+            <Label fx:id="charCountLabel" text="0 characters" />
         </HBox>
     </bottom>
 </BorderPane>
