@@ -204,6 +204,10 @@ public class DataModel {
     }
 
     public void initializeData(Persistency persistency) {
+        if (persistency == null) {
+            addLog(ServerOperation.ERROR, "Errore critico: istanza di persistenza nulla");
+            return;
+        }
         addLog(ServerOperation.INITIALIZATION, "Inizializzazione server - Carico le inbox degli account");
         try {
             this.persistency = persistency;
@@ -228,10 +232,16 @@ public class DataModel {
         for (String emailAddr : accountEmails) {
             try {
                 MailBox mailBox = persistency.getMailbox(emailAddr);
+                if (mailBox == null) {
+                    continue;
+                }
                 String normalizedMail = normalizeEmail(mailBox.getMailBoxEmail());
                 if (normalizedMail != null && !normalizedMail.isEmpty()) {
 
-                    storedMailBoxes.put(normalizedMail, mailBox);
+                    MailBox existing = storedMailBoxes.putIfAbsent(normalizedMail, mailBox);
+                    if (existing != null) {
+                        addLog(ServerOperation.ERROR, "Account duplicato rilevato nel file per " + emailAddr + " (indirizzo " + normalizedMail + ") - caricamento ignorato");
+                    }
 
                     //getLockFor(normalizedMail);
                 }
