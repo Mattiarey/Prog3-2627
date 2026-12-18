@@ -60,13 +60,5 @@
             />
         </VBox>
 
-        <Button
-                maxWidth="Infinity"
-                mnemonicParsing="false"
-                onAction="#onRegisterButtonClick"
-                styleClass="register-button"
-                text="Registrati"
-        />
-
     </VBox>
 </StackPane>

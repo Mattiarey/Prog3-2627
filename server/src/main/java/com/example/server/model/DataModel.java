@@ -24,8 +24,7 @@ public class DataModel {
     private final ObservableList<Label> terminalList;
 
     private Persistency persistency;
-    //private final ReadWriteLock listLock;
-    private final Map<String, ReentrantReadWriteLock> mailboxLocks;
+    private final Map<String, ReentrantReadWriteLock>mailboxLocks;
 
     public DataModel() {
         storedMailBoxes = new ConcurrentHashMap<>();
@@ -286,10 +285,6 @@ public class DataModel {
 
         return storedMailBoxes.get(normalized);
     }
-
-    /*
-    public boolean registerMailBox(String name, String userMail) {}
-    */
 
     private String normalizeEmail(String email) {
         if (email == null)
