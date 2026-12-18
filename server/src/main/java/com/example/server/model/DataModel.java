@@ -81,6 +81,28 @@ public class DataModel {
         }
     }
 
+    private int calculateMaxEmailId(MailBox mb) {
+        int maxId = -1;
+        for (Email email : mb.getMails()) {
+            if (email == null || email.getId() == null) {
+                continue;
+            }
+            try {
+                int currentId = Integer.parseInt(email.getId().trim());
+                if (currentId > maxId) {
+                    maxId = currentId;
+                }
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        return maxId;
+    }
+
+    private String calculateNextEmailId(MailBox mb) {
+        int next = calculateMaxEmailId(mb) + 1;
+        return next <= 0 ? "1" : String.valueOf(next);
+    }
+
     public String getLastEmailId(String user) {
         String normalizedUser = normalizeEmail(user);
         MailBox mb = findMailBox(normalizedUser);
@@ -90,13 +112,7 @@ public class DataModel {
         ReentrantReadWriteLock boxLock = getLockFor(normalizedUser);
         boxLock.readLock().lock();
         try {
-            int maxId = -1;
-            for (Email email : mb.getMails()) {
-                int currentId = Integer.parseInt(email.getId().trim());
-                if (currentId > maxId)
-                    maxId = currentId;
-            }
-            return String.valueOf(maxId);
+            return String.valueOf(calculateMaxEmailId(mb));
         } finally {
             boxLock.readLock().unlock();
         }
@@ -127,7 +143,7 @@ public class DataModel {
         }
     }
 
-    public boolean addMailToMailBox(String userMail, String messageId, String from, String to, String cc, String ccn, String subject, String body, boolean isRead) {
+    public boolean addMailToMailBox(String userMail, String from, String to, String cc, String ccn, String subject, String body, boolean isRead) {
         String normalizedUser = normalizeEmail(userMail);
         MailBox lookingBox = findMailBox(normalizedUser);
         if (lookingBox == null || persistency == null)
@@ -136,6 +152,7 @@ public class DataModel {
         ReentrantReadWriteLock boxLock = getLockFor(normalizedUser);
         boxLock.writeLock().lock();
         try {
+            String messageId = calculateNextEmailId(lookingBox);
             lookingBox.addMail(messageId, from, to, cc, ccn, subject, body, isRead);
             try {
                 persistency.saveMailbox(lookingBox);

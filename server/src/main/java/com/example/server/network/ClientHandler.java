@@ -98,9 +98,7 @@ public class ClientHandler implements Runnable {
                     String ccHeader = String.join(", ", ccAddresses);
 
                     for(String address : addresses){
-                        String messageId = dataModel.getNextEmailId(address);
-
-                        if(!dataModel.addMailToMailBox(address, messageId, from, toHeader, ccHeader, "", subject, body, false))
+                        if(!dataModel.addMailToMailBox(address, from, toHeader, ccHeader, "", subject, body, false))
                             return statusResponse("404");
                     }
 
