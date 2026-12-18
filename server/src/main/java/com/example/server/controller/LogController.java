@@ -20,7 +20,7 @@ public class LogController {
     public void setup(DataModel dataModel) {
         inboxView.setItems(dataModel.getSelectedInboxProperty());
         mailView.setItems(dataModel.getCurrentMailProperty());
-        mailView.setPlaceholder(new Label("Seleziona una casella per visualizzare le mail"));
+        mailView.setPlaceholder(new Label("Select an Inbox to view its mails"));
         serverLogView.setItems(dataModel.getTerminalListProperty());
         dataModel.getCurrentMailProperty().bind(
                 Bindings.createObjectBinding(

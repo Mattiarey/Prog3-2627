@@ -37,8 +37,8 @@ public class Persistency {
         }
     }
 
-    public List<String> getAllMailName() throws IOException {
-        try(Stream<Path> stream = Files.list(path)) {
+    public List<String>getAllMailName() throws IOException {
+        try(Stream<Path>stream = Files.list(path)) {
             return stream
                     .filter(Files::isRegularFile)
                     .map(p -> p.getFileName().toString())
@@ -131,7 +131,7 @@ public class Persistency {
         if(value == null)
             return "";
         if(value instanceof JSONArray array) {
-            List<String> values = new ArrayList<>();
+            List<String>values = new ArrayList<>();
             for(Object element : array) {
                 if(element != null) {
                     String str = element.toString().trim();

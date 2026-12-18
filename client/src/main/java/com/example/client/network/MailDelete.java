@@ -46,7 +46,7 @@ public class MailDelete implements Runnable {
 
             JSONObject res = (JSONObject) parser.parse(in.nextLine());
             if("404".equals(res.get("status"))) {
-                dataModel.setServerStatus("Impossibile cancellare la mail, non è presente nel server!");
+                dataModel.setServerStatus("Cannot delete the Email, it is not listed on the server!");
                 return;
             }
             dataModel.deleteMailById(id);
@@ -56,7 +56,7 @@ public class MailDelete implements Runnable {
             Platform.runLater(() -> {
                 Alert alert = new Alert(
                         Alert.AlertType.WARNING,
-                        "Impossibile cancellare la mail\nServer non attivo!"
+                        "Cannot send the Email, server if off"
                 );
                 alert.showAndWait();
             });

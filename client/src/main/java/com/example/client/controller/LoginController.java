@@ -4,7 +4,6 @@ import com.example.client.network.SocketClient;
 import com.example.client.view.ViewChanger;
 import com.example.client.model.DataModel;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
@@ -19,6 +18,11 @@ public class LoginController implements DataModelAwareController {
     private ViewChanger viewChanger;
     private static final Pattern EMAIL_REGEX = Pattern.compile("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
 
+    @FXML
+    private TextField emailField;
+    @FXML
+    private Label feedbackLabel;
+
     public void setup(DataModel dataModel, SocketClient socket, ViewChanger viewChanger) {
         this.dataModel = dataModel;
         this.socket = socket;
@@ -26,12 +30,7 @@ public class LoginController implements DataModelAwareController {
     }
 
     @FXML
-    private TextField emailField;
-    @FXML
-    private Label feedbackLabel;
-
-    @FXML
-    private void onLoginButtonClick() throws IOException {
+    private void onLoginButtonClick() {
         if(emailField.getText() == null || emailField.getText().trim().isEmpty()) {
             feedbackLabel.setText("Insert an email!");
             return;
@@ -66,10 +65,5 @@ public class LoginController implements DataModelAwareController {
         dataModel.setCurrentUser(email);
         feedbackLabel.setText("");
         viewChanger.setView("inbox.fxml", "Client - Posta in arrivo", 600, 500);
-    }
-
-    @FXML
-    private void onRegisterButtonClick() {
-
     }
 }

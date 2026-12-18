@@ -15,13 +15,11 @@ public class DataModel {
     private final SimpleStringProperty currentMailProperty;
     private final SimpleStringProperty serverStatusProperty;
     private String currentUser;
-    private List<String>mailBoxIdList;
 
     public DataModel() {
         this.emailList = FXCollections.observableArrayList();
         this.currentMailProperty = new SimpleStringProperty();
         this.serverStatusProperty = new SimpleStringProperty();
-        this.mailBoxIdList = new ArrayList<>();
         this.currentUser = null;
     }
 
@@ -37,7 +35,7 @@ public class DataModel {
         return serverStatusProperty;
     }
 
-    public void updateMails(List<Email> newMails, List<String> deleteIds) {
+    public void updateMails(List<Email>newMails, List<String>deleteIds) {
         boolean hasNew = newMails != null && !newMails.isEmpty();
         boolean hasDeleted = deleteIds != null && !deleteIds.isEmpty();
 
@@ -45,17 +43,19 @@ public class DataModel {
             return;
 
         Platform.runLater(() -> {
-            Set<String>idsToRemove = new HashSet<>(deleteIds);
-            mailBoxIdList.removeIf(idsToRemove::contains);
-            emailList.removeIf(mail -> mail != null && idsToRemove.contains(mail.getId()));
+            if(hasDeleted) {
+                Set<String>idsToRemove = new HashSet<>(deleteIds);
+                emailList.removeIf(mail -> mail != null && idsToRemove.contains(mail.getId()));
+            }
 
-            for(Email mail : newMails) {
-                mailBoxIdList.add(mail.getId());
-                emailList.add(mail);
+            if(hasNew) {
+                for(Email mail : newMails) {
+                    if(mail != null)
+                        emailList.add(mail);
+                }
             }
         });
     }
-
 
     public void deleteMailById(String id) {
         for(Email mail : emailList) {
@@ -83,13 +83,17 @@ public class DataModel {
     }
 
     public List<String>getIdList() {
-        return mailBoxIdList;
+        List<String>ids = new ArrayList<>();
+        for(Email mail : emailList) {
+            if(mail != null && mail.getId() != null)
+                ids.add(mail.getId());
+        }
+        return ids;
     }
 
     public void resetUserInterface() {
         this.currentUser = null;
         this.emailList.clear();
-        this.mailBoxIdList.clear();
     }
 
     public void setServerStatus(String newStatus) {

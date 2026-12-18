@@ -13,8 +13,6 @@ import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.List;
 import java.util.Scanner;
 
 public class MailSend implements Runnable {
@@ -60,7 +58,7 @@ public class MailSend implements Runnable {
                 Platform.runLater(() -> {
                     Alert alert = new Alert(
                             Alert.AlertType.WARNING,
-                            "Impossibile inviare una mail\nDestinatario non presente sul server!"
+                            "Cannot send the Email to the user, not listed on the server!"
                     );
                     alert.showAndWait();
                 });
@@ -71,7 +69,7 @@ public class MailSend implements Runnable {
             Platform.runLater(() -> {
                 Alert alert = new Alert(
                         Alert.AlertType.WARNING,
-                        "Impossibile inviare una mail\nServer non attivo!"
+                        "Cannot send the Email, server if off"
                 );
                 alert.showAndWait();
             });

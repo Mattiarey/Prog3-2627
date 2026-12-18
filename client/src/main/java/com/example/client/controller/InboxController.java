@@ -45,7 +45,7 @@ public class InboxController implements DataModelAwareController {
                         mailListView.getSelectionModel().selectedItemProperty()
                 )
         );
-        mailListView.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> sendReadEmails(mailListView, newVal));
+        mailListView.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> sendReadEmails(newVal));
 
         mailListView.setCellFactory(lv -> new ListCell<Email>() {
             @Override
@@ -71,13 +71,6 @@ public class InboxController implements DataModelAwareController {
         userLabel.setText(dataModel.getCurrentUser());
         socket.pollingRequest();
         dataModel.setServerStatusProperty("SERVER CONNECTED");
-    }
-
-    private void sendReadEmails(ListView<Email>view, Email newVal) {
-        if(newVal != null && !newVal.getIsRead()) {
-            socket.mailReadRequest(newVal.getId());
-            newVal.setIsRead(true);
-        }
     }
 
     @FXML
@@ -152,5 +145,12 @@ public class InboxController implements DataModelAwareController {
         socket.logoutRequest();
         viewChanger.setView("login.fxml", "Client - Login", 600, 500);
         dataModel.resetUserInterface();
+    }
+
+    private void sendReadEmails(Email newVal) {
+        if(newVal != null && !newVal.getIsRead()) {
+            socket.mailReadRequest(newVal.getId());
+            newVal.setIsRead(true);
+        }
     }
 }

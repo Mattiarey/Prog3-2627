@@ -2,7 +2,6 @@ package com.example.client.network;
 
 import com.example.client.model.DataModel;
 import org.json.simple.JSONObject;
-import org.json.simple.parser.JSONParser;
 
 import java.io.OutputStream;
 import java.io.PrintWriter;

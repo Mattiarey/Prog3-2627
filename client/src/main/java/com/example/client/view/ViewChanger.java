@@ -68,6 +68,7 @@ public class ViewChanger {
             Scene scene = new Scene(root, width, height);
             modalStage.setScene(scene);
             modalStage.showAndWait();
+            modalStage.setResizable(false);
         }
         catch(IOException e) {
             e.printStackTrace();
@@ -77,7 +78,7 @@ public class ViewChanger {
     public void openComposeView(String to, String cc, String subject, String body) {
         try {
             URL fxmlUrl = ViewChanger.class.getResource("/com/example/client/newMessage.fxml");
-            if (fxmlUrl == null)
+            if(fxmlUrl == null)
                 throw new IOException("File FXML non trovato: newMessage.fxml");
 
             FXMLLoader loader = new FXMLLoader(fxmlUrl);
@@ -94,7 +95,8 @@ public class ViewChanger {
             modalStage.setScene(new Scene(root, 714, 500));
             modalStage.showAndWait();
 
-        } catch (IOException e) {
+        }
+        catch (IOException e) {
             e.printStackTrace();
         }
     }

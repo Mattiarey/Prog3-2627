@@ -55,7 +55,7 @@ public class ClientHandler implements Runnable {
             switch(opCode) {
                 case "100": {
                     String mail = ((String) req.get("mail")).trim();
-                    if(!dataModel.checkUserMail(mail))
+                    if(dataModel.isUserMailNull(mail))
                         return statusResponse("404");
                     dataModel.addLog(DataModel.ServerOperation.LOGIN, "Nuovo login rilevato: " + mail);
                     return statusResponse("100");
@@ -80,15 +80,15 @@ public class ClientHandler implements Runnable {
                     //String ccn = (String) req.get("ccn");
                     //String messageId = dataModel.getNextEmailId(to);
 
-                    List<String> toAddresses = readAddresses(req.get("to"));
-                    List<String> ccAddresses = readAddresses(req.get("cc"));
-                    List<String> ccnAddresses = readAddresses(req.get("ccn"));
+                    List<String>toAddresses = readAddresses(req.get("to"));
+                    List<String>ccAddresses = readAddresses(req.get("cc"));
+                    List<String>ccnAddresses = readAddresses(req.get("ccn"));
 
-                    List<String> addresses = new ArrayList<>();
+                    List<String>addresses = new ArrayList<>();
 
-                    for(List<String> temp : List.of(toAddresses, ccAddresses, ccnAddresses)){
+                    for(List<String>temp : List.of(toAddresses, ccAddresses, ccnAddresses)){
                         for(String temp1 : temp){
-                            if(!dataModel.checkUserMail(temp1))
+                            if(dataModel.isUserMailNull(temp1))
                                 return statusResponse("404");
                             addresses.add(temp1);
                         }
@@ -177,11 +177,11 @@ public class ClientHandler implements Runnable {
         return res.toJSONString();
     }
 
-    private List<String> readAddresses(Object value) {
+    private List<String>readAddresses(Object value) {
         if(!(value instanceof JSONArray array))
             return null;
 
-        List<String> addresses = new ArrayList<>();
+        List<String>addresses = new ArrayList<>();
 
         for(Object item : array) {
             if(!(item instanceof String address) || address.isBlank())

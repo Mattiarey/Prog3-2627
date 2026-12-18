@@ -50,9 +50,9 @@ public class MailPolling implements Runnable {
                 return;
 
             List<Email>responseList = extractEmails(res);
-            if(responseList != null && !responseList.isEmpty()) {
-                List<Email> newOrUpdatedMails = new ArrayList<>();
-                List<String> deletedIds = new ArrayList<>();
+            if(!responseList.isEmpty()) {
+                List<Email>newOrUpdatedMails = new ArrayList<>();
+                List<String>deletedIds = new ArrayList<>();
 
                 for(Email mail : responseList) {
                     if(mail == null)
