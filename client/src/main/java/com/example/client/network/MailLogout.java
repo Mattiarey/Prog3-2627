@@ -19,6 +19,7 @@ public class MailLogout implements Runnable {
         this.port = port;
     }
 
+    @SuppressWarnings("unchecked")
     @Override
     public void run() {
         try(Socket logoutSocket = new Socket("localhost", port);

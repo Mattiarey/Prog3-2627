@@ -52,7 +52,7 @@ public class Persistency {
         Path pathFile = getFilePath(emailAddr);
 
         if(Files.notExists(pathFile))
-            throw new NoSuchFileException("Mailbox non trovata per l'indirizzo: " + emailAddr);
+            throw new NoSuchFileException("Mailbox not found per address: " + emailAddr);
 
         try(BufferedReader reader = Files.newBufferedReader(pathFile)) {
             JSONParser parser = new JSONParser();
@@ -63,7 +63,7 @@ public class Persistency {
 
     private Path getFilePath(String emailAddr) {
         if(emailAddr == null || !EMAIL_PATTERN.matcher(emailAddr.trim()).matches())
-            throw new IllegalArgumentException("Indirizzo email non valido per il salvataggio: " + emailAddr);
+            throw new IllegalArgumentException("Email address not valid for save: " + emailAddr);
         String normalizedEmail = emailAddr.trim().toLowerCase();
         String encodedFileName = normalizedEmail + JSON_EXTENSION;
         return path.resolve(encodedFileName);

@@ -5,7 +5,7 @@ import java.util.List;
 
 public class MailBox {
     private final String mailBoxName;
-    private String mailBoxEmail;
+    private final String mailBoxEmail;
     private final List<Email>emails;
 
     public MailBox(String mailBoxName, String mailBoxEmail) {
@@ -26,7 +26,7 @@ public class MailBox {
         return mailBoxEmail;
     }
 
-    public List<Email>mailPolling(ArrayList<String>listId) {
+    public List<Email>mailPolling(List<String>listId) {
         List<Email>mailsData = new ArrayList<>();
         List<String>remainingIds = new ArrayList<>(listId);
 
@@ -48,6 +48,6 @@ public class MailBox {
 
     @Override
     public String toString() {
-        return "Nome: " + mailBoxName + " Mail: " + mailBoxEmail;
+        return "Name: " + mailBoxName + " Mail: " + mailBoxEmail;
     }
 }

@@ -35,7 +35,7 @@ public class SocketServer {
         }
         catch(IOException e) {
             if(running)
-                System.out.println("Errore nella creazione o esecuzione del ServerSocket");
+                System.out.println("Error while creating the server socket");
         }
         finally {
             shutdown();
@@ -49,7 +49,7 @@ public class SocketServer {
                 serverSocket.close();
         }
         catch(Exception e) {
-            System.out.println("Errore nella chiusura del ServerSocket");
+            System.out.println("Error while closing the server socket");
         }
         if(exec != null && !exec.isShutdown())
             exec.shutdown();

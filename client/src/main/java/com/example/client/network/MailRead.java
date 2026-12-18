@@ -21,6 +21,7 @@ public class MailRead implements Runnable {
         this.id = id;
     }
 
+    @SuppressWarnings("unchecked")
     @Override
     public void run() {
         try(Socket readSocket = new Socket("localhost", port);

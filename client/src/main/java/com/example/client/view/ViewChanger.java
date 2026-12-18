@@ -28,7 +28,7 @@ public class ViewChanger {
         try {
             URL fxmlUrl = ViewChanger.class.getResource("/com/example/client/" + fxmlFileName);
             if(fxmlUrl == null)
-                throw new IOException("File FXML non trovato: " + fxmlFileName);
+                throw new IOException("FXML File not found: " + fxmlFileName);
 
             FXMLLoader loader = new FXMLLoader(fxmlUrl);
             Parent root = loader.load();
@@ -43,7 +43,7 @@ public class ViewChanger {
             stage.show();
         }
         catch(IOException e) {
-            e.printStackTrace();
+            System.out.println("Error while opening the new view");
         }
     }
 
@@ -51,7 +51,7 @@ public class ViewChanger {
         try {
             URL fxmlUrl = ViewChanger.class.getResource("/com/example/client/" + fxmlFileName);
             if(fxmlUrl == null)
-                throw new IOException("File FXML non trovato: " + fxmlFileName);
+                throw new IOException("FXML File not found: " + fxmlFileName);
 
             FXMLLoader loader = new FXMLLoader(fxmlUrl);
             Parent root = loader.load();
@@ -71,7 +71,7 @@ public class ViewChanger {
             modalStage.setResizable(false);
         }
         catch(IOException e) {
-            e.printStackTrace();
+            System.out.println("Error while opening the Modal view");
         }
     }
 
@@ -94,10 +94,9 @@ public class ViewChanger {
             modalStage.initOwner(stage);
             modalStage.setScene(new Scene(root, 714, 500));
             modalStage.showAndWait();
-
         }
-        catch (IOException e) {
-            e.printStackTrace();
+        catch(IOException e) {
+            System.out.println("Error while opening the Compose view");
         }
     }
 

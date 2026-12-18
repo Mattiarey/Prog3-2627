@@ -28,6 +28,7 @@ public class MailPolling implements Runnable {
         parser = new JSONParser();
     }
 
+    @SuppressWarnings("unchecked")
     @Override
     public void run() {
         try(Socket pollingSocket = new Socket("localhost", port);

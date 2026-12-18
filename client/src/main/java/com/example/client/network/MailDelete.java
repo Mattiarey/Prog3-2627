@@ -28,6 +28,7 @@ public class MailDelete implements Runnable {
         parser = new JSONParser();
     }
 
+    @SuppressWarnings("unchecked")
     @Override
     public void run() {
         try(Socket deleteSocket = new Socket("localhost", port);

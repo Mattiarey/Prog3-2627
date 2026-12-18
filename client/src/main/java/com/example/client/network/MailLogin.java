@@ -26,6 +26,7 @@ public class MailLogin implements Callable<Boolean> {
         parser = new JSONParser();
     }
 
+    @SuppressWarnings("unchecked")
     @Override
     public Boolean call() throws IOException {
         if(email == null || email.isBlank())

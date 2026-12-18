@@ -30,6 +30,7 @@ public class MailSend implements Runnable {
         parser = new JSONParser();
     }
 
+    @SuppressWarnings("unchecked")
     @Override
     public void run() {
         try(Socket sendSocket = new Socket("localhost", port);
@@ -76,6 +77,7 @@ public class MailSend implements Runnable {
         }
     }
 
+    @SuppressWarnings("unchecked")
     private JSONArray parseAddresses(String text){
         JSONArray addresses = new JSONArray();
 

@@ -68,7 +68,7 @@ public class DataModel {
                     }
                     catch(IOException e) {
                         mail.setIsRead(previousState);
-                        addLog(ServerOperation.ERROR, "Errore salvataggio stato lettura per " + normalizedUser + ": " + e.getMessage());
+                        addLog(ServerOperation.ERROR, "Error while saving reading status for " + normalizedUser + ": " + e.getMessage());
                     }
                     return;
                 }
@@ -96,7 +96,7 @@ public class DataModel {
         return next <= 0 ? "1" : String.valueOf(next);
     }
 
-    public List<Email>getUserMails(String userMail, ArrayList<String> listId) {
+    public List<Email>getUserMails(String userMail, List<String> listId) {
         String normalizedUser = normalizeEmail(userMail);
         MailBox lookingBox = findMailBox(normalizedUser);
         if(lookingBox == null)
@@ -131,7 +131,7 @@ public class DataModel {
                 List<Email>mails = lookingBox.getMails();
                 if(!mails.isEmpty())
                     mails.removeLast();
-                addLog(ServerOperation.ERROR, "Errore salvataggio email su disco per " + normalizedUser + ": " + e.getMessage());
+                addLog(ServerOperation.ERROR, "Error while saving on disk for: " + normalizedUser + ": " + e.getMessage());
                 return false;
             }
         }
@@ -149,7 +149,7 @@ public class DataModel {
         ReentrantReadWriteLock boxLock = getLockFor(normalizedUser);
         boxLock.writeLock().lock();
         try {
-            List<Email> mails = lookingBox.getMails();
+            List<Email>mails = lookingBox.getMails();
             for(int i = 0; i < mails.size(); i++) {
                 Email mail = mails.get(i);
                 if(mail != null && messageId.equals(mail.getId())) {
@@ -160,7 +160,7 @@ public class DataModel {
                     }
                     catch(IOException e) {
                         mails.add(i, mail);
-                        addLog(ServerOperation.ERROR, "Errore aggiornamento file dopo eliminazione per " + normalizedUser + ": " + e.getMessage());
+                        addLog(ServerOperation.ERROR, "Error while updating after delete for: " + normalizedUser + ": " + e.getMessage());
                         return false;
                     }
                 }
@@ -178,18 +178,18 @@ public class DataModel {
 
     public void initializeData(Persistency persistency) {
         if(persistency == null) {
-            addLog(ServerOperation.ERROR, "Errore critico: istanza di persistenza nulla");
+            addLog(ServerOperation.ERROR, "Critical error: persistency instance is null");
             return;
         }
-        addLog(ServerOperation.INITIALIZATION, "Inizializzazione server - Carico le inbox degli account");
+        addLog(ServerOperation.INITIALIZATION, "Initializing server - loading inboxes");
         try {
             this.persistency = persistency;
             loadMailBoxes();
             displayMailBox();
-            addLog(ServerOperation.INITIALIZATION, "Mailbox caricate (" + getMailBoxSize() + ") - In attesa di client");
+            addLog(ServerOperation.INITIALIZATION, "Mailbox loaded (" + getMailBoxSize() + ") - Waiting for clients");
         }
         catch(IOException e) {
-            addLog(ServerOperation.ERROR, "Errore critico inizializzazione persistenza: " + e.getMessage());
+            addLog(ServerOperation.ERROR, "Critical error while initializing persistency: " + e.getMessage());
         }
     }
 
@@ -211,11 +211,11 @@ public class DataModel {
 
                     MailBox existing = storedMailBoxes.putIfAbsent(normalizedMail, mailBox);
                     if(existing != null)
-                        addLog(ServerOperation.ERROR, "Account duplicato rilevato nel file per " + emailAddr + " (indirizzo " + normalizedMail + ") - caricamento ignorato");
+                        addLog(ServerOperation.ERROR, "Account duplicated revealed in file for " + emailAddr + " (email address " + normalizedMail + ") - charging ignored");
                 }
             }
             catch(IOException | ParseException | IllegalArgumentException e) {
-                addLog(ServerOperation.ERROR, "Impossibile caricare la mailbox per " + emailAddr + ": " + e.getMessage());
+                addLog(ServerOperation.ERROR, "Cannot charge mailbox for: " + emailAddr + ": " + e.getMessage());
             }
         }
     }

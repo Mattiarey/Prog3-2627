@@ -43,10 +43,11 @@ public class ClientHandler implements Runnable {
             out.println(executeTask(line));
         }
         catch(Exception e) {
-            System.err.println("Errore nella gestione del client: " + e.getMessage());
+            System.err.println("Error while coordinating client: " + e.getMessage());
         }
     }
 
+    @SuppressWarnings("unchecked")
     private String executeTask(String line) {
         try {
             JSONObject req = (JSONObject) parser.parse(line);
@@ -57,17 +58,17 @@ public class ClientHandler implements Runnable {
                     String mail = ((String) req.get("mail")).trim();
                     if(dataModel.isUserMailNull(mail))
                         return statusResponse("404");
-                    dataModel.addLog(DataModel.ServerOperation.LOGIN, "Nuovo login rilevato: " + mail);
+                    dataModel.addLog(DataModel.ServerOperation.LOGIN, "New login: " + mail);
                     return statusResponse("100");
                 }
 
                 case "200": {
                     String user = ((String) req.get("user")).trim();
-                    ArrayList<String>listId = ((ArrayList) req.get("id"));
+                    List<String>listId = (List<String>)req.get("id");
                     List<Email>mails = dataModel.getUserMails(user, listId);
                     if(mails == null)
                         return statusResponse("404");
-                    dataModel.addLog(DataModel.ServerOperation.POLLING, "Richiesta di polling ricevuta da: " + user);
+                    dataModel.addLog(DataModel.ServerOperation.POLLING, "Polling request received from: " + user);
                     return formatEmails(mails);
                 }
 
@@ -123,7 +124,7 @@ public class ClientHandler implements Runnable {
                     String deleteFrom = ((String) req.get("deleteFrom")).trim();
                     if(!dataModel.deleteMailFromMailBox(deleteFrom, deleteMessageId))
                         return statusResponse("404");
-                    dataModel.addLog(DataModel.ServerOperation.DELETING, "Mail eliminata dall'account: " + deleteFrom + " - Oggetto: " + deleteMessageId);
+                    dataModel.addLog(DataModel.ServerOperation.DELETING, "Delete mail from: " + deleteFrom + " - Subject: " + deleteMessageId);
                     return statusResponse("400");
                 }
 
@@ -145,11 +146,11 @@ public class ClientHandler implements Runnable {
             }
         }
         catch(Exception e) {
-            e.printStackTrace();
             return statusResponse("404");
         }
     }
 
+    @SuppressWarnings("unchecked")
     private String formatEmails(List<Email>mails) {
         JSONObject res = new JSONObject();
         res.put("status", "200");
@@ -171,6 +172,7 @@ public class ClientHandler implements Runnable {
         return res.toJSONString();
     }
 
+    @SuppressWarnings("unchecked")
     private String statusResponse(String status) {
         JSONObject res = new JSONObject();
         res.put("status", status);

@@ -47,7 +47,6 @@ public class Server {
                 return Integer.parseInt(content);
             }
             catch(Exception e) {
-                e.printStackTrace();
                 return 0;
             }
         }
