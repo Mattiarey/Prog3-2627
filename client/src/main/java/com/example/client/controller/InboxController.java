@@ -87,10 +87,10 @@ public class InboxController implements DataModelAwareController {
             return;
         }
         viewChanger.openComposeView(
-                "",                                  //To
-                "",                                     //CC
-                "Re: " + selected.getSubject(),         // Subject
-                "\n ------- \n" + selected.getBody()    //Body
+                "",
+                "",
+                "Re: " + selected.getSubject(),
+                "\n ------- \n" + selected.getBody()
         );
     }
 
@@ -105,10 +105,10 @@ public class InboxController implements DataModelAwareController {
         }
 
         viewChanger.openComposeView(
-                selected.getFrom(),                     //To
-                "",                                     //CC
-                "Re: " + selected.getSubject(),         // Subject
-                "\n ------- \n" + selected.getBody()    //Body
+                selected.getFrom(),
+                "",
+                "Re: " + selected.getSubject(),
+                "\n ------- \n" + selected.getBody()
         );
     }
 
@@ -122,10 +122,10 @@ public class InboxController implements DataModelAwareController {
             return;
         }
         viewChanger.openComposeView(
-                selected.getFrom(),                     //To
-                selected.getCC(),                       //CC
-                "Re: " + selected.getSubject(),         // Subject
-                "\n ------- \n" + selected.getBody()    //Body
+                selected.getFrom(),
+                selected.getCC(),
+                "Re: " + selected.getSubject(),
+                "\n ------- \n" + selected.getBody()
         );
     }
 
