@@ -76,7 +76,7 @@ public class ViewChanger {
         }
     }
 
-    public void openComposeView(String to, String cc, String subject, String body) {
+    public void openComposeView(String to, String cc, String subject, String body, Boolean isReply) {
         try {
             URL fxmlUrl = ViewChanger.class.getResource("/com/example/client/newMessage.fxml");
             if(fxmlUrl == null)
@@ -88,6 +88,7 @@ public class ViewChanger {
             NewMessageController controller = loader.getController();
             controller.setup(dataModel, clientSocket, this);
             controller.prefill(to, cc, subject, body);
+            controller.setReplyReadonly(isReply);
 
             Stage modalStage = new Stage();
             modalStage.setTitle("New Message");
@@ -101,7 +102,6 @@ public class ViewChanger {
             System.out.println("Error while opening the Compose view");
         }
     }
-
     public Stage getStage() {
         return stage;
     }

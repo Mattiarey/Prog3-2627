@@ -90,7 +90,8 @@ public class InboxController implements DataModelAwareController {
                 "",                                  //To
                 "",                                     //CC
                 "Re: " + selected.getSubject(),         //Oggetto
-                "\n ------- \n" + selected.getBody()    //Body
+                "\n ------- \n" + selected.getBody(),    //Body
+                false
         );
     }
 
@@ -108,7 +109,8 @@ public class InboxController implements DataModelAwareController {
                 selected.getFrom(),                     //To
                 "",                                     //CC
                 "Re: " + selected.getSubject(),         //Oggetto
-                "\n ------- \n" + selected.getBody()    //Body
+                "\n ------- \n" + selected.getBody(),    //Body
+                true
         );
     }
 
@@ -125,7 +127,8 @@ public class InboxController implements DataModelAwareController {
                 selected.getFrom(),                     //To
                 selected.getCC(),                       //CC
                 "Re: " + selected.getSubject(),         //Oggetto
-                "\n ------- \n" + selected.getBody()    //Body
+                "\n ------- \n" + selected.getBody(),    //Body
+                false
         );
     }
 

@@ -164,4 +164,12 @@ public class NewMessageController implements DataModelAwareController {
         setCcExpanded(hasCc, hasCc ? cc : "", false);
         setBccExpanded(false, "", false);
     }
+    public void setReplyReadonly(Boolean isReply){
+        if (toField != null) {
+            toField.setEditable(!isReply);
+            if (isReply) {
+                toField.setStyle("-fx-opacity: 0.85; -fx-background-color: #eeeeee;");
+            }
+        }
+    }
 }
