@@ -19,7 +19,7 @@
                 <Button
                         onAction="#onSendClick"
                         styleClass="action-btn, primary-btn"
-                        text="Invia"
+                        text="Send"
                 />
 
                 <Separator orientation="VERTICAL" prefHeight="24.0" />
@@ -29,7 +29,7 @@
                 <Button
                         onAction="#onCancelClick"
                         styleClass="action-btn, quiet-btn"
-                        text="Annulla"
+                        text="Cancel"
                 />
             </HBox>
 
@@ -46,7 +46,7 @@
                 <Label text="A:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
                 <TextField
                         fx:id="toField"
-                        promptText="es. mario@esempio.it (separated by a comma)"
+                        promptText="e.g. john@example.com (separated by a comma)"
                         GridPane.columnIndex="1" GridPane.rowIndex="0"
                 />
                 <HBox alignment="CENTER_RIGHT" spacing="6.0" GridPane.columnIndex="2" GridPane.rowIndex="0">
@@ -60,7 +60,7 @@
                             fx:id="bccToggle"
                             onAction="#onToggleBcc"
                             styleClass="action-btn, quiet-btn, header-toggle"
-                            text="Ccn"
+                            text="Bcc"
                     />
                 </HBox>
 
@@ -76,7 +76,7 @@
                         fx:id="ccField"
                         managed="false"
                         visible="false"
-                        promptText="es. piero@esempio.it"
+                        promptText="e.g. jane@example.com"
                         GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="1"
                 />
 
@@ -84,7 +84,7 @@
                         fx:id="bccLabel"
                         managed="false"
                         visible="false"
-                        text="Ccn:"
+                        text="Bcc:"
                         GridPane.columnIndex="0" GridPane.rowIndex="2"
                 />
 
@@ -92,13 +92,13 @@
                         fx:id="ccnField"
                         managed="false"
                         visible="false"
-                        promptText="es. giacomo@esempio.it"
+                        promptText="e.g. alex@example.com"
                         GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="2"
                 />
 
                 <Label text="Subject:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
                 <TextField fx:id="subjectField"
-                           promptText="Email's subject"
+                           promptText="Email subject"
                            GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="3" />
             </GridPane>
         </VBox>
@@ -108,7 +108,7 @@
         <VBox styleClass="new-message-body-wrap">
             <TextArea
                     fx:id="bodyArea"
-                    promptText="Write here the Email's body..."
+                    promptText="Write the email body here..."
                     wrapText="true"
                     VBox.vgrow="ALWAYS"
             />

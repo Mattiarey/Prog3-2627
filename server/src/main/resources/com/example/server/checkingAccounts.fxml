@@ -35,7 +35,7 @@
           GridPane.rowSpan="2"
           maxWidth="Infinity"
           maxHeight="Infinity">
-        <Label text="Terminale Server" styleClass="section-title" />
+        <Label text="Server Terminal" styleClass="section-title" />
         <ListView fx:id="serverLogView"
                   styleClass="terminal-view"
                   VBox.vgrow="ALWAYS"

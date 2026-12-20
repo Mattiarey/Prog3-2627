@@ -83,7 +83,7 @@ public class InboxController implements DataModelAwareController {
         Email selected = mailListView.getSelectionModel().getSelectedItem();
         if(selected == null) {
             if(actionStatusLabel != null)
-                actionStatusLabel.setText("First select a Mail to forward!");
+                actionStatusLabel.setText("Select an email to forward first!");
             return;
         }
         viewChanger.openComposeView(
@@ -101,7 +101,7 @@ public class InboxController implements DataModelAwareController {
         Email selected = mailListView.getSelectionModel().getSelectedItem();
         if(selected == null) {
             if(actionStatusLabel != null)
-                actionStatusLabel.setText("First select a Mail to reply to!");
+                actionStatusLabel.setText("Select an email to reply to first!");
             return;
         }
 
@@ -120,7 +120,7 @@ public class InboxController implements DataModelAwareController {
         Email selected = mailListView.getSelectionModel().getSelectedItem();
         if(selected == null) {
             if(actionStatusLabel != null)
-                actionStatusLabel.setText("First select a Mail to reply to!");
+                actionStatusLabel.setText("Select an email to reply to first!");
             return;
         }
         viewChanger.openComposeView(
@@ -137,7 +137,7 @@ public class InboxController implements DataModelAwareController {
         Email selected = mailListView.getSelectionModel().getSelectedItem();
         if(selected == null) {
             if(actionStatusLabel != null)
-                actionStatusLabel.setText("First select a Mail to delete!");
+                actionStatusLabel.setText("Select an email to delete first!");
             return;
         }
         socket.deleteRequest(selected.getId());

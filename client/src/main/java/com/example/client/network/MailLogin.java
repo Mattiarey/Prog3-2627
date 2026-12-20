@@ -28,7 +28,7 @@ public class MailLogin implements Callable<Boolean> {
 
     @SuppressWarnings("unchecked")
     @Override
-    public Boolean call() throws IOException {
+    public Boolean call() throws RuntimeException {
         if(email == null || email.isBlank())
             return false;
 
@@ -46,7 +46,7 @@ public class MailLogin implements Callable<Boolean> {
             JSONObject res = (JSONObject) parser.parse(in.nextLine());
             return LOGIN_CODE.equals(res.get("status"));
         }
-        catch(ParseException e) {
+        catch(ParseException | IOException e) {
             throw new RuntimeException(e);
         }
     }
