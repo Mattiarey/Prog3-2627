@@ -59,7 +59,7 @@ public class MailSend implements Runnable {
                 Platform.runLater(() -> {
                     Alert alert = new Alert(
                             Alert.AlertType.WARNING,
-                            "Cannot send the Email to the user, not listed on the server!"
+                            "Cannot send the email because the recipient is not listed on the server!"
                     );
                     alert.showAndWait();
                 });
@@ -70,7 +70,7 @@ public class MailSend implements Runnable {
             Platform.runLater(() -> {
                 Alert alert = new Alert(
                         Alert.AlertType.WARNING,
-                        "Cannot send the Email, server if off"
+                        "Cannot send the email because the server is off."
                 );
                 alert.showAndWait();
             });

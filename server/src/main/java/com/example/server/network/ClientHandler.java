@@ -74,12 +74,8 @@ public class ClientHandler implements Runnable {
 
                 case "300": {
                     String from = ((String) req.get("from")).trim();
-                    //String to = ((String) req.get("to")).trim();
                     String subject = (String) req.get("subject");
                     String body = (String) req.get("body");
-                    //String cc = (String) req.get("cc");
-                    //String ccn = (String) req.get("ccn");
-                    //String messageId = dataModel.getNextEmailId(to);
 
                     List<String>toAddresses = readAddresses(req.get("to"));
                     List<String>ccAddresses = readAddresses(req.get("cc"));
@@ -102,20 +98,6 @@ public class ClientHandler implements Runnable {
                         if(!dataModel.addMailToMailBox(address, from, toHeader, ccHeader, "", subject, body, false))
                             return statusResponse("404");
                     }
-
-                    /*if(!dataModel.addMailToMailBox(to, messageId, from, to, cc, "", subject, body, false))
-                        return statusResponse("404");
-                    dataModel.addLog(DataModel.ServerOperation.ADDING, "Nuova mail ricevuta per l'account: " + to + " - Oggetto: " + subject);
-                    if(!cc.isBlank() && !cc.equalsIgnoreCase(to)){
-                        boolean ccAdded = dataModel.addMailToMailBox(cc, messageId, from, to, cc, "", subject, body, false);
-                        if (!ccAdded)
-                            return statusResponse("404");
-                    }
-                    if(!ccn.isBlank() && !ccn.equalsIgnoreCase(to)){
-                        boolean ccnAdded = dataModel.addMailToMailBox(ccn, messageId, from, to, cc, "", subject, body, false);
-                        if (!ccnAdded)
-                            return statusResponse("404");
-                    }*/
                     return statusResponse("300");
                 }
 

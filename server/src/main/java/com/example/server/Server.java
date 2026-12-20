@@ -26,7 +26,7 @@ public class Server {
             FXMLLoader fxmlLoader = new FXMLLoader(Server.class.getResource("checkingAccounts.fxml"));
             Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
             Scene scene = new Scene(fxmlLoader.load(), bounds.getWidth() * 0.8, bounds.getHeight() * 0.8);
-            stage.setTitle("Server - Console di LOG");
+            stage.setTitle("Server - Log Console");
             stage.setScene(scene);
             stage.setOnCloseRequest(event -> { SocketServer.shutdown(); });
             DataModel dataModel = new DataModel();
@@ -35,7 +35,9 @@ public class Server {
             LogController controller = fxmlLoader.getController();
             controller.setup(dataModel);
             stage.show();
-            int numThread = dataModel.getMailBoxSize() != 0 ? numThread = dataModel.getMailBoxSize() * 2 : 8;
+            int numThread = 8;
+            if(dataModel.getMailBoxSize() != 0)
+                numThread = dataModel.getMailBoxSize() * 2;
             SocketServer welcomeSocket = new SocketServer(numThread, findPort(), dataModel);
             new Thread(welcomeSocket::startSocket, "welcomeSocket").start();
         }

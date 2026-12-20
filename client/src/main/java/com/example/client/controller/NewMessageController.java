@@ -63,21 +63,21 @@ public class NewMessageController implements DataModelAwareController {
         String body = bodyArea.getText() == null ? "" : bodyArea.getText().trim();
 
         if(to.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.WARNING, "First put che Email's addressee");
+            Alert alert = new Alert(Alert.AlertType.WARNING, "Please enter the email recipient.");
             alert.initOwner(getCurrentStage());
             alert.showAndWait();
             return;
         }
 
         if(subject.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.WARNING, "First put the Email's subject!");
+            Alert alert = new Alert(Alert.AlertType.WARNING, "Please enter the email subject.");
             alert.initOwner(getCurrentStage());
             alert.showAndWait();
             return;
         }
 
         if(body.isEmpty()) {
-            Alert alert = new Alert(Alert.AlertType.WARNING, "First put the Email's body!");
+            Alert alert = new Alert(Alert.AlertType.WARNING, "Please enter the email body.");
             alert.initOwner(getCurrentStage());
             alert.showAndWait();
             return;

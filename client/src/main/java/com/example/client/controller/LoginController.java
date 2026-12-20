@@ -31,7 +31,7 @@ public class LoginController implements DataModelAwareController {
     @FXML
     private void onLoginButtonClick() {
         if(emailField.getText() == null || emailField.getText().trim().isEmpty()) {
-            feedbackLabel.setText("Insert an email!");
+            feedbackLabel.setText("Enter an email!");
             return;
         }
 
@@ -47,22 +47,20 @@ public class LoginController implements DataModelAwareController {
         try {
             isAccountPresent = socket.loginRequest(email);
         }
-        catch(ExecutionException e) {
+        catch(ExecutionException | InterruptedException e) {
             feedbackLabel.setText("The server is not responding! Please try again later.");
-            return;
-        }
-        catch(InterruptedException e) {
-            System.out.println(e.getMessage());
+            socket.shutdown();
             return;
         }
 
         if(!isAccountPresent) {
             feedbackLabel.setText("The email is not present on the server!");
+            socket.shutdown();
             return;
         }
 
         dataModel.setCurrentUser(email);
         feedbackLabel.setText("");
-        viewChanger.setView("inbox.fxml", "Client - Posta in arrivo", 600, 500);
+        viewChanger.setView("inbox.fxml", "Client - Inbox", 600, 500);
     }
 }

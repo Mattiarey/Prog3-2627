@@ -22,19 +22,20 @@ public class Client {
             ViewChanger viewChanger = new ViewChanger(stage, dataModel, socketClient);
             stage.setResizable(false);
             stage.setOnCloseRequest(event -> {socketClient.shutdown();});
-            viewChanger.setView("login.fxml", "Client - Login", 600, 500);
+            viewChanger.setView("login.fxml", "Client - Login", 700, 500);
         }
 
         private static int findPort() {
             Path path = Path.of("src/main/resources/config/port.txt");
+            String content = "";
             try {
-                String content = Files.readString(path).trim();
-                return Integer.parseInt(content);
+                content = Files.readString(path).trim();
             }
             catch(Exception e) {
-                e.printStackTrace();
-                return 0;
+                System.out.println("Impossible to start the client, port not found!");
+                System.exit(0);
             }
+            return Integer.parseInt(content);
         }
     }
 }
